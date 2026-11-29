@@ -73,3 +73,10 @@ fun LiquidConfirmDialog(
         }
     )
 }
+
+/** 목록이 비었을 때 목록 자리의 한 줄(작은 빈 상태). 카드 하나를 채울 때는 [com.labok.goat.ui.liquid.LiquidEmptyState]. */
+@Composable
+fun EmptyLine(text: String, modifier: Modifier = Modifier) {
+    val c = LocalLiquid.current
+    Text(text, color = c.muted, style = MaterialTheme.typography.bodySmall, modifier = modifier)
+}
