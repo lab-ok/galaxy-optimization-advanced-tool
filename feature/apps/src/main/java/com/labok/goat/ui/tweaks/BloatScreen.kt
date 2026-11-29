@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.liquid.LiquidEmptyState
 import com.labok.goat.ui.components.LiquidConfirmDialog
 import com.labok.goat.ui.components.NeedShizukuCard
 import android.content.pm.PackageManager
@@ -152,10 +153,7 @@ fun BloatScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         if (found != null && apps.isEmpty()) {
             item(key = "empty") {
                 Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.BLOAT_EMPTY_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.BLOAT_EMPTY_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    }
+                    GlassCard { LiquidEmptyState(Copy.BLOAT_EMPTY_TITLE, cause = Copy.BLOAT_EMPTY_BODY) }
                 }
             }
         }

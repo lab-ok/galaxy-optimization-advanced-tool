@@ -1,5 +1,6 @@
 package com.labok.goat.ui.home
 
+import com.labok.goat.ui.liquid.LiquidEmptyState
 import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.data.appsize.DensityShell
@@ -426,8 +427,10 @@ internal fun Dashboard(
         if (shown.isEmpty()) {
             item(key = "none", span = { GridItemSpan(maxLineSpan) }) {
                 GlassCard {
-                    Text(if (view == HomeView.OFF) Copy.HOME_VIEW_EMPTY_OFF_TITLE else Copy.HOME_VIEW_EMPTY_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(if (view == HomeView.OFF) Copy.HOME_VIEW_EMPTY_OFF_BODY else Copy.HOME_VIEW_EMPTY_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    LiquidEmptyState(
+                        if (view == HomeView.OFF) Copy.HOME_VIEW_EMPTY_OFF_TITLE else Copy.HOME_VIEW_EMPTY_TITLE,
+                        cause = if (view == HomeView.OFF) Copy.HOME_VIEW_EMPTY_OFF_BODY else Copy.HOME_VIEW_EMPTY_BODY
+                    )
                 }
             }
         }

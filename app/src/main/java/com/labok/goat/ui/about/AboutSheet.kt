@@ -1,5 +1,6 @@
 package com.labok.goat.ui.about
 
+import com.labok.goat.ui.components.PillShape
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -156,7 +157,7 @@ private fun PermissionRow(item: AppPermissions.Item, granted: Boolean, index: In
 @Composable
 private fun Pill(text: String, strong: Boolean, outlined: Boolean = false) {
     val c = LocalLiquid.current
-    val shape = RoundedCornerShape(LiquidShape.control)
+    val shape = PillShape
     val color = if (strong) c.danger else c.ink
     Box(
         Modifier
