@@ -1,5 +1,6 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.AppHooks
 import com.labok.goat.ui.components.Section
@@ -396,7 +397,7 @@ private fun Appear(key: String, order: Int, shown: MutableSet<String>, content: 
     val reduce = LocalReduceMotion.current
     val k = remember { Animatable(if (reduce || key in shown) 1f else 0f) }
     shown += key
-    LaunchedEffect(Unit) { k.animateTo(1f, tween(360, delayMillis = 70 * order, easing = FastOutSlowInEasing)) }
+    LaunchedEffect(Unit) { k.animateTo(1f, tween(LiquidMotion.BAR_MS, delayMillis = 70 * order, easing = LiquidMotion.Soft)) }
     Box(
         Modifier.widthIn(max = ContentMaxWidth).graphicsLayer {
             alpha = k.value

@@ -146,7 +146,10 @@ fun LiquidTheme(content: @Composable () -> Unit) {
         LocalReduceMotion provides reduce,
         LocalDensity provides Density(base.density, base.fontScale * TEXT_SCALE)
     ) {
-        MaterialTheme(colorScheme = scheme, typography = LiquidType, content = content)
+        MaterialTheme(colorScheme = scheme, typography = LiquidType) {
+            // 누른 표시: Material 물결 대신 누른 자리 잉크(트래픽스 inkReveal·holdPress)
+            CompositionLocalProvider(androidx.compose.foundation.LocalIndication provides LiquidInk(c.ink, reduce), content = content)
+        }
     }
 }
 

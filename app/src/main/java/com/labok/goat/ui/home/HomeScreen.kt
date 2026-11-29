@@ -1,5 +1,6 @@
 package com.labok.goat.ui.home
 
+import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.feature.statusbar.StatusBarHideCard
 import com.labok.goat.AppBuild
@@ -542,8 +543,8 @@ internal fun HomeScreen(
                                 AnimatedContent(
                                     targetState = shown,
                                     transitionSpec = {
-                                        (fadeIn(tween(260, delayMillis = 120)) + slideInVertically(tween(320, delayMillis = 120)) { it / 2 }) togetherWith
-                                            (fadeOut(tween(140)) + slideOutVertically(tween(180)) { -it / 2 })
+                                        (fadeIn(tween(LiquidMotion.FADE_IN_MS, delayMillis = 120, easing = LiquidMotion.Ease)) + slideInVertically(tween(LiquidMotion.APPEAR_MS, delayMillis = 120, easing = LiquidMotion.Appear)) { it / 2 }) togetherWith
+                                            (fadeOut(tween(LiquidMotion.FADE_OUT_MS, easing = LiquidMotion.Ease)) + slideOutVertically(tween(LiquidMotion.FADE_OUT_MS, easing = LiquidMotion.Ease)) { -it / 2 })
                                     },
                                     label = "title"
                                 ) { f ->
@@ -638,7 +639,7 @@ internal fun HomeScreen(
         // 서랍·시트가 덮으면 뒤 화면을 흐린다(덮개는 반투명이라 흐려진 화면이 살짝 비친다). 동작 줄이기면 바로 바꾼다.
         val reduce = LocalReduceMotion.current
         val covered = sheet != null || (!wide && drawer.targetValue == DrawerValue.Open)
-        val behind by animateDpAsState(if (covered) BEHIND_BLUR else 0.dp, if (reduce) snap() else tween(280), label = "behindBlur")
+        val behind by animateDpAsState(if (covered) BEHIND_BLUR else 0.dp, if (reduce) snap() else tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft), label = "behindBlur")
         // 줄 세기 화면이 덮는 동안 가려진 홈 카드가 화면 읽기 초점에 잡히지 않게 한다(QA 1차)
         val hideBehind = if (counting) Modifier.clearAndSetSemantics { } else Modifier
         if (wide) {

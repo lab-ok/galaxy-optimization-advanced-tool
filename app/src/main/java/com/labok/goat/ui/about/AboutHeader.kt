@@ -1,5 +1,6 @@
 package com.labok.goat.ui.about
 
+import com.labok.goat.ui.liquid.LiquidMotion
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -92,7 +93,7 @@ internal fun AboutHeader(title: String, subtitle: String) {
         }
         logo.moveTo(cx(), cy(), logoS, logoS, !reduce, corner = logoR)
         drop.moveTo(cx(), cy(), 4f * unit, 4f * unit, !reduce)
-        if (reduce) text.snapTo(1f) else text.animateTo(1f, tween(300, delayMillis = 140))
+        if (reduce) text.snapTo(1f) else text.animateTo(1f, tween(LiquidMotion.FADE_IN_MS, delayMillis = 140, easing = LiquidMotion.Ease))
     }
     LaunchedEffect(box, reduce) {
         if (reduce || box == IntSize.Zero) return@LaunchedEffect

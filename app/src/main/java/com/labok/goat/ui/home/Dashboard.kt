@@ -1,5 +1,6 @@
 package com.labok.goat.ui.home
 
+import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.data.appsize.DensityShell
 import android.content.Context
@@ -440,7 +441,7 @@ internal fun Dashboard(
                     Text(Copy.HOME_FAVORITES, color = c.muted, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = Gap.Tight, top = Gap.Item))
                 }
                 itemsIndexed(favs, key = { _, it -> "fav_" + it.name }) { i, item ->
-                    Box(Modifier.animateItem(fadeInSpec = if (reduce) snap() else tween(220, delayMillis = i * 28), placementSpec = if (reduce) snap() else spring(UiMotion.ratio(0.62f), UiMotion.stiffness(380f, 0.62f)), fadeOutSpec = if (reduce) snap() else tween(160))) {
+                    Box(Modifier.animateItem(fadeInSpec = if (reduce) snap() else tween(LiquidMotion.FADE_IN_MS, delayMillis = i * 28, easing = LiquidMotion.Ease), placementSpec = if (reduce) snap() else spring(UiMotion.ratio(0.62f), UiMotion.stiffness(380f, 0.62f)), fadeOutSpec = if (reduce) snap() else tween(160))) {
                         BlobCard(item, status(item), active(item), order = i + 1, intro = SystemClock.uptimeMillis() - shownAt < INTRO_MS) { at -> open(item, at) }
                     }
                 }
@@ -455,7 +456,7 @@ internal fun Dashboard(
                         count = "(${inSection.count(active)}/${inSection.size})",
                         features = inSection.map { it.label to active(it) },
                         expanded = expanded,
-                        modifier = Modifier.animateItem(fadeInSpec = if (reduce) snap() else tween(220), placementSpec = if (reduce) snap() else spring(UiMotion.ratio(0.62f), UiMotion.stiffness(380f, 0.62f)), fadeOutSpec = if (reduce) snap() else tween(160)),
+                        modifier = Modifier.animateItem(fadeInSpec = if (reduce) snap() else tween(LiquidMotion.FADE_IN_MS, easing = LiquidMotion.Ease), placementSpec = if (reduce) snap() else spring(UiMotion.ratio(0.62f), UiMotion.stiffness(380f, 0.62f)), fadeOutSpec = if (reduce) snap() else tween(160)),
                         onToggle = {
                             openSections = if (expanded) openSections - section.title else openSections + section.title
                             homePrefs.edit().putStringSet("open_sections", openSections).apply()
@@ -469,7 +470,7 @@ internal fun Dashboard(
             }
         } else {
             itemsIndexed(shown, key = { _, it -> it.name }) { i, item ->
-                Box(Modifier.animateItem(fadeInSpec = if (reduce) snap() else tween(220, delayMillis = i * 28), placementSpec = if (reduce) snap() else spring(UiMotion.ratio(0.62f), UiMotion.stiffness(380f, 0.62f)), fadeOutSpec = if (reduce) snap() else tween(160))) {
+                Box(Modifier.animateItem(fadeInSpec = if (reduce) snap() else tween(LiquidMotion.FADE_IN_MS, delayMillis = i * 28, easing = LiquidMotion.Ease), placementSpec = if (reduce) snap() else spring(UiMotion.ratio(0.62f), UiMotion.stiffness(380f, 0.62f)), fadeOutSpec = if (reduce) snap() else tween(160))) {
                     BlobCard(item, status(item), active(item), order = i + 1, intro = SystemClock.uptimeMillis() - shownAt < INTRO_MS) { at -> open(item, at) }
                 }
             }

@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
 
 /**
  * 누름 피드백(원본 press): 누르는 동안 옆으로 퍼지고(×1.14) 위아래로 눌렸다가(×0.84),
- * 떼면 pop 스프링으로 튕겨 돌아온다. 짧은 햅틱을 준다.
+ * 떼면 pop 스프링으로 튕겨 돌아온다. 짧은 햅틱을 준다. 빨리 떼도 누른 모습은 최소 0.14초 유지한다.
  */
 @Composable
 fun Modifier.liquidPress(
@@ -32,7 +32,14 @@ fun Modifier.liquidPress(
     val ax = remember { Animatable(1f) }
     val ay = remember { Animatable(1f) }
     var wasPressed by remember { mutableStateOf(false) }
+    var pressedAt by remember { mutableStateOf(0L) }
     LaunchedEffect(pressed) {
+        // holdPress(트래픽스): 손을 빨리 떼도 누른 모습을 최소 0.14초 둔다
+        if (pressed) pressedAt = System.currentTimeMillis()
+        else if (wasPressed) {
+            val held = System.currentTimeMillis() - pressedAt
+            if (held < LiquidMotion.HOLD_MIN_MS) kotlinx.coroutines.delay(LiquidMotion.HOLD_MIN_MS - held)
+        }
         // 누를 때 또렷하게, 뗄 때 가볍게(처음 그릴 때는 울리지 않는다)
         if (pressed) {
             haptics.press()
