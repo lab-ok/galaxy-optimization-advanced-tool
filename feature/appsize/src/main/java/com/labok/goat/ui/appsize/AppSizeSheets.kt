@@ -1,5 +1,6 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.liquid.SmoothShape
 import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.clickable
@@ -132,7 +133,7 @@ fun AppSizeGuideSheet() {
             if (showPc) stringResource(R.string.appsize_guide_pc_hide) else stringResource(R.string.appsize_guide_pc_show),
             color = c.muted,
             style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.clip(RoundedCornerShape(Radius.Row)).clickable { showPc = !showPc }.padding(Inset.TextButton)
+            modifier = Modifier.clip(SmoothShape(Radius.Row)).clickable { showPc = !showPc }.padding(Inset.TextButton)
         )
         if (showPc) {
             Text(

@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.liquid.SmoothShape
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -73,7 +74,7 @@ fun FlexTestScreen(onClose: () -> Unit) {
             Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .clip(RoundedCornerShape(Radius.Card))
+                .clip(SmoothShape(Radius.Card))
                 .background(lerp(c.bg, c.ink, split)),
             contentAlignment = Alignment.Center
         ) {
@@ -114,7 +115,7 @@ fun FlexTestScreen(onClose: () -> Unit) {
                 Modifier
                     .fillMaxWidth()
                     .weight(split.coerceAtLeast(0.01f))
-                    .clip(RoundedCornerShape(Radius.Card))
+                    .clip(SmoothShape(Radius.Card))
                     .background(c.surface)
                     .graphicsLayer { alpha = split },
                 contentAlignment = Alignment.Center

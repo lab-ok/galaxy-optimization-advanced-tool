@@ -1,5 +1,6 @@
 package com.labok.goat.ui.advanced
 
+import com.labok.goat.ui.liquid.SmoothShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -110,7 +111,7 @@ private fun DisplayItem(d: DisplayDensity, state: UiState) {
     val active = key != null && key == state.activeScreen?.key
     val panel = state.plan?.panels?.find { it.screen.key == key }
     val interaction = remember { MutableInteractionSource() }
-    val shape = RoundedCornerShape(LiquidShape.card)
+    val shape = SmoothShape(LiquidShape.card)
     // 누름 표시는 카드 모양(둥근 모서리) 안에서만: 카드가 살짝 눌리고 물결도 카드 곡률로 잘린다.
     GlassCard(
         modifier = Modifier

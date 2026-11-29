@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.data.lab.UsageTally
 import android.content.Context
 import android.content.Intent
@@ -273,7 +274,7 @@ private fun StatsBody(range: StatsRange, v: StatsView) {
             Modifier
                 .widthIn(max = ContentMaxWidth)
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(Radius.Card))
+                .clip(SmoothShape(Radius.Card))
                 .background(c.ink)
                 .padding(Gap.CardPadding)
         ) {
@@ -412,7 +413,7 @@ private fun MetricRow(m: Metric, r: UsageTally.Result, base: UsageTally.Result?,
     val valueText = format(m.kind, value, m.unit)
     val deltaColor = c.ink.copy(alpha = if (change?.startsWith("▲") == true) 1f else 0.5f)
     Row(Modifier.fillMaxWidth().padding(vertical = Inset.TableRow), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(Tile.Icon).clip(RoundedCornerShape(Tile.IconRadius)).background(c.ink.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(Tile.Icon).clip(SmoothShape(Tile.IconRadius)).background(c.ink.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) {
             StatGlyph(m.icon, c.ink, Modifier.size(Tile.IconGlyph))
         }
         Spacer(Modifier.width(Space.IconText))
@@ -703,7 +704,7 @@ private fun RankList(items: List<UsageTally.Rank>, unit: String) {
         items.forEachIndexed { i, item ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("${i + 1}", color = c.muted, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(18.dp))
-                Box(Modifier.size(Tile.AppSmall).clip(RoundedCornerShape(Tile.AppSmallRadius)).background(c.line.copy(alpha = 0.5f))) {
+                Box(Modifier.size(Tile.AppSmall).clip(SmoothShape(Tile.AppSmallRadius)).background(c.line.copy(alpha = 0.5f))) {
                     icons[item.pkg]?.let { Image(it, contentDescription = null, modifier = Modifier.fillMaxSize()) }
                 }
                 Spacer(Modifier.width(Space.Inline))
@@ -741,7 +742,7 @@ private fun BatteryTab() {
             BATTERY_METRICS.forEach { m ->
                 Spacer(Modifier.height(Gap.Tight))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(Tile.Icon).clip(RoundedCornerShape(Tile.IconRadius)).background(c.ink.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(Tile.Icon).clip(SmoothShape(Tile.IconRadius)).background(c.ink.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) {
                         StatGlyph(m.icon, c.ink, Modifier.size(Tile.IconGlyph))
                     }
                     Spacer(Modifier.width(Space.IconText))

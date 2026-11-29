@@ -91,7 +91,7 @@ private const val THEME_FADE_MS = 450
 
 /** 모양 토큰(원본: 컨트롤 알약 999px, 상자 12px — 모바일 터치 크기에 맞춰 키움). */
 object LiquidShape {
-    val card = 22.dp
+    val card = 43.dp
     val control = 44.dp
 }
 

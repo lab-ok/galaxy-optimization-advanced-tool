@@ -1,5 +1,6 @@
 package com.labok.goat.ui.home
 
+import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.data.appsize.DensityShell
 import android.content.Context
 import android.os.SystemClock
@@ -550,7 +551,7 @@ private fun CategoryRow(item: NavItem, status: String, on: Boolean, onClick: (Of
     var origin by remember { mutableStateOf(Offset.Zero) }
     var size by remember { mutableStateOf(IntSize.Zero) }
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.Box))
+        Modifier.fillMaxWidth().clip(SmoothShape(Radius.Box))
             .onGloballyPositioned { origin = it.positionInRoot() }
             .onSizeChanged { size = it }
             .semantics(mergeDescendants = true) {
@@ -565,7 +566,7 @@ private fun CategoryRow(item: NavItem, status: String, on: Boolean, onClick: (Of
         verticalAlignment = Alignment.CenterVertically
     ) {
         // 기능마다 아이콘(11-04): 켜진 기능은 잉크 바탕에 흰 아이콘, 꺼진 기능은 옅은 바탕
-        Box(Modifier.size(Tile.Icon).clip(RoundedCornerShape(Tile.IconRadius)).background(if (on) c.ink else c.ink.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(Tile.Icon).clip(SmoothShape(Tile.IconRadius)).background(if (on) c.ink else c.ink.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) {
             com.labok.goat.ui.nav.NavGlyph(item.icon, if (on) c.bg else c.ink.copy(alpha = 0.7f), Modifier.size(Tile.IconGlyph))
         }
         Spacer(Modifier.width(Space.IconText))
@@ -728,7 +729,7 @@ private fun BlobCard(item: NavItem, status: String, on: Boolean, order: Int, int
             verticalAlignment = Alignment.CenterVertically
         ) {
             // 꺼진 기능은 아이콘 칸을 살짝 연하게(켜지면 테두리와 함께 진해진다)
-            Box(Modifier.size(Tile.Large).clip(RoundedCornerShape(Tile.LargeRadius)).background(c.ink.copy(alpha = 0.45f + 0.55f * fill)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(Tile.Large).clip(SmoothShape(Tile.LargeRadius)).background(c.ink.copy(alpha = 0.45f + 0.55f * fill)), contentAlignment = Alignment.Center) {
                 NavGlyph(item.icon, c.onInk)
             }
             Spacer(Modifier.width(Space.IconText))

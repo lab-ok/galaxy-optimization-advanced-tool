@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.liquid.SmoothShape
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -208,8 +209,8 @@ private fun ClockPicker(selected: Int, onPick: (Int) -> Unit) {
                             scaleX = 0.94f + 0.06f * pick
                             scaleY = 0.94f + 0.06f * pick
                         }
-                        .clip(RoundedCornerShape(Radius.Box))
-                        .border(2.dp, c.ink.copy(alpha = pick), RoundedCornerShape(Radius.Box))
+                        .clip(SmoothShape(Radius.Box))
+                        .border(2.dp, c.ink.copy(alpha = pick), SmoothShape(Radius.Box))
                 ) {
                     StandbyClock(i, now, 80, false)
                 }

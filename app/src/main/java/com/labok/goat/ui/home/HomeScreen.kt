@@ -1,5 +1,6 @@
 package com.labok.goat.ui.home
 
+import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.feature.statusbar.StatusBarHideCard
 import com.labok.goat.AppBuild
 import android.Manifest
@@ -548,7 +549,7 @@ internal fun HomeScreen(
                                 ) { f ->
                                     // 메뉴 아이콘(사이드바·홈 타일과 같은 그림)과 제목
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Box(Modifier.size(Tile.Icon).clip(RoundedCornerShape(Tile.IconRadius)).background(c.ink), contentAlignment = Alignment.Center) {
+                                        Box(Modifier.size(Tile.Icon).clip(SmoothShape(Tile.IconRadius)).background(c.ink), contentAlignment = Alignment.Center) {
                                             NavGlyph(f.icon, c.onInk, Modifier.size(Tile.IconGlyph))
                                         }
                                         Spacer(Modifier.width(Space.IconText))
