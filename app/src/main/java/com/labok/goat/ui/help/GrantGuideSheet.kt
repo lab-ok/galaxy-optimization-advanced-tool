@@ -1,5 +1,6 @@
 package com.labok.goat.ui.help
 
+import com.labok.goat.ui.liquid.SmoothShape
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -254,7 +255,7 @@ private fun TroubleCard(items: List<GrantGuideContent.Trouble>, onCopy: (String)
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(Radius.Row))
+                    .clip(SmoothShape(Radius.Row))
                     .clickable { open = if (expanded) null else tr.title }
                     .padding(vertical = Gap.RowPad),
                 verticalAlignment = Alignment.CenterVertically

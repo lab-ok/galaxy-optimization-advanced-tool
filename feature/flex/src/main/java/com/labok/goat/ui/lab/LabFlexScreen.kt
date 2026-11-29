@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.AppHooks
 import android.content.Intent
 import androidx.compose.animation.animateColorAsState
@@ -394,7 +395,7 @@ fun FlexHelpSheet() {
 private fun FlexAppRow(app: AppEntry, mode: Int, open: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier, onChange: (Int) -> Unit) {
     val c = LocalLiquid.current
     val reduce = LocalReduceMotion.current
-    val shape = RoundedCornerShape(Radius.Card)
+    val shape = SmoothShape(Radius.Card)
     val border by animateColorAsState(if (open) c.ink.copy(alpha = 0.5f) else c.line, Springs.calm(reduce), label = "flexRowBorder")
     val squash = remember { Animatable(1f) }
     LaunchedEffect(open) {
@@ -418,7 +419,7 @@ private fun FlexAppRow(app: AppEntry, mode: Int, open: Boolean, onToggle: () -> 
             .animateContentSize(spring(UiMotion.ratio(0.62f), UiMotion.stiffness(260f, 0.62f)))
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(Tile.App).clip(RoundedCornerShape(Tile.AppRadius))) { app.icon?.let { Image(it, null, Modifier.size(38.dp)) } }
+            Box(Modifier.size(Tile.App).clip(SmoothShape(Tile.AppRadius))) { app.icon?.let { Image(it, null, Modifier.size(38.dp)) } }
             Spacer(Modifier.width(Space.IconText))
             Column(Modifier.weight(1f)) {
                 Text(app.label, color = c.ink, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)

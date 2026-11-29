@@ -1,5 +1,6 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.AppHooks
 import com.labok.goat.ui.components.Section
 import android.Manifest
@@ -364,7 +365,7 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
                                 Copy.APP_SIZE_RESET_ACTION,
                                 color = c.danger,
                                 style = MaterialTheme.typography.labelLarge,
-                                modifier = Modifier.clip(RoundedCornerShape(Radius.Row)).clickable(onClick = onReset).padding(Inset.TextButton)
+                                modifier = Modifier.clip(SmoothShape(Radius.Row)).clickable(onClick = onReset).padding(Inset.TextButton)
                             )
                         }
                     }
@@ -417,7 +418,7 @@ private fun AppRow(
 ) {
     val c = LocalLiquid.current
     val on = value != null && value > 0
-    val shape = RoundedCornerShape(Radius.Card)
+    val shape = SmoothShape(Radius.Card)
     val border by animateColorAsState(if (expanded) c.ink.copy(alpha = 0.5f) else c.line, label = "row")
     Column(
         modifier
@@ -434,7 +435,7 @@ private fun AppRow(
                 .padding(Inset.Row),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(Modifier.size(Tile.App).clip(RoundedCornerShape(Tile.AppRadius))) { app.icon?.let { Image(it, null, Modifier.size(38.dp)) } }
+            Box(Modifier.size(Tile.App).clip(SmoothShape(Tile.AppRadius))) { app.icon?.let { Image(it, null, Modifier.size(38.dp)) } }
             Spacer(Modifier.width(Space.IconText))
             Column(Modifier.weight(1f)) {
                 Text(app.label, color = c.ink, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)

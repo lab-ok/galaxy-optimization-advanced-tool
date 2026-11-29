@@ -26,7 +26,7 @@ fun GlassCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val c = LocalLiquid.current
-    val shape = RoundedCornerShape(LiquidShape.card)
+    val shape = SmoothShape(LiquidShape.card)
     Column(
         modifier
             .fillMaxWidth()

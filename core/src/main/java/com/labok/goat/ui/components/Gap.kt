@@ -118,8 +118,8 @@ object Inset {
  */
 object Radius {
     val Card = LiquidShape.card
-    val Box = 14.dp
-    val Row = 12.dp
+    val Box = 27.dp
+    val Row = 13.dp
 }
 
 /** 알약 모양(배지·태그·칭호·버튼·막대). */

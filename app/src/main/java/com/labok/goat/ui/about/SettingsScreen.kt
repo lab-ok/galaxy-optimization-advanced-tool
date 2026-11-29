@@ -1,5 +1,6 @@
 package com.labok.goat.ui.about
 
+import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.ui.liquid.LiquidRadioRow
 import com.labok.goat.ui.liquid.LiquidRadioGroup
 import com.labok.goat.ui.text.AppLanguage
@@ -288,7 +289,7 @@ private fun SectionTitle(text: String) {
 private fun InfoLink(label: String, detail: String, onClick: () -> Unit) {
     val c = LocalLiquid.current
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.Row)).clickable(onClick = onClick).padding(vertical = Gap.RowPad),
+        Modifier.fillMaxWidth().clip(SmoothShape(Radius.Row)).clickable(onClick = onClick).padding(vertical = Gap.RowPad),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
@@ -386,7 +387,7 @@ private fun GoatStylePicker() {
         onSelect = { UiGoat.set(context, it) },
         height = 84.dp,
         content = { style, _ ->
-            icons[style]?.let { Image(it, contentDescription = null, modifier = Modifier.size(Tile.Preview).clip(RoundedCornerShape(Tile.PreviewRadius))) }
+            icons[style]?.let { Image(it, contentDescription = null, modifier = Modifier.size(Tile.Preview).clip(SmoothShape(Tile.PreviewRadius))) }
         }
     )
 }

@@ -1,5 +1,6 @@
 package com.labok.goat.ui.components
 
+import com.labok.goat.ui.liquid.SmoothShape
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -72,7 +73,7 @@ fun SheetColumn(
 @Composable
 fun DangerConfirmBox(message: String, note: String? = null, actions: @Composable RowScope.() -> Unit) {
     val c = LocalLiquid.current
-    val shape = RoundedCornerShape(Radius.Box)
+    val shape = SmoothShape(Radius.Box)
     Column(
         Modifier
             .fillMaxWidth()

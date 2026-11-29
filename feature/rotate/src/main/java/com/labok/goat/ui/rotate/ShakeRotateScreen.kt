@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.liquid.SmoothShape
 import android.database.ContentObserver
 import android.os.Handler
 import android.os.Looper
@@ -299,7 +300,7 @@ fun ShakeRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onCali
                 GlassCard {
                     // 고급 설정(접었다 펴기): 흔들기를 알아보는 세부값(횟수·빠르기·손목 회전·탭 거르기)만 맨 아래에 접어 둔다. 자동 맞추기가 앞의 셋을 함께 맞춘다
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.Row)).clickable { advanced = !advanced },
+                        Modifier.fillMaxWidth().clip(SmoothShape(Radius.Row)).clickable { advanced = !advanced },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(Modifier.weight(1f)) {

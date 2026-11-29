@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.liquid.SmoothShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -135,7 +136,7 @@ fun AnimationScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide: 
                     Text(Copy.ANIM_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
                     Spacer(Modifier.height(Gap.Section))
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.Row)).clickable { detail = !detail },
+                        Modifier.fillMaxWidth().clip(SmoothShape(Radius.Row)).clickable { detail = !detail },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(Modifier.weight(1f)) {

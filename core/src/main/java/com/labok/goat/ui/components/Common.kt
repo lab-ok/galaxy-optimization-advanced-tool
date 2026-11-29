@@ -1,5 +1,6 @@
 package com.labok.goat.ui.components
 
+import com.labok.goat.ui.liquid.SmoothShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -59,7 +60,7 @@ fun InfoRow(key: String, value: String, emphasize: Boolean = false) {
 @Composable
 fun CommandBox(text: String, onCopy: () -> Unit, extra: @Composable (() -> Unit)? = null) {
     val c = LocalLiquid.current
-    val shape = RoundedCornerShape(Radius.Box)
+    val shape = SmoothShape(Radius.Box)
     Column(
         Modifier
             .fillMaxWidth()
