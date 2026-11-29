@@ -117,7 +117,6 @@ object Copy {
     val MENU_SECTION_SOUND: String get() = s(R.string.menu_section_sound)
     val MENU_SECTION_CLEAN: String get() = s(R.string.menu_section_clean)
     val MENU_SECTION_SHARE: String get() = s(R.string.menu_section_share)
-    val NAV_LAB_TAG: String get() = s(R.string.nav_lab_tag)
 
     // 홈
     val HOME_PERMISSION: String get() = s(R.string.home_permission)

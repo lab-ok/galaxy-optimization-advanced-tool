@@ -2,6 +2,14 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.58.6 · 2026-11-29
+
+<sub>숨은 기능을 다듬었습니다(시험 버전). / Polished hidden features (test version).</sub>
+
+#### 변경 / Changed
+
+- <sub>숨은 기능을 다듬었습니다. / Polished hidden features.</sub>
+
 ### GOAT 1.58.5 · 2026-11-29
 
 <sub>화면 모서리·누름 표시·움직임을 새 표준으로 맞췄습니다(시험 버전). / Unified corners, press feedback and motion with the new standard (test version).</sub>

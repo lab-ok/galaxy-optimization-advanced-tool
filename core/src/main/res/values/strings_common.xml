@@ -81,7 +81,6 @@
     <string name="menu_section_sound">Sound &amp; Connections</string>
     <string name="menu_section_clean">App Cleanup</string>
     <string name="menu_section_share">Sharing</string>
-    <string name="nav_lab_tag">Lab</string>
     <string name="home_permission">System settings permission</string>
     <string name="home_shizuku">Shizuku connection</string>
     <string name="bloat_intro_title">Turn off unused built-in apps</string>
