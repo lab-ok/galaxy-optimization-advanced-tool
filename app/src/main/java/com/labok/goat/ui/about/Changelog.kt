@@ -1,5 +1,7 @@
 package com.labok.goat.ui.about
 
+import com.labok.goat.ui.liquid.LiquidExpand
+import com.labok.goat.ui.liquid.ExpandChevron
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -3330,10 +3332,9 @@ private fun ReleaseCard(r: Release, initiallyOpen: Boolean) {
                 Text("${r.version} · ${r.date}", fontWeight = FontWeight.SemiBold, color = c.ink)
                 Text(summary, color = c.muted, style = MaterialTheme.typography.bodySmall)
             }
-            val turn by animateFloatAsState(if (open) 180f else 0f, label = "chevron")
-            Icon(Icons.Outlined.KeyboardArrowDown, null, tint = c.ink, modifier = Modifier.graphicsLayer { rotationZ = turn })
+            ExpandChevron(open)
         }
-        AnimatedVisibility(open, enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+        LiquidExpand(open) {
             Column(Modifier.padding(start = Gap.CardPadding, end = Gap.CardPadding, bottom = Gap.CardPadding)) {
                 sections.forEachIndexed { i, (title, items) ->
                     // 첫 묶음은 머리 줄의 아래 여백이 위 간격을 대신한다

@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.liquid.LiquidExpand
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -210,7 +211,7 @@ fun ShakeCalibrationSheet(onClose: () -> Unit) {
             Spacer(Modifier.height(Gap.Item))
             Column(Modifier.fillMaxWidth()) {
                 LiquidButton(Copy.FLUID_TUNE, modifier = Modifier.fillMaxWidth(), primary = false, onClick = { tuning = !tuning })
-                AnimatedVisibility(tuning, enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                LiquidExpand(tuning) {
                     FluidTuner(tune, onChange = { tune = it })
                 }
             }

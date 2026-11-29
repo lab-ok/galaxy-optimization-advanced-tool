@@ -1,5 +1,7 @@
 package com.labok.goat.ui.home
 
+import com.labok.goat.ui.liquid.LiquidExpand
+import com.labok.goat.ui.liquid.ExpandChevron
 import com.labok.goat.ui.liquid.LiquidEmptyState
 import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.SmoothShape
@@ -540,10 +542,9 @@ private fun CategoryCard(
                 }
                 androidx.compose.material3.Text(summary, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            val turn by animateFloatAsState(if (expanded) 180f else 0f, label = "chevron")
-            Icon(Icons.Outlined.KeyboardArrowDown, null, tint = c.ink, modifier = Modifier.graphicsLayer { rotationZ = turn })
+            ExpandChevron(expanded)
         }
-        AnimatedVisibility(expanded, enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+        LiquidExpand(expanded) {
             Column(Modifier.padding(start = Gap.CardPadding, end = Gap.CardPadding, bottom = Gap.Item)) { content() }
         }
     }

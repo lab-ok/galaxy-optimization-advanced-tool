@@ -205,8 +205,6 @@ fun LiquidAccordion(
     content: @Composable () -> Unit
 ) {
     val c = LocalLiquid.current
-    val reduce = LocalReduceMotion.current
-    val turn by animateFloatAsState(if (open) 180f else 0f, if (reduce) tween(0) else tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft), label = "accTurn")
     Column(modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().clip(SmoothShape(INNER_RADIUS)).clickable(role = Role.Button, onClick = onToggle).padding(vertical = 6.dp),
@@ -216,7 +214,7 @@ fun LiquidAccordion(
                 Text(title, color = c.ink, fontWeight = FontWeight.SemiBold)
                 if (subtitle != null) Text(subtitle, color = c.muted, style = MaterialTheme.typography.bodySmall)
             }
-            Icon(Icons.Outlined.KeyboardArrowDown, null, tint = c.ink, modifier = Modifier.rotate(turn))
+            ExpandChevron(open)
         }
         LiquidExpand(open, content)
     }
@@ -228,7 +226,16 @@ fun LiquidExpand(visible: Boolean, content: @Composable () -> Unit) {
     val reduce = LocalReduceMotion.current
     AnimatedVisibility(
         visible,
-        enter = if (reduce) fadeIn(tween(0)) else expandVertically(tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft)) + fadeIn(tween(LiquidMotion.FADE_IN_MS, easing = LiquidMotion.Ease)),
+        enter = if (reduce) fadeIn(tween(0)) else expandVertically(tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft), expandFrom = Alignment.Top) + fadeIn(tween(LiquidMotion.FADE_IN_MS, easing = LiquidMotion.Ease)),
         exit = if (reduce) fadeOut(tween(0)) else shrinkVertically(tween(LiquidMotion.COLLAPSE_MS, easing = LiquidMotion.Soft)) + fadeOut(tween(LiquidMotion.FADE_OUT_MS, easing = LiquidMotion.Ease))
     ) { content() }
+}
+
+/** 접기 화살표: 펼치면 위로 돈다(펼침과 같은 0.3초 부드러운 감속). 카드 전체가 머리인 접기도 이 화살표를 쓴다. */
+@Composable
+fun ExpandChevron(open: Boolean, modifier: Modifier = Modifier) {
+    val c = LocalLiquid.current
+    val reduce = LocalReduceMotion.current
+    val turn by animateFloatAsState(if (open) 180f else 0f, if (reduce) tween(0) else tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft), label = "chevron")
+    Icon(Icons.Outlined.KeyboardArrowDown, null, tint = c.ink, modifier = modifier.rotate(turn))
 }

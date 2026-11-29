@@ -1,5 +1,6 @@
 package com.labok.goat.ui.home
 
+import com.labok.goat.ui.liquid.LiquidExpand
 import com.labok.goat.ui.text.Particle
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -286,7 +287,7 @@ internal fun SizeCard(state: UiState, vm: HomeViewModel, onTest: () -> Unit) {
         // 처음 적용하면 접히는 동안 목표가 생겨 '되돌리기'가 잠깐 나타났다(1.24.8 점검). 보이는 동안 정한 버튼 구성을 접힐 때도 쓴다
         val revertShown = remember { booleanArrayOf(false) }
         if (pending) revertShown[0] = state.target != null
-        AnimatedVisibility(pending, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+        LiquidExpand(pending) {
             Column {
                 Spacer(Modifier.height(Gap.Item))
                 Text(Copy.SIZE_PENDING, color = c.muted, style = MaterialTheme.typography.bodySmall)
