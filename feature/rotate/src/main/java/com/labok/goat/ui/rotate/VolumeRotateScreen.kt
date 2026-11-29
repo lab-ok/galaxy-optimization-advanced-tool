@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.components.NeedSetupCard
 import android.hardware.display.DisplayManager
 import android.os.Handler
 import android.os.Looper
@@ -112,12 +113,7 @@ fun VolumeRotateScreen(contentPadding: PaddingValues, permitted: Boolean, onGuid
         if (!permitted) {
             item(key = "permission") {
                 Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.STATUS_NEED_SETUP, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.TODO_SETUP_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidButton(Copy.MENU_GUIDE, onClick = onGuide, modifier = Modifier.fillMaxWidth())
-                    }
+                    NeedSetupCard(onGuide)
                 }
             }
         }

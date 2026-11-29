@@ -1,5 +1,7 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.LiquidConfirmDialog
+import com.labok.goat.ui.components.NeedShizukuCard
 import android.content.pm.PackageManager
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -142,12 +144,7 @@ fun BloatScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         if (!ready) {
             item(key = "connect") {
                 Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.NEED_SHIZUKU_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.NEED_SHIZUKU_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidButton(Copy.SHIZUKU_CONNECT, onClick = onConnect, modifier = Modifier.fillMaxWidth())
-                    }
+                    NeedShizukuCard(onConnect)
                 }
             }
         }
@@ -220,17 +217,15 @@ fun BloatScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     }
 
     confirm?.let { app ->
-        AlertDialog(
-            onDismissRequest = { confirm = null },
-            title = { Text(stringResource(R.string.tweaks_bloat_confirm_title_fmt, app.name)) },
-            text = { Text(stringResource(R.string.tweaks_bloat_confirm_body_fmt, app.note)) },
-            confirmButton = {
-                TextButton(onClick = {
+        LiquidConfirmDialog(
+            title = stringResource(R.string.tweaks_bloat_confirm_title_fmt, app.name),
+            body = stringResource(R.string.tweaks_bloat_confirm_body_fmt, app.note),
+            confirm = Copy.CONFIRM_TURN_OFF,
+            onConfirm = {
                     confirm = null
                     apply(app, off = true)
-                }) { Text(Copy.CONFIRM_TURN_OFF) }
             },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text(Copy.CANCEL) } }
+            onDismiss = { confirm = null }
         )
     }
 }

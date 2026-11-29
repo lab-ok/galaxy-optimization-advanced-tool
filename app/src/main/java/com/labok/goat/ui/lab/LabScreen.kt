@@ -43,6 +43,8 @@ import com.labok.goat.data.lab.UnfoldLock
 import com.labok.goat.data.log.PublicLogFile
 import com.labok.goat.ui.components.Gap
 import com.labok.goat.ui.components.Space
+import com.labok.goat.ui.liquid.LiquidAccordion
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.labok.goat.ui.liquid.GlassCard
 import com.labok.goat.ui.liquid.LiquidButton
 import com.labok.goat.ui.liquid.LiquidButtonPair
@@ -100,6 +102,16 @@ internal fun LabScreen(contentPadding: PaddingValues) {
                 color = c.muted,
                 style = MaterialTheme.typography.bodySmall
             )
+        }
+        Spacer(Modifier.height(Gap.Card))
+        // UX 레퍼런스(261129): 리퀴드 표준 부품 견본. 펼치면 아래에 부품 카드들이 이어진다
+        var ux by rememberSaveable { mutableStateOf(false) }
+        GlassCard {
+            LiquidAccordion("UX 레퍼런스", open = ux, onToggle = { ux = !ux }, subtitle = "리퀴드 표준 부품 모음입니다. 새 화면은 이 부품으로만 만듭니다.") {}
+        }
+        if (ux) {
+            Spacer(Modifier.height(Gap.Card))
+            UxReference()
         }
         Spacer(Modifier.height(Gap.Card))
         // 비교 결과 줄이 생길 때 아래 카드가 튀지 않게 높이를 이어 준다(1.24.8 점검)

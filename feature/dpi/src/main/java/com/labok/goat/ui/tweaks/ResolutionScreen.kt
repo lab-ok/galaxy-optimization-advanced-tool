@@ -1,5 +1,7 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.LiquidConfirmDialog
+import com.labok.goat.ui.components.NeedSetupCard
 import com.labok.goat.AppHooks
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -124,12 +126,7 @@ fun ResolutionScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide:
             }
             !permitted -> item(key = "permission") {
                 Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.STATUS_NEED_SETUP, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.TODO_SETUP_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidButton(Copy.MENU_GUIDE, onClick = onGuide, modifier = Modifier.fillMaxWidth())
-                    }
+                    NeedSetupCard(onGuide)
                 }
             }
         }
@@ -172,17 +169,15 @@ fun ResolutionScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide:
     }
 
     ask?.let { o ->
-        AlertDialog(
-            onDismissRequest = { ask = null },
-            title = { Text(Copy.RES_APPS_TITLE) },
-            text = { Text(Copy.resAppsBody(AppHooks.savedAppDensityCount(context))) },
-            confirmButton = {
-                TextButton(onClick = {
+        LiquidConfirmDialog(
+            title = Copy.RES_APPS_TITLE,
+            body = Copy.resAppsBody(AppHooks.savedAppDensityCount(context)),
+            confirm = Copy.RES_APPS_OK,
+            onConfirm = {
                     ask = null
                     apply(o)
-                }) { Text(Copy.RES_APPS_OK) }
             },
-            dismissButton = { TextButton(onClick = { ask = null }) { Text(Copy.CANCEL) } }
+            onDismiss = { ask = null }
         )
     }
 }
