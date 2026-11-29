@@ -133,7 +133,7 @@ internal fun SensorLiveCard() {
     GlassCard(Modifier.animateContentSize()) {
         Text("센서 동작 테스트", fontWeight = FontWeight.SemiBold, color = c.ink)
         Text(
-            "켜 두면 손 쥠(grip)·근접 센서 값을 실시간으로 보여 줍니다. 값이 바뀔 때마다 그 줄이 깜빡이고 진동하며 아래에 기록됩니다. 손 쥠 센서는 1이 닿음·쥠, 2가 뗌입니다. 입력 장치 줄은 Shizuku가 필요합니다.",
+            "손 쥠·근접 센서 값을 실시간으로 봅니다. 값이 바뀌면 그 줄이 깜빡이고 진동합니다. 손 쥠은 1이 닿음, 2가 뗌입니다. 손 쥠 센서는 와이파이에서는 꺼져 있고 LTE에서도 들쭉날쭉합니다. 입력 장치 줄은 Shizuku가 필요합니다.",
             color = c.muted,
             style = MaterialTheme.typography.bodySmall
         )
