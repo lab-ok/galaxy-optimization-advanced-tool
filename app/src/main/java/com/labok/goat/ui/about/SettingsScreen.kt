@@ -1,5 +1,6 @@
 package com.labok.goat.ui.about
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.NoticeKind
 import com.labok.goat.ui.liquid.LiquidNotice
 import com.labok.goat.ui.liquid.SmoothShape
@@ -107,106 +108,96 @@ internal fun SettingsScreen(contentPadding: PaddingValues, onAbout: () -> Unit, 
         item(key = "settingsTitle") { SectionTitle(Copy.SETTINGS_SECTION) }
         item(key = "update") { Box(Modifier.widthIn(max = ContentMaxWidth)) { UpdateCard(manual = true) } }
         item(key = "motion") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.MOTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.MOTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    var v by remember { mutableIntStateOf(UiMotion.percent) }
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSlider(
-                        value = v,
-                        range = 0..UiMotion.MAX_PERCENT,
-                        onValueChange = {
-                            v = it
-                            UiMotion.set(context, it)
-                        },
-                        onValueChangeFinished = { UiMotion.set(context, v) },
-                        valueText = { "$it%" },
-                        description = Copy.MOTION_TITLE
-                    )
-                    var demo by remember { mutableStateOf(false) }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(Copy.MOTION_PREVIEW, color = c.muted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                        LiquidSwitch(demo, { demo = it }, label = Copy.MOTION_PREVIEW)
-                    }
+            FeatureCard {
+                Text(Copy.MOTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.MOTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                var v by remember { mutableIntStateOf(UiMotion.percent) }
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSlider(
+                    value = v,
+                    range = 0..UiMotion.MAX_PERCENT,
+                    onValueChange = {
+                        v = it
+                        UiMotion.set(context, it)
+                    },
+                    onValueChangeFinished = { UiMotion.set(context, v) },
+                    valueText = { "$it%" },
+                    description = Copy.MOTION_TITLE
+                )
+                var demo by remember { mutableStateOf(false) }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(Copy.MOTION_PREVIEW, color = c.muted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                    LiquidSwitch(demo, { demo = it }, label = Copy.MOTION_PREVIEW)
                 }
             }
         }
         item(key = "speed") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.SPEED_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.SPEED_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    var sp by remember { mutableIntStateOf(UiMotion.speedPercent) }
-                    // 조절바 손잡이 방울도 바뀐 속도로 움직여 바로 느껴 본다
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSlider(
-                        value = sp,
-                        range = UiMotion.SPEED_MIN..UiMotion.SPEED_MAX,
-                        onValueChange = {
-                            sp = it
-                            UiMotion.setSpeed(context, it)
-                        },
-                        onValueChangeFinished = { UiMotion.setSpeed(context, sp) },
-                        valueText = { "$it%" },
-                        description = Copy.SPEED_TITLE
-                    )
-                }
+            FeatureCard {
+                Text(Copy.SPEED_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.SPEED_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                var sp by remember { mutableIntStateOf(UiMotion.speedPercent) }
+                // 조절바 손잡이 방울도 바뀐 속도로 움직여 바로 느껴 본다
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSlider(
+                    value = sp,
+                    range = UiMotion.SPEED_MIN..UiMotion.SPEED_MAX,
+                    onValueChange = {
+                        sp = it
+                        UiMotion.setSpeed(context, it)
+                    },
+                    onValueChangeFinished = { UiMotion.setSpeed(context, sp) },
+                    valueText = { "$it%" },
+                    description = Copy.SPEED_TITLE
+                )
             }
         }
         item(key = "ink") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    NewTag(NewBadge.INK_TONES, Modifier.padding(bottom = Gap.Item))
-                    Text(Copy.INK_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.INK_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidChips(
-                        options = UiInk.Mode.entries,
-                        selected = UiInk.mode,
-                        label = { if (it == UiInk.Mode.THEME) Copy.INK_THEME else Copy.DEFAULT },
-                        onSelect = { UiInk.set(context, it) }
-                    )
-                    // 갤럭시 테마일 때: 색상 팔레트의 강조색 1~3을 진하게·중간 두 단계로 보여 주고 하나를 고른다
-                    AnimatedVisibility(UiInk.mode == UiInk.Mode.THEME) {
-                        Column {
-                            Spacer(Modifier.height(Gap.Item))
-                            InkTones()
-                        }
+            FeatureCard {
+                NewTag(NewBadge.INK_TONES, Modifier.padding(bottom = Gap.Item))
+                Text(Copy.INK_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.INK_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                LiquidChips(
+                    options = UiInk.Mode.entries,
+                    selected = UiInk.mode,
+                    label = { if (it == UiInk.Mode.THEME) Copy.INK_THEME else Copy.DEFAULT },
+                    onSelect = { UiInk.set(context, it) }
+                )
+                // 갤럭시 테마일 때: 색상 팔레트의 강조색 1~3을 진하게·중간 두 단계로 보여 주고 하나를 고른다
+                AnimatedVisibility(UiInk.mode == UiInk.Mode.THEME) {
+                    Column {
+                        Spacer(Modifier.height(Gap.Item))
+                        InkTones()
                     }
                 }
             }
         }
         item(key = "goatStyle") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.GOAT_STYLE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.GOAT_STYLE_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    GoatStylePicker()
-                }
+            FeatureCard {
+                Text(Copy.GOAT_STYLE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.GOAT_STYLE_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                GoatStylePicker()
             }
         }
         item(key = "haptic") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.HAPTIC_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.HAPTIC_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    var h by remember { mutableIntStateOf(UiHaptics.level) }
-                    // 조절바 칸이 바뀔 때마다 그 세기로 틱이 울려(조절바의 기본 동작) 바로 느껴 본다
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSlider(
-                        value = h,
-                        range = 0..UiHaptics.MAX,
-                        onValueChange = {
-                            h = it
-                            UiHaptics.set(context, it)
-                        },
-                        onValueChangeFinished = { UiHaptics.set(context, h) },
-                        valueText = { if (it == 0) Copy.text(R.string.about_haptic_off) else "$it%" },
-                        description = Copy.HAPTIC_TITLE
-                    )
-                }
+            FeatureCard {
+                Text(Copy.HAPTIC_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.HAPTIC_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                var h by remember { mutableIntStateOf(UiHaptics.level) }
+                // 조절바 칸이 바뀔 때마다 그 세기로 틱이 울려(조절바의 기본 동작) 바로 느껴 본다
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSlider(
+                    value = h,
+                    range = 0..UiHaptics.MAX,
+                    onValueChange = {
+                        h = it
+                        UiHaptics.set(context, it)
+                    },
+                    onValueChangeFinished = { UiHaptics.set(context, h) },
+                    valueText = { if (it == 0) Copy.text(R.string.about_haptic_off) else "$it%" },
+                    description = Copy.HAPTIC_TITLE
+                )
             }
         }
         // Shizuku: 무선 디버깅은 Shizuku를 시작할 때만 필요하다. 여러 기능이 같이 쓰는 연결이라 앱 설정에 둔다.
@@ -239,23 +230,21 @@ internal fun SettingsScreen(contentPadding: PaddingValues, onAbout: () -> Unit, 
         }
         // 언어는 「정보」 바로 위에 둔다(11-11 소장님)
         item(key = "language") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(stringResource(R.string.settings_language_title), fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(stringResource(R.string.settings_language_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    // 언어마다 그 나라 국기를 앞에 붙인다(11-11 소장님). 시스템 기본은 지구본
-                    var lang by remember { mutableStateOf(AppLanguage.current(context)) }
-                    LiquidRadioGroup {
-                        AppLanguage.Option.entries.forEach { o ->
-                            val name = if (o == AppLanguage.Option.SYSTEM) stringResource(R.string.settings_language_system) else o.label
-                            LiquidRadioRow("${o.flag}  $name", null, lang == o, true) {
-                                if (lang == o) return@LiquidRadioRow
-                                lang = o
-                                AppLanguage.set(context, o)
-                                // Android 12 이하는 시스템이 다시 그리지 않으므로 화면을 다시 띄운다
-                                if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) (context as? android.app.Activity)?.recreate()
-                            }
+            FeatureCard {
+                Text(stringResource(R.string.settings_language_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(stringResource(R.string.settings_language_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                // 언어마다 그 나라 국기를 앞에 붙인다(11-11 소장님). 시스템 기본은 지구본
+                var lang by remember { mutableStateOf(AppLanguage.current(context)) }
+                LiquidRadioGroup {
+                    AppLanguage.Option.entries.forEach { o ->
+                        val name = if (o == AppLanguage.Option.SYSTEM) stringResource(R.string.settings_language_system) else o.label
+                        LiquidRadioRow("${o.flag}  $name", null, lang == o, true) {
+                            if (lang == o) return@LiquidRadioRow
+                            lang = o
+                            AppLanguage.set(context, o)
+                            // Android 12 이하는 시스템이 다시 그리지 않으므로 화면을 다시 띄운다
+                            if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) (context as? android.app.Activity)?.recreate()
                         }
                     }
                 }
@@ -263,14 +252,12 @@ internal fun SettingsScreen(contentPadding: PaddingValues, onAbout: () -> Unit, 
         }
         item(key = "infoTitle") { SectionTitle(Copy.INFO_SECTION) }
         item(key = "info") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Column(Modifier.rowListEdges()) {
-                        val perms = AppPermissions.all
-                        InfoLink(Copy.MENU_ABOUT, stringResource(R.string.about_info_link_fmt, AppBuild.versionName), onAbout)
-                        InfoLink(Copy.INFO_CHANGELOG, CHANGELOG.first().let { stringResource(R.string.about_changelog_latest_fmt, it.version.removePrefix("GOAT "), it.date) }, onChangelog)
-                        InfoLink(Copy.INFO_PERMISSIONS, stringResource(R.string.about_permissions_count_fmt, perms.size, perms.count { AppPermissions.granted(context, it) }), onPermissions)
-                    }
+            FeatureCard {
+                Column(Modifier.rowListEdges()) {
+                    val perms = AppPermissions.all
+                    InfoLink(Copy.MENU_ABOUT, stringResource(R.string.about_info_link_fmt, AppBuild.versionName), onAbout)
+                    InfoLink(Copy.INFO_CHANGELOG, CHANGELOG.first().let { stringResource(R.string.about_changelog_latest_fmt, it.version.removePrefix("GOAT "), it.date) }, onChangelog)
+                    InfoLink(Copy.INFO_PERMISSIONS, stringResource(R.string.about_permissions_count_fmt, perms.size, perms.count { AppPermissions.granted(context, it) }), onPermissions)
                 }
             }
         }

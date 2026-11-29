@@ -1,5 +1,6 @@
 package com.labok.goat.ui.camera
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -77,65 +78,59 @@ fun CameraMuteScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "intro") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.CAMERA_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.CAMERA_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    ShutterArt()
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSwitchRow(
-                        title = Copy.FEATURE_CAMERA_MUTE,
-                        desc = when (state) {
-                                    CameraMute.State.MUTED -> Copy.CAMERA_STATE_MUTED
-                                    CameraMute.State.FORCED -> Copy.CAMERA_STATE_FORCED
-                                    CameraMute.State.NONE -> Copy.CAMERA_STATE_NONE
-                                    CameraMute.State.UNKNOWN -> Copy.SHIZUKU_STATE_UNKNOWN
-                                },
-                        checked = state == CameraMute.State.MUTED,
-                        enabled = ready && !busy && state != CameraMute.State.NONE,
-                        onChange = { want ->
-                            busy = true
-                            scope.launch {
-                                val ok = withContext(Dispatchers.IO) { CameraMute.set(context, want, "스위치") }
-                                busy = false
-                                Toast.makeText(context, if (ok) (if (want) Copy.CAMERA_TOAST_MUTED else Copy.CAMERA_TOAST_RESTORED) else Copy.SHIZUKU_FAILED, Toast.LENGTH_SHORT).show()
-                            }
+            FeatureCard {
+                Text(Copy.CAMERA_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.CAMERA_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                ShutterArt()
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSwitchRow(
+                    title = Copy.FEATURE_CAMERA_MUTE,
+                    desc = when (state) {
+                                CameraMute.State.MUTED -> Copy.CAMERA_STATE_MUTED
+                                CameraMute.State.FORCED -> Copy.CAMERA_STATE_FORCED
+                                CameraMute.State.NONE -> Copy.CAMERA_STATE_NONE
+                                CameraMute.State.UNKNOWN -> Copy.SHIZUKU_STATE_UNKNOWN
+                            },
+                    checked = state == CameraMute.State.MUTED,
+                    enabled = ready && !busy && state != CameraMute.State.NONE,
+                    onChange = { want ->
+                        busy = true
+                        scope.launch {
+                            val ok = withContext(Dispatchers.IO) { CameraMute.set(context, want, "스위치") }
+                            busy = false
+                            Toast.makeText(context, if (ok) (if (want) Copy.CAMERA_TOAST_MUTED else Copy.CAMERA_TOAST_RESTORED) else Copy.SHIZUKU_FAILED, Toast.LENGTH_SHORT).show()
                         }
-                    )
-                    // 강제 설정이 없어 켤 수 없는 기기에는 '켜 두면' 안내를 보이지 않는다(1.24.8 점검)
-                    if (state != CameraMute.State.NONE) {
-                        Spacer(Modifier.height(Gap.Item))
-                        Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
                     }
+                )
+                // 강제 설정이 없어 켤 수 없는 기기에는 '켜 두면' 안내를 보이지 않는다(1.24.8 점검)
+                if (state != CameraMute.State.NONE) {
+                    Spacer(Modifier.height(Gap.Item))
+                    Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
         if (!ready) {
             item(key = "connect") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.NEED_SHIZUKU_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.NEED_SHIZUKU_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidButton(Copy.SHIZUKU_CONNECT, onClick = onConnect, modifier = Modifier.fillMaxWidth())
-                        Spacer(Modifier.height(Gap.Section))
-                        Text(Copy.CAMERA_PC_TITLE, color = c.ink)
-                        Text(Copy.CAMERA_PC_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        CommandBox(CameraMute.PC_COMMAND, onCopy = {
-                            if (copyText(context, CameraMute.PC_COMMAND)) Toast.makeText(context, Copy.TOAST_COPIED, Toast.LENGTH_SHORT).show()
-                        })
-                    }
+                FeatureCard {
+                    Text(Copy.NEED_SHIZUKU_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(Copy.NEED_SHIZUKU_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    Spacer(Modifier.height(Gap.Item))
+                    LiquidButton(Copy.SHIZUKU_CONNECT, onClick = onConnect, modifier = Modifier.fillMaxWidth())
+                    Spacer(Modifier.height(Gap.Section))
+                    Text(Copy.CAMERA_PC_TITLE, color = c.ink)
+                    Text(Copy.CAMERA_PC_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    Spacer(Modifier.height(Gap.Item))
+                    CommandBox(CameraMute.PC_COMMAND, onCopy = {
+                        if (copyText(context, CameraMute.PC_COMMAND)) Toast.makeText(context, Copy.TOAST_COPIED, Toast.LENGTH_SHORT).show()
+                    })
                 }
             }
         }
         item(key = "etiquette") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.CAMERA_ETIQUETTE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.CAMERA_ETIQUETTE_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                }
+            FeatureCard {
+                Text(Copy.CAMERA_ETIQUETTE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.CAMERA_ETIQUETTE_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
             }
         }
     }

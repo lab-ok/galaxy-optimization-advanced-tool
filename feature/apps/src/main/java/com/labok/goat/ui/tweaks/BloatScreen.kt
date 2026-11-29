@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidEmptyState
 import com.labok.goat.ui.components.LiquidConfirmDialog
 import com.labok.goat.ui.components.NeedShizukuCard
@@ -123,17 +124,15 @@ fun BloatScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "intro") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.BLOAT_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.BLOAT_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+            FeatureCard {
+                Text(Copy.BLOAT_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.BLOAT_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                CleanupArt()
+                if (found != null) {
                     Spacer(Modifier.height(Gap.Item))
-                    CleanupArt()
-                    if (found != null) {
-                        Spacer(Modifier.height(Gap.Item))
-                        // 숫자 앞은 줄바꿈하지 않는 공백(좁은 폭에서 '0개'만 다음 줄로 떨어졌다)
-                        Text(stringResource(R.string.tweaks_bloat_counts_fmt, apps.size, offCount), color = c.ink, style = MaterialTheme.typography.labelMedium)
-                    }
+                    // 숫자 앞은 줄바꿈하지 않는 공백(좁은 폭에서 '0개'만 다음 줄로 떨어졌다)
+                    Text(stringResource(R.string.tweaks_bloat_counts_fmt, apps.size, offCount), color = c.ink, style = MaterialTheme.typography.labelMedium)
                 }
             }
         }
@@ -152,9 +151,7 @@ fun BloatScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         // 정리할 앱이 하나도 없으면 빈 화면 대신 그렇다고 알린다(1.17.5 전수 점검: GOS·주사율처럼 안내 카드가 없었다)
         if (found != null && apps.isEmpty()) {
             item(key = "empty") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard { LiquidEmptyState(Copy.BLOAT_EMPTY_TITLE, cause = Copy.BLOAT_EMPTY_BODY) }
-                }
+                FeatureCard { LiquidEmptyState(Copy.BLOAT_EMPTY_TITLE, cause = Copy.BLOAT_EMPTY_BODY) }
             }
         }
         apps.groupBy { it.group }.forEach { (group, list) ->
@@ -168,32 +165,30 @@ fun BloatScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
             }
             items(list, key = { it.pkg }) { app ->
                 val off = found?.get(app.pkg) == true
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            icons[app.pkg]?.let { bmp ->
-                                Image(
-                                    bmp,
-                                    null,
-                                    modifier = Modifier.size(40.dp).graphicsLayer { alpha = if (off) 0.4f else 1f },
-                                    colorFilter = if (off) ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }) else null
-                                )
-                                Spacer(Modifier.width(Space.IconText))
-                            }
-                            Column(Modifier.weight(1f)) {
-                                Text(
-                                    app.name + if (app.risk == Bloat.Risk.CARE) " · " + stringResource(R.string.tweaks_bloat_risk_care) else "",
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = if (off) c.muted else c.ink
-                                )
-                                Text(app.note, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                                Text(stringResource(if (off) R.string.tweaks_state_off else R.string.tweaks_state_on), color = c.muted, style = MaterialTheme.typography.labelSmall)
-                            }
+                FeatureCard {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        icons[app.pkg]?.let { bmp ->
+                            Image(
+                                bmp,
+                                null,
+                                modifier = Modifier.size(40.dp).graphicsLayer { alpha = if (off) 0.4f else 1f },
+                                colorFilter = if (off) ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }) else null
+                            )
                             Spacer(Modifier.width(Space.IconText))
-                            LiquidSwitch(!off, { on ->
-                                if (!on && app.risk == Bloat.Risk.CARE) confirm = app else apply(app, off = !on)
-                            }, enabled = ready && busy == null, label = app.name)
                         }
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                app.name + if (app.risk == Bloat.Risk.CARE) " · " + stringResource(R.string.tweaks_bloat_risk_care) else "",
+                                fontWeight = FontWeight.SemiBold,
+                                color = if (off) c.muted else c.ink
+                            )
+                            Text(app.note, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                            Text(stringResource(if (off) R.string.tweaks_state_off else R.string.tweaks_state_on), color = c.muted, style = MaterialTheme.typography.labelSmall)
+                        }
+                        Spacer(Modifier.width(Space.IconText))
+                        LiquidSwitch(!off, { on ->
+                            if (!on && app.risk == Bloat.Risk.CARE) confirm = app else apply(app, off = !on)
+                        }, enabled = ready && busy == null, label = app.name)
                     }
                 }
             }

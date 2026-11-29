@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.NeedShizukuCard
 import android.provider.Settings
 import android.widget.Toast
@@ -81,27 +82,25 @@ fun DarkScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "intro") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.DARK_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.DARK_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    DarkArt(on = state.forced == true)
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSwitchRow(
-                        Copy.DARK_FORCE_TITLE,
-                        when {
-                            state.forced == null -> Copy.SHIZUKU_STATE_UNKNOWN
-                            state.forced == true && !state.night -> Copy.DARK_FORCE_WAITING
-                            state.forced == true -> Copy.DARK_FORCE_ON
-                            else -> Copy.DARK_FORCE_OFF
-                        },
-                        state.forced == true,
-                        ready && !busy && state.forced != null
-                    ) { on -> change({ ForceDark.setForced(context, on, "스위치") }, if (on) Copy.DARK_TOAST_FORCE_ON else Copy.DARK_TOAST_FORCE_OFF) }
-                    Spacer(Modifier.height(Gap.Item))
-                    Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
-                }
+            FeatureCard {
+                Text(Copy.DARK_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.DARK_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                DarkArt(on = state.forced == true)
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSwitchRow(
+                    Copy.DARK_FORCE_TITLE,
+                    when {
+                        state.forced == null -> Copy.SHIZUKU_STATE_UNKNOWN
+                        state.forced == true && !state.night -> Copy.DARK_FORCE_WAITING
+                        state.forced == true -> Copy.DARK_FORCE_ON
+                        else -> Copy.DARK_FORCE_OFF
+                    },
+                    state.forced == true,
+                    ready && !busy && state.forced != null
+                ) { on -> change({ ForceDark.setForced(context, on, "스위치") }, if (on) Copy.DARK_TOAST_FORCE_ON else Copy.DARK_TOAST_FORCE_OFF) }
+                Spacer(Modifier.height(Gap.Item))
+                Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
             }
         }
         if (!ready) {
@@ -112,26 +111,22 @@ fun DarkScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
             }
         }
         item(key = "night") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.DARK_NIGHT_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(if (state.night) Copy.DARK_NIGHT_ON else Copy.DARK_NIGHT_OFF, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    // 강제 다크를 켰는데 다크 모드가 꺼져 있을 때만 강조한다(다크 모드를 원하지 않는 사람에게 권하지 않게)
-                    LiquidButton(Copy.DARK_NIGHT_OPEN, primary = state.forced == true && !state.night, modifier = Modifier.fillMaxWidth(), onClick = {
-                        runCatching { context.startActivity(settingsIntent(Settings.ACTION_DISPLAY_SETTINGS)) }
-                            .onFailure { Toast.makeText(context, Copy.DARK_TOAST_NO_SETTINGS, Toast.LENGTH_SHORT).show() }
-                    })
-                }
+            FeatureCard {
+                Text(Copy.DARK_NIGHT_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(if (state.night) Copy.DARK_NIGHT_ON else Copy.DARK_NIGHT_OFF, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                // 강제 다크를 켰는데 다크 모드가 꺼져 있을 때만 강조한다(다크 모드를 원하지 않는 사람에게 권하지 않게)
+                LiquidButton(Copy.DARK_NIGHT_OPEN, primary = state.forced == true && !state.night, modifier = Modifier.fillMaxWidth(), onClick = {
+                    runCatching { context.startActivity(settingsIntent(Settings.ACTION_DISPLAY_SETTINGS)) }
+                        .onFailure { Toast.makeText(context, Copy.DARK_TOAST_NO_SETTINGS, Toast.LENGTH_SHORT).show() }
+                })
             }
         }
         item(key = "caution") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.DARK_CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.DARK_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Text(Copy.DARK_CAUTION_BODY2, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                }
+            FeatureCard {
+                Text(Copy.DARK_CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.DARK_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Text(Copy.DARK_CAUTION_BODY2, color = c.muted, style = MaterialTheme.typography.bodySmall)
             }
         }
     }

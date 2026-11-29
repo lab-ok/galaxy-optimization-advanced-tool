@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.NeedShizukuCard
 import com.labok.goat.AppBuild
 import android.hardware.display.DisplayManager
@@ -101,32 +102,28 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "intro") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.REFRESH_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.REFRESH_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    val high = if (supported) top else 120
-                    // 시스템 기본은 어느 한 줄을 강조하지 않는다. 바꿀 수 없는 기기는 지금 화면(60Hz 이하) 쪽을 둔다.
-                    RefreshArt(
-                        low = 60,
-                        high = high,
-                        selected = when {
-                            !supported || choice == RefreshRate.Choice.SAVER -> 60
-                            choice == RefreshRate.Choice.SMOOTH -> high
-                            else -> 0
-                        }
-                    )
-                }
+            FeatureCard {
+                Text(Copy.REFRESH_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.REFRESH_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                val high = if (supported) top else 120
+                // 시스템 기본은 어느 한 줄을 강조하지 않는다. 바꿀 수 없는 기기는 지금 화면(60Hz 이하) 쪽을 둔다.
+                RefreshArt(
+                    low = 60,
+                    high = high,
+                    selected = when {
+                        !supported || choice == RefreshRate.Choice.SAVER -> 60
+                        choice == RefreshRate.Choice.SMOOTH -> high
+                        else -> 0
+                    }
+                )
             }
         }
         if (!supported) {
             item(key = "unsupported") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.REFRESH_UNSUPPORTED_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.refreshUnsupported(real), color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    }
+                FeatureCard {
+                    Text(Copy.REFRESH_UNSUPPORTED_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(Copy.refreshUnsupported(real), color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
         } else if (!canWrite) {
@@ -138,34 +135,32 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         }
         if (supported) {
             item(key = "choice") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.REFRESH_PICK_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.refreshNow(nowHz, top), color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidRadioGroup {
-                            RefreshRate.Choice.entries.forEach { ch ->
-                                val label = if (ch == RefreshRate.Choice.SMOOTH) Copy.refreshAlways(top) else ch.label
-                                LiquidRadioRow(label, ch.desc, choice == ch, enabled = canWrite && !busy) {
-                                    if (ch == choice) return@LiquidRadioRow
-                                    haptics.segment()
-                                    // 앱 밖에서 고정한 값은 GOAT가 처음 값을 모르므로 되돌리지 않고 알린다
-                                    if (ch == RefreshRate.Choice.SYSTEM && !RefreshRate.canRestore(context)) {
-                                        Toast.makeText(context, Copy.REFRESH_TOAST_EXTERNAL, Toast.LENGTH_LONG).show()
-                                        return@LiquidRadioRow
-                                    }
-                                    busy = true
-                                    scope.launch {
-                                        val ok = withContext(Dispatchers.IO) { RefreshRate.set(context, ch, "고르기") }
-                                        busy = false
-                                        version++
-                                        nowHz = RefreshRate.now(context)
-                                        if (ok) {
-                                            haptics.snap()
-                                        } else {
-                                            haptics.reject()
-                                            Toast.makeText(context, Copy.SHIZUKU_FAILED, Toast.LENGTH_SHORT).show()
-                                        }
+                FeatureCard {
+                    Text(Copy.REFRESH_PICK_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(Copy.refreshNow(nowHz, top), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    Spacer(Modifier.height(Gap.Item))
+                    LiquidRadioGroup {
+                        RefreshRate.Choice.entries.forEach { ch ->
+                            val label = if (ch == RefreshRate.Choice.SMOOTH) Copy.refreshAlways(top) else ch.label
+                            LiquidRadioRow(label, ch.desc, choice == ch, enabled = canWrite && !busy) {
+                                if (ch == choice) return@LiquidRadioRow
+                                haptics.segment()
+                                // 앱 밖에서 고정한 값은 GOAT가 처음 값을 모르므로 되돌리지 않고 알린다
+                                if (ch == RefreshRate.Choice.SYSTEM && !RefreshRate.canRestore(context)) {
+                                    Toast.makeText(context, Copy.REFRESH_TOAST_EXTERNAL, Toast.LENGTH_LONG).show()
+                                    return@LiquidRadioRow
+                                }
+                                busy = true
+                                scope.launch {
+                                    val ok = withContext(Dispatchers.IO) { RefreshRate.set(context, ch, "고르기") }
+                                    busy = false
+                                    version++
+                                    nowHz = RefreshRate.now(context)
+                                    if (ok) {
+                                        haptics.snap()
+                                    } else {
+                                        haptics.reject()
+                                        Toast.makeText(context, Copy.SHIZUKU_FAILED, Toast.LENGTH_SHORT).show()
                                     }
                                 }
                             }
@@ -176,11 +171,9 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         }
         if (supported) {
             item(key = "caution") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.REFRESH_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    }
+                FeatureCard {
+                    Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(Copy.REFRESH_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

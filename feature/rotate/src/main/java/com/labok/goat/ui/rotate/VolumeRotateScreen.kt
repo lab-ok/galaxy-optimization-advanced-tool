@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.NeedSetupCard
 import android.hardware.display.DisplayManager
 import android.os.Handler
@@ -94,20 +95,18 @@ fun VolumeRotateScreen(contentPadding: PaddingValues, permitted: Boolean, onGuid
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "intro") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.FEATURE_VOLUME_ROTATE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.VOLUME_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    VolumeRotateArt()
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSwitchRow(Copy.VOLUME_ON, Copy.VOLUME_ON_DESC, on, permitted) {
-                        if (!VolumeRotate.setEnabled(context, it)) Toast.makeText(context, Copy.LAB_WRITE_FAILED, Toast.LENGTH_SHORT).show()
-                        version++
-                    }
-                    Spacer(Modifier.height(Gap.Item))
-                    Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
+            FeatureCard {
+                Text(Copy.FEATURE_VOLUME_ROTATE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.VOLUME_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                VolumeRotateArt()
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSwitchRow(Copy.VOLUME_ON, Copy.VOLUME_ON_DESC, on, permitted) {
+                    if (!VolumeRotate.setEnabled(context, it)) Toast.makeText(context, Copy.LAB_WRITE_FAILED, Toast.LENGTH_SHORT).show()
+                    version++
                 }
+                Spacer(Modifier.height(Gap.Item))
+                Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
             }
         }
         if (!permitted) {
@@ -118,49 +117,47 @@ fun VolumeRotateScreen(contentPadding: PaddingValues, permitted: Boolean, onGuid
             }
         }
         item(key = "controls") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    if (foldable) {
-                        Text(Copy.VOLUME_PER_SCREEN, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidChips(
-                            options = listOf(false, true),
-                            selected = editOpen,
-                            label = { if (it) Copy.VOLUME_OPEN else Copy.VOLUME_CLOSED },
-                            onSelect = { editOpen = it }
-                        )
-                        Spacer(Modifier.height(Gap.Item))
-                    }
-                    LiquidSwitchRow(Copy.VOLUME_INVERT, Copy.VOLUME_INVERT_DESC, invert, on) {
-                        invert = it
-                        VolumeRotate.setInvert(context, it, editOpen)
-                    }
-                    Spacer(Modifier.height(Gap.Section))
-                    LiquidSwitchRow(Copy.VOLUME_CAMERA, Copy.VOLUME_CAMERA_DESC, camera, on) {
-                        camera = it
-                        VolumeRotate.setCameraExempt(context, it, editOpen)
-                    }
-                    Spacer(Modifier.height(Gap.Section))
-                    // 아래 줄은 지금 화면(접힘·펼침) 설정 기준
-                    val swap = VolumeRotate.swapFor(rotation, VolumeRotate.invert(context))
-                    Text(
-                        stringResource(
-                            R.string.rotate_volume_now_fmt,
-                            VolumeRotate.rotationLabel(rotation),
-                            stringResource(
-                                if (!on) {
-                                    R.string.tweaks_state_off
-                                } else if (swap) {
-                                    R.string.rotate_volume_swapped
-                                } else {
-                                    R.string.rotate_art_stays
-                                }
-                            )
-                        ),
-                        color = c.ink,
-                        style = MaterialTheme.typography.labelMedium
+            FeatureCard {
+                if (foldable) {
+                    Text(Copy.VOLUME_PER_SCREEN, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    Spacer(Modifier.height(Gap.Item))
+                    LiquidChips(
+                        options = listOf(false, true),
+                        selected = editOpen,
+                        label = { if (it) Copy.VOLUME_OPEN else Copy.VOLUME_CLOSED },
+                        onSelect = { editOpen = it }
                     )
+                    Spacer(Modifier.height(Gap.Item))
                 }
+                LiquidSwitchRow(Copy.VOLUME_INVERT, Copy.VOLUME_INVERT_DESC, invert, on) {
+                    invert = it
+                    VolumeRotate.setInvert(context, it, editOpen)
+                }
+                Spacer(Modifier.height(Gap.Section))
+                LiquidSwitchRow(Copy.VOLUME_CAMERA, Copy.VOLUME_CAMERA_DESC, camera, on) {
+                    camera = it
+                    VolumeRotate.setCameraExempt(context, it, editOpen)
+                }
+                Spacer(Modifier.height(Gap.Section))
+                // 아래 줄은 지금 화면(접힘·펼침) 설정 기준
+                val swap = VolumeRotate.swapFor(rotation, VolumeRotate.invert(context))
+                Text(
+                    stringResource(
+                        R.string.rotate_volume_now_fmt,
+                        VolumeRotate.rotationLabel(rotation),
+                        stringResource(
+                            if (!on) {
+                                R.string.tweaks_state_off
+                            } else if (swap) {
+                                R.string.rotate_volume_swapped
+                            } else {
+                                R.string.rotate_art_stays
+                            }
+                        )
+                    ),
+                    color = c.ink,
+                    style = MaterialTheme.typography.labelMedium
+                )
             }
         }
     }

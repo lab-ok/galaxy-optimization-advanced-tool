@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidAccordion
 import com.labok.goat.ui.components.NeedSetupCard
 import com.labok.goat.ui.liquid.LiquidMotion
@@ -153,45 +154,43 @@ fun ShakeRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onCali
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "intro") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.SHAKE_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.SHAKE_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    ShakeTurnArt()
-                    Spacer(Modifier.height(Gap.Item))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text(Copy.FEATURE_SHAKE_ROTATE, fontWeight = FontWeight.SemiBold, color = if (permitted) c.ink else c.muted)
-                            Text(
-                                if (on) Copy.SHAKE_ON_BODY else Copy.SHAKE_OFF_BODY,
-                                color = c.muted,
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                            // 보조 설명도 같은 설명 덩어리: 띄우지 않고 줄 간격으로만 잇는다(Gap 규칙 2)
-                            Text(Copy.SHAKE_NOTIFY_NOTE, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        }
-                        Spacer(Modifier.width(Space.IconText))
-                        LiquidSwitch(on, { want ->
-                            when {
-                                !want -> {
-                                    ShakeRotate.setEnabled(context, false)
-                                    on = false
-                                }
-                                else -> turnOn()
+            FeatureCard {
+                Text(Copy.SHAKE_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.SHAKE_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                ShakeTurnArt()
+                Spacer(Modifier.height(Gap.Item))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(Copy.FEATURE_SHAKE_ROTATE, fontWeight = FontWeight.SemiBold, color = if (permitted) c.ink else c.muted)
+                        Text(
+                            if (on) Copy.SHAKE_ON_BODY else Copy.SHAKE_OFF_BODY,
+                            color = c.muted,
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        // 보조 설명도 같은 설명 덩어리: 띄우지 않고 줄 간격으로만 잇는다(Gap 규칙 2)
+                        Text(Copy.SHAKE_NOTIFY_NOTE, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    }
+                    Spacer(Modifier.width(Space.IconText))
+                    LiquidSwitch(on, { want ->
+                        when {
+                            !want -> {
+                                ShakeRotate.setEnabled(context, false)
+                                on = false
                             }
-                        }, enabled = permitted, label = Copy.FEATURE_SHAKE_ROTATE)
-                    }
-                    AnimatedVisibility(message.isNotEmpty()) {
-                        Column {
-                            Spacer(Modifier.height(Gap.Item))
-                            Text(message, color = c.danger, style = MaterialTheme.typography.bodySmall)
+                            else -> turnOn()
                         }
-                    }
-
-                    Spacer(Modifier.height(Gap.Item))
-                    Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
+                    }, enabled = permitted, label = Copy.FEATURE_SHAKE_ROTATE)
                 }
+                AnimatedVisibility(message.isNotEmpty()) {
+                    Column {
+                        Spacer(Modifier.height(Gap.Item))
+                        Text(message, color = c.danger, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+
+                Spacer(Modifier.height(Gap.Item))
+                Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
             }
         }
         if (!permitted) {
@@ -204,145 +203,133 @@ fun ShakeRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onCali
         // 켠 뒤 자동 회전이 켜져 있으면 스위치 바로 아래에서 알린다(방금 켠 동작의 결과로 읽히게)
         if (on && autoOn && permitted) {
             item(key = "auto") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard(accent = c.ink) {
-                        Text(Copy.SHAKE_AUTO_ON_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.SHAKE_AUTO_ON_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidButton(Copy.SHAKE_AUTO_OFF_BUTTON, onClick = {
-                            ShakeRotate.turnOffAutoRotate(context)
-                            autoOn = ShakeRotate.autoRotateOn(context)
-                        }, modifier = Modifier.fillMaxWidth())
-                    }
+                FeatureCard(accent = c.ink) {
+                    Text(Copy.SHAKE_AUTO_ON_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(Copy.SHAKE_AUTO_ON_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    Spacer(Modifier.height(Gap.Item))
+                    LiquidButton(Copy.SHAKE_AUTO_OFF_BUTTON, onClick = {
+                        ShakeRotate.turnOffAutoRotate(context)
+                        autoOn = ShakeRotate.autoRotateOn(context)
+                    }, modifier = Modifier.fillMaxWidth())
                 }
             }
         }
         item(key = "sensitivity") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.SHAKE_SENSITIVITY_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.SHAKE_SENSITIVITY_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSlider(
-                        value = level,
-                        range = ShakeRotatePolicy.MIN_LEVEL..ShakeRotatePolicy.MAX_LEVEL,
-                        onValueChange = { level = it },
-                        onValueChangeFinished = { ShakeRotate.setLevel(context, level, "슬라이더") },
-                        valueText = { "$it" },
-                        description = Copy.SHAKE_SENSITIVITY_LABEL
-                    )
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidButton(Copy.SHAKE_CALIBRATE, primary = false, modifier = Modifier.fillMaxWidth(), onClick = onCalibrate)
-                }
+            FeatureCard {
+                Text(Copy.SHAKE_SENSITIVITY_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.SHAKE_SENSITIVITY_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSlider(
+                    value = level,
+                    range = ShakeRotatePolicy.MIN_LEVEL..ShakeRotatePolicy.MAX_LEVEL,
+                    onValueChange = { level = it },
+                    onValueChangeFinished = { ShakeRotate.setLevel(context, level, "슬라이더") },
+                    valueText = { "$it" },
+                    description = Copy.SHAKE_SENSITIVITY_LABEL
+                )
+                Spacer(Modifier.height(Gap.Item))
+                LiquidButton(Copy.SHAKE_CALIBRATE, primary = false, modifier = Modifier.fillMaxWidth(), onClick = onCalibrate)
             }
         }
         // 돌릴 때: 어떻게 돌릴지 고르는 두 가지(빠른 회전·큰 화면에서만)를 한 카드에 모은다.
         // 큰 화면에서만은 판정 세부값이 아니라 사용자가 고르는 동작이라 고급 설정에서 꺼내 왔다.
         item(key = "behavior") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    var fast by remember { mutableStateOf(ShakeRotate.fastTurn(context)) }
-                    // 묶음 이름은 작고 흐리게: 아래 두 항목 제목과 같은 굵기면 무엇이 묶음이고 무엇이 항목인지 헷갈린다
-                    Text(Copy.SHAKE_BEHAVIOR_TITLE, color = c.muted, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSwitchRow(Copy.SHAKE_FAST_TITLE, Copy.SHAKE_FAST_BODY, fast, enabled = true, onChange = {
-                        fast = it
-                        ShakeRotate.setFastTurn(context, it)
-                    })
-                    Spacer(Modifier.height(Gap.Section))
-                    LiquidSwitchRow(Copy.SHAKE_LARGE_TITLE, Copy.SHAKE_LARGE_BODY, largeOnly, enabled = true, onChange = { on ->
-                        largeOnly = on
-                        ShakeRotate.setAdvanced(context, largeOnly = on, how = "스위치")
-                    })
-                }
+            FeatureCard {
+                var fast by remember { mutableStateOf(ShakeRotate.fastTurn(context)) }
+                // 묶음 이름은 작고 흐리게: 아래 두 항목 제목과 같은 굵기면 무엇이 묶음이고 무엇이 항목인지 헷갈린다
+                Text(Copy.SHAKE_BEHAVIOR_TITLE, color = c.muted, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSwitchRow(Copy.SHAKE_FAST_TITLE, Copy.SHAKE_FAST_BODY, fast, enabled = true, onChange = {
+                    fast = it
+                    ShakeRotate.setFastTurn(context, it)
+                })
+                Spacer(Modifier.height(Gap.Section))
+                LiquidSwitchRow(Copy.SHAKE_LARGE_TITLE, Copy.SHAKE_LARGE_BODY, largeOnly, enabled = true, onChange = { on ->
+                    largeOnly = on
+                    ShakeRotate.setAdvanced(context, largeOnly = on, how = "스위치")
+                })
             }
         }
         item(key = "vibration") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.SHAKE_VIBRATION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.SHAKE_VIBRATION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    // 값이 바뀔 때마다 그 세기로 예시(휙 … 휘힉)를 울린다
-                    LiquidSlider(
-                        value = vibration,
-                        range = 0..ShakeHaptics.MAX_STRENGTH,
-                        onValueChange = { v ->
-                            if (v != vibration) {
-                                vibration = v
-                                ShakeHaptics.play(context, ShakeHaptics.SAMPLE, v)
-                            }
-                        },
-                        onValueChangeFinished = { ShakeRotate.setVibration(context, vibration) },
-                        valueText = { if (it == 0) Copy.text(R.string.tweaks_value_off) else "$it" },
-                        description = Copy.SHAKE_VIBRATION_TITLE
-                    )
-                }
+            FeatureCard {
+                Text(Copy.SHAKE_VIBRATION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.SHAKE_VIBRATION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                // 값이 바뀔 때마다 그 세기로 예시(휙 … 휘힉)를 울린다
+                LiquidSlider(
+                    value = vibration,
+                    range = 0..ShakeHaptics.MAX_STRENGTH,
+                    onValueChange = { v ->
+                        if (v != vibration) {
+                            vibration = v
+                            ShakeHaptics.play(context, ShakeHaptics.SAMPLE, v)
+                        }
+                    },
+                    onValueChangeFinished = { ShakeRotate.setVibration(context, vibration) },
+                    valueText = { if (it == 0) Copy.text(R.string.tweaks_value_off) else "$it" },
+                    description = Copy.SHAKE_VIBRATION_TITLE
+                )
             }
         }
         // 회전 제안 버튼: 흔들기 회전은 자동 회전을 끈 채 쓰므로 폰을 돌리면 시스템 회전 버튼이 잠깐 뜬다. 켜 두면 흔들기 회전 중에만 숨기고
         // 끄면 원래대로 둔다(11-01 소장님: 바로가기 대신 GOAT 설정으로)
         item(key = "rotateButton") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    var hide by remember { mutableStateOf(ShakeRotate.hideSuggestions(context)) }
-                    LiquidSwitchRow(Copy.SHAKE_ROTATE_BUTTON_TITLE, Copy.SHAKE_ROTATE_BUTTON_BODY, hide, enabled = true, onChange = {
-                        hide = it
-                        ShakeRotate.setHideSuggestions(context, it)
-                    })
-                }
+            FeatureCard {
+                var hide by remember { mutableStateOf(ShakeRotate.hideSuggestions(context)) }
+                LiquidSwitchRow(Copy.SHAKE_ROTATE_BUTTON_TITLE, Copy.SHAKE_ROTATE_BUTTON_BODY, hide, enabled = true, onChange = {
+                    hide = it
+                    ShakeRotate.setHideSuggestions(context, it)
+                })
             }
         }
         item(key = "advanced") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    // 고급 설정(접었다 펴기): 흔들기를 알아보는 세부값(횟수·빠르기·손목 회전·탭 거르기)만 맨 아래에 접어 둔다. 자동 맞추기가 앞의 셋을 함께 맞춘다
-                    LiquidAccordion(Copy.SHAKE_ADVANCED_TITLE, open = advanced, onToggle = { advanced = !advanced }, subtitle = Copy.SHAKE_ADVANCED_BODY) {
-                        Column {
-                            Spacer(Modifier.height(Gap.Section))
-                            Text(Copy.SHAKE_SWINGS_TITLE, color = c.ink)
-                            Text(Copy.SHAKE_SWINGS_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                            Spacer(Modifier.height(Gap.Item))
-                            LiquidSlider(
-                                value = swings,
-                                range = 2..4,
-                                onValueChange = { swings = it },
-                                onValueChangeFinished = { ShakeRotate.setAdvanced(context, swings = swings, how = "슬라이더") },
-                                valueText = { Copy.text(R.string.rotate_shake_swings_value_fmt, it) },
-                                description = Copy.SHAKE_SWINGS_TITLE
-                            )
-                            Spacer(Modifier.height(Gap.Section))
-                            Text(Copy.SHAKE_PACE_TITLE, color = c.ink)
-                            Text(Copy.SHAKE_PACE_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                            Spacer(Modifier.height(Gap.Item))
-                            LiquidSlider(
-                                value = pace,
-                                range = 1..ShakeRotatePolicy.MAX_PACE,
-                                onValueChange = { pace = it },
-                                onValueChangeFinished = { ShakeRotate.setAdvanced(context, pace = pace, how = "슬라이더") },
-                                valueText = { "$it" },
-                                description = Copy.SHAKE_PACE_TITLE
-                            )
-                            Spacer(Modifier.height(Gap.Section))
-                            Text(Copy.SHAKE_TURN_TITLE, color = c.ink)
-                            Text(Copy.SHAKE_TURN_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                            Spacer(Modifier.height(Gap.Item))
-                            LiquidSlider(
-                                value = turn,
-                                range = 0..ShakeRotatePolicy.MAX_TURN,
-                                onValueChange = { turn = it },
-                                onValueChangeFinished = { ShakeRotate.setAdvanced(context, turn = turn, how = "슬라이더") },
-                                valueText = { if (it == 0) Copy.text(R.string.tweaks_value_off) else "$it" },
-                                description = Copy.SHAKE_TURN_TITLE
-                            )
-                            Spacer(Modifier.height(Gap.Item))
-                            LiquidSwitchRow(Copy.SHAKE_TAPS_TITLE, Copy.SHAKE_TAPS_BODY, taps, enabled = true, onChange = { on ->
-                                taps = on
-                                ShakeRotate.setAdvanced(context, rejectTaps = on, how = "스위치")
-                            })
-                            Spacer(Modifier.height(Gap.Section))
-                            LiquidButton(Copy.SHAKE_ADVANCED_RESET, primary = false, modifier = Modifier.fillMaxWidth(), onClick = { ShakeRotate.resetAdvanced(context) })
-                        }
+            FeatureCard {
+                // 고급 설정(접었다 펴기): 흔들기를 알아보는 세부값(횟수·빠르기·손목 회전·탭 거르기)만 맨 아래에 접어 둔다. 자동 맞추기가 앞의 셋을 함께 맞춘다
+                LiquidAccordion(Copy.SHAKE_ADVANCED_TITLE, open = advanced, onToggle = { advanced = !advanced }, subtitle = Copy.SHAKE_ADVANCED_BODY) {
+                    Column {
+                        Spacer(Modifier.height(Gap.Section))
+                        Text(Copy.SHAKE_SWINGS_TITLE, color = c.ink)
+                        Text(Copy.SHAKE_SWINGS_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                        Spacer(Modifier.height(Gap.Item))
+                        LiquidSlider(
+                            value = swings,
+                            range = 2..4,
+                            onValueChange = { swings = it },
+                            onValueChangeFinished = { ShakeRotate.setAdvanced(context, swings = swings, how = "슬라이더") },
+                            valueText = { Copy.text(R.string.rotate_shake_swings_value_fmt, it) },
+                            description = Copy.SHAKE_SWINGS_TITLE
+                        )
+                        Spacer(Modifier.height(Gap.Section))
+                        Text(Copy.SHAKE_PACE_TITLE, color = c.ink)
+                        Text(Copy.SHAKE_PACE_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                        Spacer(Modifier.height(Gap.Item))
+                        LiquidSlider(
+                            value = pace,
+                            range = 1..ShakeRotatePolicy.MAX_PACE,
+                            onValueChange = { pace = it },
+                            onValueChangeFinished = { ShakeRotate.setAdvanced(context, pace = pace, how = "슬라이더") },
+                            valueText = { "$it" },
+                            description = Copy.SHAKE_PACE_TITLE
+                        )
+                        Spacer(Modifier.height(Gap.Section))
+                        Text(Copy.SHAKE_TURN_TITLE, color = c.ink)
+                        Text(Copy.SHAKE_TURN_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                        Spacer(Modifier.height(Gap.Item))
+                        LiquidSlider(
+                            value = turn,
+                            range = 0..ShakeRotatePolicy.MAX_TURN,
+                            onValueChange = { turn = it },
+                            onValueChangeFinished = { ShakeRotate.setAdvanced(context, turn = turn, how = "슬라이더") },
+                            valueText = { if (it == 0) Copy.text(R.string.tweaks_value_off) else "$it" },
+                            description = Copy.SHAKE_TURN_TITLE
+                        )
+                        Spacer(Modifier.height(Gap.Item))
+                        LiquidSwitchRow(Copy.SHAKE_TAPS_TITLE, Copy.SHAKE_TAPS_BODY, taps, enabled = true, onChange = { on ->
+                            taps = on
+                            ShakeRotate.setAdvanced(context, rejectTaps = on, how = "스위치")
+                        })
+                        Spacer(Modifier.height(Gap.Section))
+                        LiquidButton(Copy.SHAKE_ADVANCED_RESET, primary = false, modifier = Modifier.fillMaxWidth(), onClick = { ShakeRotate.resetAdvanced(context) })
                     }
                 }
             }
