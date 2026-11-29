@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.EmptyLine
 import com.labok.goat.AppHooks
 import android.content.Intent
@@ -119,86 +120,82 @@ fun VoiceScreen(contentPadding: PaddingValues) {
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "hero") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    LiquidSwitchRow(
-                        Copy.text(R.string.voice_07),
-                        Copy.text(R.string.voice_08),
-                        on,
-                        enabled = on || targetOn,
-                        onChange = {
-                            on = it
-                            VoiceRedirect.setEnabled(context, it)
-                            VoiceRedirect.setUserOff(context, !it)
-                            AppHooks.syncService(context)
-                        }
-                    )
-                    Spacer(Modifier.height(Gap.Item))
-                    Text(
-                        if (currentStep < 0) Copy.text(R.string.voice_09) else Copy.text(R.string.voice_10, steps.count { it.done }, steps.size),
-                        color = if (currentStep < 0) c.ink else c.muted,
-                        fontWeight = if (currentStep < 0) FontWeight.SemiBold else FontWeight.Normal,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    if (currentStep < 0) {
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidTextField(testText, { testText = it }, Copy.text(R.string.voice_11), modifier = Modifier.fillMaxWidth())
+            FeatureCard {
+                LiquidSwitchRow(
+                    Copy.text(R.string.voice_07),
+                    Copy.text(R.string.voice_08),
+                    on,
+                    enabled = on || targetOn,
+                    onChange = {
+                        on = it
+                        VoiceRedirect.setEnabled(context, it)
+                        VoiceRedirect.setUserOff(context, !it)
+                        AppHooks.syncService(context)
                     }
+                )
+                Spacer(Modifier.height(Gap.Item))
+                Text(
+                    if (currentStep < 0) Copy.text(R.string.voice_09) else Copy.text(R.string.voice_10, steps.count { it.done }, steps.size),
+                    color = if (currentStep < 0) c.ink else c.muted,
+                    fontWeight = if (currentStep < 0) FontWeight.SemiBold else FontWeight.Normal,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                if (currentStep < 0) {
+                    Spacer(Modifier.height(Gap.Item))
+                    LiquidTextField(testText, { testText = it }, Copy.text(R.string.voice_11), modifier = Modifier.fillMaxWidth())
                 }
             }
         }
         item(key = "steps") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.text(R.string.voice_12), fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.text(R.string.voice_13), color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    steps.forEachIndexed { i, step ->
-                        Spacer(Modifier.height(Gap.Item))
-                        val now = i == currentStep
-                        Text(
-                            (if (step.done) "✓ " else "${i + 1}. ") + step.title + if (step.auto) Copy.text(R.string.voice_14) else "",
-                            color = if (step.done || now) c.ink else c.muted,
-                            fontWeight = if (now) FontWeight.SemiBold else FontWeight.Normal,
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        if (now) {
-                            val guide = when (i) {
-                                0 -> Copy.text(R.string.voice_15)
-                                1 -> if (VoiceRedirect.userOff(context)) Copy.text(R.string.voice_16) else Copy.text(R.string.voice_17)
-                                2 -> Copy.text(R.string.voice_18)
-                                3 -> Copy.text(R.string.voice_19)
-                                4 -> Copy.text(R.string.voice_20)
-                                else -> Copy.text(R.string.voice_21)
+            FeatureCard {
+                Text(Copy.text(R.string.voice_12), fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.text(R.string.voice_13), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                steps.forEachIndexed { i, step ->
+                    Spacer(Modifier.height(Gap.Item))
+                    val now = i == currentStep
+                    Text(
+                        (if (step.done) "✓ " else "${i + 1}. ") + step.title + if (step.auto) Copy.text(R.string.voice_14) else "",
+                        color = if (step.done || now) c.ink else c.muted,
+                        fontWeight = if (now) FontWeight.SemiBold else FontWeight.Normal,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    if (now) {
+                        val guide = when (i) {
+                            0 -> Copy.text(R.string.voice_15)
+                            1 -> if (VoiceRedirect.userOff(context)) Copy.text(R.string.voice_16) else Copy.text(R.string.voice_17)
+                            2 -> Copy.text(R.string.voice_18)
+                            3 -> Copy.text(R.string.voice_19)
+                            4 -> Copy.text(R.string.voice_20)
+                            else -> Copy.text(R.string.voice_21)
+                        }
+                        Text(guide, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                        val openFuto = {
+                            context.packageManager.getLaunchIntentForPackage(VoiceRedirect.FUTO)?.let { runCatching { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+                            Unit
+                        }
+                        when (i) {
+                            0 -> {
+                                Spacer(Modifier.height(Gap.Item))
+                                LiquidButton(Copy.text(R.string.voice_22), onClick = { openFutoStore() }, modifier = Modifier.fillMaxWidth())
                             }
-                            Text(guide, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                            val openFuto = {
-                                context.packageManager.getLaunchIntentForPackage(VoiceRedirect.FUTO)?.let { runCatching { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
-                                Unit
+                            2 -> {
+                                Spacer(Modifier.height(Gap.Item))
+                                LiquidButton(Copy.text(R.string.voice_23), onClick = openFuto, modifier = Modifier.fillMaxWidth())
                             }
-                            when (i) {
-                                0 -> {
-                                    Spacer(Modifier.height(Gap.Item))
-                                    LiquidButton(Copy.text(R.string.voice_22), onClick = { openFutoStore() }, modifier = Modifier.fillMaxWidth())
+                            3 -> {
+                                Spacer(Modifier.height(Gap.Item))
+                                Row(horizontalArrangement = Arrangement.spacedBy(Gap.Tight)) {
+                                    LiquidButton(Copy.text(R.string.voice_24), onClick = openFuto, modifier = Modifier.weight(1f), primary = false)
+                                    LiquidButton(Copy.text(R.string.voice_25), onClick = { VoiceRedirect.setModelDone(context, true) }, modifier = Modifier.weight(1f))
                                 }
-                                2 -> {
-                                    Spacer(Modifier.height(Gap.Item))
-                                    LiquidButton(Copy.text(R.string.voice_23), onClick = openFuto, modifier = Modifier.fillMaxWidth())
-                                }
-                                3 -> {
-                                    Spacer(Modifier.height(Gap.Item))
-                                    Row(horizontalArrangement = Arrangement.spacedBy(Gap.Tight)) {
-                                        LiquidButton(Copy.text(R.string.voice_24), onClick = openFuto, modifier = Modifier.weight(1f), primary = false)
-                                        LiquidButton(Copy.text(R.string.voice_25), onClick = { VoiceRedirect.setModelDone(context, true) }, modifier = Modifier.weight(1f))
-                                    }
-                                }
-                                4 -> {
-                                    Spacer(Modifier.height(Gap.Item))
-                                    LiquidButton(Copy.text(R.string.voice_26), onClick = { openKeyboards() }, modifier = Modifier.fillMaxWidth())
-                                }
-                                5 -> {
-                                    Spacer(Modifier.height(Gap.Item))
-                                    LiquidTextField(testText, { testText = it }, Copy.text(R.string.voice_27), modifier = Modifier.fillMaxWidth())
-                                }
+                            }
+                            4 -> {
+                                Spacer(Modifier.height(Gap.Item))
+                                LiquidButton(Copy.text(R.string.voice_26), onClick = { openKeyboards() }, modifier = Modifier.fillMaxWidth())
+                            }
+                            5 -> {
+                                Spacer(Modifier.height(Gap.Item))
+                                LiquidTextField(testText, { testText = it }, Copy.text(R.string.voice_27), modifier = Modifier.fillMaxWidth())
                             }
                         }
                     }
@@ -212,88 +209,84 @@ fun VoiceScreen(contentPadding: PaddingValues) {
         }
         if (!advanced) return@LazyColumn
         item(key = "target") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.text(R.string.voice_30), fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.text(R.string.voice_31), color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    if (candidates.isEmpty()) {
-                        EmptyLine(Copy.text(R.string.voice_32))
-                    } else {
-                        LiquidRadioGroup {
-                            candidates.forEach { info ->
-                                val id = info.id
-                                val state = listOfNotNull(
-                                    Copy.text(R.string.voice_33).takeIf { VoiceRedirect.hasVoice(info) },
-                                    if (id in enabledIds) Copy.text(R.string.voice_34) else Copy.text(R.string.voice_35)
-                                ).joinToString(" · ")
-                                LiquidRadioRow(info.loadLabel(context.packageManager).toString(), state, selected = id == target, enabled = true, onClick = {
-                                    target = id
-                                    VoiceRedirect.setTarget(context, id)
-                                })
-                            }
+            FeatureCard {
+                Text(Copy.text(R.string.voice_30), fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.text(R.string.voice_31), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                if (candidates.isEmpty()) {
+                    EmptyLine(Copy.text(R.string.voice_32))
+                } else {
+                    LiquidRadioGroup {
+                        candidates.forEach { info ->
+                            val id = info.id
+                            val state = listOfNotNull(
+                                Copy.text(R.string.voice_33).takeIf { VoiceRedirect.hasVoice(info) },
+                                if (id in enabledIds) Copy.text(R.string.voice_34) else Copy.text(R.string.voice_35)
+                            ).joinToString(" · ")
+                            LiquidRadioRow(info.loadLabel(context.packageManager).toString(), state, selected = id == target, enabled = true, onClick = {
+                                target = id
+                                VoiceRedirect.setTarget(context, id)
+                            })
                         }
                     }
-                    Spacer(Modifier.height(Gap.Item))
-                    Row(horizontalArrangement = Arrangement.spacedBy(Gap.Tight)) {
-                        LiquidButton(Copy.text(R.string.voice_36), onClick = { openKeyboards() }, modifier = Modifier.weight(1f), primary = false)
-                        LiquidButton(Copy.text(R.string.voice_37), onClick = { openFutoStore() }, modifier = Modifier.weight(1f), primary = false)
-                    }
+                }
+                Spacer(Modifier.height(Gap.Item))
+                Row(horizontalArrangement = Arrangement.spacedBy(Gap.Tight)) {
+                    LiquidButton(Copy.text(R.string.voice_36), onClick = { openKeyboards() }, modifier = Modifier.weight(1f), primary = false)
+                    LiquidButton(Copy.text(R.string.voice_37), onClick = { openFutoStore() }, modifier = Modifier.weight(1f), primary = false)
                 }
             }
         }
         item(key = "probe") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.text(R.string.voice_38), fontWeight = FontWeight.SemiBold, color = c.ink)
+            FeatureCard {
+                Text(Copy.text(R.string.voice_38), fontWeight = FontWeight.SemiBold, color = c.ink)
+                Spacer(Modifier.height(Gap.Tight))
+                val checks = listOf(
+                    Copy.text(R.string.voice_39) to (samsungIme != null),
+                    Copy.text(R.string.voice_40) to (context.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS) == android.content.pm.PackageManager.PERMISSION_GRANTED),
+                    Copy.text(R.string.voice_41) to targetOn,
+                    Copy.text(R.string.voice_42) to (sawDirect || saw)
+                )
+                checks.forEach { (name, ok) ->
+                    Text((if (ok) "✓ " else "✗ ") + name, color = if (ok) c.ink else c.muted, style = MaterialTheme.typography.bodyMedium)
+                }
+                Text(Copy.text(R.string.voice_43, VoiceRedirect.label(context, current)), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                Text(
+                    Copy.text(R.string.voice_44),
+                    color = c.muted,
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Spacer(Modifier.height(Gap.Item))
+                LiquidButton(if (probing) Copy.text(R.string.voice_45) else Copy.text(R.string.voice_46), onClick = {
+                    if (probing) VoiceRedirect.stopProbe(context) else VoiceRedirect.startProbe(context)
+                }, modifier = Modifier.fillMaxWidth())
+                if (log.isNotEmpty()) {
+                    Spacer(Modifier.height(Gap.Item))
+                    log.forEach { Text(it, color = c.ink, style = MaterialTheme.typography.bodySmall) }
+                }
+                Spacer(Modifier.height(Gap.Item))
+                Text(Copy.text(R.string.voice_47), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Tight))
+                Row(horizontalArrangement = Arrangement.spacedBy(Gap.Tight)) {
+                    LiquidButton(Copy.text(R.string.voice_48), onClick = {
+                        val t = target
+                        trial = if (t == null) {
+                            Copy.text(R.string.voice_49)
+                        } else if (VoiceRedirect.switchTo(context, t)) {
+                            Copy.text(R.string.voice_50, VoiceRedirect.label(context, t))
+                        } else {
+                            Copy.text(R.string.voice_51)
+                        }
+                    }, modifier = Modifier.weight(1f), primary = false, enabled = target != null)
+                    LiquidButton(Copy.text(R.string.voice_52), onClick = {
+                        val samsung = VoiceRedirect.enabledImes(context).firstOrNull { it.packageName.startsWith("com.samsung.android.honeyboard") }?.id
+                        trial = if (samsung != null && VoiceRedirect.switchTo(context, samsung)) Copy.text(R.string.voice_53) else Copy.text(R.string.voice_54)
+                    }, modifier = Modifier.weight(1f), primary = false)
+                }
+                trial?.let {
                     Spacer(Modifier.height(Gap.Tight))
-                    val checks = listOf(
-                        Copy.text(R.string.voice_39) to (samsungIme != null),
-                        Copy.text(R.string.voice_40) to (context.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS) == android.content.pm.PackageManager.PERMISSION_GRANTED),
-                        Copy.text(R.string.voice_41) to targetOn,
-                        Copy.text(R.string.voice_42) to (sawDirect || saw)
-                    )
-                    checks.forEach { (name, ok) ->
-                        Text((if (ok) "✓ " else "✗ ") + name, color = if (ok) c.ink else c.muted, style = MaterialTheme.typography.bodyMedium)
-                    }
-                    Text(Copy.text(R.string.voice_43, VoiceRedirect.label(context, current)), color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    Text(
-                        Copy.text(R.string.voice_44),
-                        color = c.muted,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidButton(if (probing) Copy.text(R.string.voice_45) else Copy.text(R.string.voice_46), onClick = {
-                        if (probing) VoiceRedirect.stopProbe(context) else VoiceRedirect.startProbe(context)
-                    }, modifier = Modifier.fillMaxWidth())
-                    if (log.isNotEmpty()) {
-                        Spacer(Modifier.height(Gap.Item))
-                        log.forEach { Text(it, color = c.ink, style = MaterialTheme.typography.bodySmall) }
-                    }
-                    Spacer(Modifier.height(Gap.Item))
-                    Text(Copy.text(R.string.voice_47), color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Tight))
-                    Row(horizontalArrangement = Arrangement.spacedBy(Gap.Tight)) {
-                        LiquidButton(Copy.text(R.string.voice_48), onClick = {
-                            val t = target
-                            trial = if (t == null) {
-                                Copy.text(R.string.voice_49)
-                            } else if (VoiceRedirect.switchTo(context, t)) {
-                                Copy.text(R.string.voice_50, VoiceRedirect.label(context, t))
-                            } else {
-                                Copy.text(R.string.voice_51)
-                            }
-                        }, modifier = Modifier.weight(1f), primary = false, enabled = target != null)
-                        LiquidButton(Copy.text(R.string.voice_52), onClick = {
-                            val samsung = VoiceRedirect.enabledImes(context).firstOrNull { it.packageName.startsWith("com.samsung.android.honeyboard") }?.id
-                            trial = if (samsung != null && VoiceRedirect.switchTo(context, samsung)) Copy.text(R.string.voice_53) else Copy.text(R.string.voice_54)
-                        }, modifier = Modifier.weight(1f), primary = false)
-                    }
-                    trial?.let {
-                        Spacer(Modifier.height(Gap.Tight))
-                        Text(it, color = c.ink, style = MaterialTheme.typography.bodySmall)
-                    }
+                    Text(it, color = c.ink, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

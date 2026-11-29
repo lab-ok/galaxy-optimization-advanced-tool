@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidAccordion
 import com.labok.goat.ui.components.NeedSetupCard
 import com.labok.goat.ui.liquid.SmoothShape
@@ -79,15 +80,13 @@ fun AnimationScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide: 
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "intro") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.ANIM_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.ANIM_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    // 셋을 따로 맞췄으면 기본(1배)으로 그리지 않고, 그림이 보여 주는 앱 열기에 걸리는 화면 전환 배율을 그린다
-                    // 이때 그림 아래에 「전환」 이름을 붙여, 창 값만 바꾼 사용자가 반영이 안 된 줄 알지 않게 한다
-                    SpeedArt(same ?: values.getValue(AnimationSpeed.Kind.TRANSITION), name = if (same == null) AnimationSpeed.Kind.TRANSITION.short else null)
-                }
+            FeatureCard {
+                Text(Copy.ANIM_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.ANIM_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                // 셋을 따로 맞췄으면 기본(1배)으로 그리지 않고, 그림이 보여 주는 앱 열기에 걸리는 화면 전환 배율을 그린다
+                // 이때 그림 아래에 「전환」 이름을 붙여, 창 값만 바꾼 사용자가 반영이 안 된 줄 알지 않게 한다
+                SpeedArt(same ?: values.getValue(AnimationSpeed.Kind.TRANSITION), name = if (same == null) AnimationSpeed.Kind.TRANSITION.short else null)
             }
         }
         if (!permitted) {
@@ -98,62 +97,60 @@ fun AnimationScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide: 
             }
         }
         item(key = "presets") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.ANIM_PRESET_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(
-                        if (same == null) {
-                            // 셋을 따로 맞춘 때는 어느 값이 어느 항목인지 짧은 이름을 붙인다(창·전환·움직임)
-                            stringResource(R.string.tweaks_anim_now_custom_fmt, AnimationSpeed.Kind.entries.joinToString(" · ") { "${it.short} ${AnimationSpeed.label(values.getValue(it))}" })
-                        } else {
-                            stringResource(R.string.tweaks_anim_now_fmt, AnimationSpeed.label(same))
-                        },
-                        color = c.muted,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    // 셋을 함께 0~2배(0.05 단위)로. 셋이 다르면 창 애니메이션 값에서 시작한다.
-                    var all by remember(version) { mutableIntStateOf(Math.round((same ?: values.getValue(AnimationSpeed.Kind.WINDOW)) * 20)) }
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSlider(
-                        value = all,
-                        range = 0..40,
-                        onValueChange = { all = it },
-                        onValueChangeFinished = {
-                            if (permitted) {
-                                AnimationSpeed.setAll(context, all / 20f, "슬라이더")
-                                version++
-                            }
-                        },
-                        valueText = { AnimationSpeed.label(it / 20f) },
-                        description = Copy.ANIM_PRESET_TITLE,
-                        enabled = permitted
-                    )
-                    Spacer(Modifier.height(Gap.Item))
-                    Text(Copy.ANIM_SLIDER_HINT, color = c.muted, style = MaterialTheme.typography.labelSmall)
-                    Text(Copy.ANIM_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
-                    Spacer(Modifier.height(Gap.Section))
-                    LiquidAccordion(Copy.ANIM_DETAIL_TITLE, open = detail, onToggle = { detail = !detail }, subtitle = Copy.ANIM_DETAIL_BODY) {
-                        Column {
-                            AnimationSpeed.Kind.entries.forEach { kind ->
-                                Spacer(Modifier.height(Gap.Item))
-                                Text(kind.label, color = c.ink)
-                                var v by remember(version) { mutableIntStateOf(Math.round(values.getValue(kind) * 20)) }
-                                Spacer(Modifier.height(Gap.Item))
-                                LiquidSlider(
-                                    value = v,
-                                    range = 0..40,
-                                    onValueChange = { v = it },
-                                    onValueChangeFinished = {
-                                        if (permitted) {
-                                            AnimationSpeed.set(context, kind, v / 20f, "슬라이더")
-                                            version++
-                                        }
-                                    },
-                                    valueText = { AnimationSpeed.label(it / 20f) },
-                                    description = kind.label,
-                                    enabled = permitted
-                                )
-                            }
+            FeatureCard {
+                Text(Copy.ANIM_PRESET_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(
+                    if (same == null) {
+                        // 셋을 따로 맞춘 때는 어느 값이 어느 항목인지 짧은 이름을 붙인다(창·전환·움직임)
+                        stringResource(R.string.tweaks_anim_now_custom_fmt, AnimationSpeed.Kind.entries.joinToString(" · ") { "${it.short} ${AnimationSpeed.label(values.getValue(it))}" })
+                    } else {
+                        stringResource(R.string.tweaks_anim_now_fmt, AnimationSpeed.label(same))
+                    },
+                    color = c.muted,
+                    style = MaterialTheme.typography.bodySmall
+                )
+                // 셋을 함께 0~2배(0.05 단위)로. 셋이 다르면 창 애니메이션 값에서 시작한다.
+                var all by remember(version) { mutableIntStateOf(Math.round((same ?: values.getValue(AnimationSpeed.Kind.WINDOW)) * 20)) }
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSlider(
+                    value = all,
+                    range = 0..40,
+                    onValueChange = { all = it },
+                    onValueChangeFinished = {
+                        if (permitted) {
+                            AnimationSpeed.setAll(context, all / 20f, "슬라이더")
+                            version++
+                        }
+                    },
+                    valueText = { AnimationSpeed.label(it / 20f) },
+                    description = Copy.ANIM_PRESET_TITLE,
+                    enabled = permitted
+                )
+                Spacer(Modifier.height(Gap.Item))
+                Text(Copy.ANIM_SLIDER_HINT, color = c.muted, style = MaterialTheme.typography.labelSmall)
+                Text(Copy.ANIM_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
+                Spacer(Modifier.height(Gap.Section))
+                LiquidAccordion(Copy.ANIM_DETAIL_TITLE, open = detail, onToggle = { detail = !detail }, subtitle = Copy.ANIM_DETAIL_BODY) {
+                    Column {
+                        AnimationSpeed.Kind.entries.forEach { kind ->
+                            Spacer(Modifier.height(Gap.Item))
+                            Text(kind.label, color = c.ink)
+                            var v by remember(version) { mutableIntStateOf(Math.round(values.getValue(kind) * 20)) }
+                            Spacer(Modifier.height(Gap.Item))
+                            LiquidSlider(
+                                value = v,
+                                range = 0..40,
+                                onValueChange = { v = it },
+                                onValueChangeFinished = {
+                                    if (permitted) {
+                                        AnimationSpeed.set(context, kind, v / 20f, "슬라이더")
+                                        version++
+                                    }
+                                },
+                                valueText = { AnimationSpeed.label(it / 20f) },
+                                description = kind.label,
+                                enabled = permitted
+                            )
                         }
                     }
                 }

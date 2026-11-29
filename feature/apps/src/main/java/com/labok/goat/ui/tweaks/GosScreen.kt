@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.components.LiquidConfirmDialog
 import com.labok.goat.ui.components.NeedShizukuCard
@@ -88,29 +89,27 @@ fun GosScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "intro") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.GOS_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.GOS_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+            FeatureCard {
+                Text(Copy.GOS_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.GOS_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                GosArt(off = state == Gos.State.OFF, none = state == Gos.State.NONE)
+                // GOS가 없는 기기에는 끌 것이 없어 스위치를 두지 않는다
+                if (state != Gos.State.NONE) {
                     Spacer(Modifier.height(Gap.Item))
-                    GosArt(off = state == Gos.State.OFF, none = state == Gos.State.NONE)
-                    // GOS가 없는 기기에는 끌 것이 없어 스위치를 두지 않는다
-                    if (state != Gos.State.NONE) {
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidSwitchRow(
-                            title = Copy.GOS_SWITCH_TITLE,
-                            desc = when (state) {
-                                        Gos.State.OFF -> Copy.GOS_STATE_OFF
-                                        Gos.State.ON -> Copy.GOS_STATE_ON
-                                        else -> Copy.SHIZUKU_STATE_UNKNOWN
-                                    },
-                            checked = state == Gos.State.OFF,
-                            enabled = ready && !busy && state != Gos.State.UNKNOWN,
-                            onChange = { off -> if (off) confirm = true else apply(off = false) }
-                        )
-                        Spacer(Modifier.height(Gap.Item))
-                        Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
-                    }
+                    LiquidSwitchRow(
+                        title = Copy.GOS_SWITCH_TITLE,
+                        desc = when (state) {
+                                    Gos.State.OFF -> Copy.GOS_STATE_OFF
+                                    Gos.State.ON -> Copy.GOS_STATE_ON
+                                    else -> Copy.SHIZUKU_STATE_UNKNOWN
+                                },
+                        checked = state == Gos.State.OFF,
+                        enabled = ready && !busy && state != Gos.State.UNKNOWN,
+                        onChange = { off -> if (off) confirm = true else apply(off = false) }
+                    )
+                    Spacer(Modifier.height(Gap.Item))
+                    Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
@@ -123,20 +122,16 @@ fun GosScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         }
         if (state == Gos.State.NONE) {
             item(key = "none") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.GOS_NONE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    }
+                FeatureCard {
+                    Text(Copy.GOS_NONE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
                 }
             }
         }
         if (state != Gos.State.NONE) {
             item(key = "caution") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.GOS_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    }
+                FeatureCard {
+                    Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(Copy.GOS_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

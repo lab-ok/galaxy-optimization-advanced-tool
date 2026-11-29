@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.components.LiquidConfirmDialog
 import com.labok.goat.ui.components.NeedShizukuCard
@@ -92,28 +93,26 @@ fun DozeScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "intro") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.DOZE_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.DOZE_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    DozeArt(off = state == Doze.State.OFF)
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSwitchRow(
-                        title = Copy.FEATURE_DOZE,
-                        desc = when (state) {
-                                    Doze.State.OFF -> Copy.DOZE_STATE_OFF
-                                    Doze.State.ON -> Copy.DOZE_STATE_ON
-                                    Doze.State.UNKNOWN -> Copy.SHIZUKU_STATE_UNKNOWN
-                                },
-                        checked = pending ?: (state == Doze.State.OFF),
-                        enabled = ready && !busy && state != Doze.State.UNKNOWN,
-                        onChange = { off -> if (off) confirm = true else apply(off = false) }
-                    )
+            FeatureCard {
+                Text(Copy.DOZE_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.DOZE_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                DozeArt(off = state == Doze.State.OFF)
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSwitchRow(
+                    title = Copy.FEATURE_DOZE,
+                    desc = when (state) {
+                                Doze.State.OFF -> Copy.DOZE_STATE_OFF
+                                Doze.State.ON -> Copy.DOZE_STATE_ON
+                                Doze.State.UNKNOWN -> Copy.SHIZUKU_STATE_UNKNOWN
+                            },
+                    checked = pending ?: (state == Doze.State.OFF),
+                    enabled = ready && !busy && state != Doze.State.UNKNOWN,
+                    onChange = { off -> if (off) confirm = true else apply(off = false) }
+                )
 
-                    Spacer(Modifier.height(Gap.Item))
-                    Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
-                }
+                Spacer(Modifier.height(Gap.Item))
+                Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
             }
         }
         if (!ready) {
@@ -124,12 +123,10 @@ fun DozeScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
             }
         }
         item(key = "caution") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.DOZE_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Text(Copy.DOZE_CAUTION_BODY2, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                }
+            FeatureCard {
+                Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.DOZE_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Text(Copy.DOZE_CAUTION_BODY2, color = c.muted, style = MaterialTheme.typography.bodySmall)
             }
         }
     }

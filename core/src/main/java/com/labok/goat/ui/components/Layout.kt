@@ -1,5 +1,6 @@
 package com.labok.goat.ui.components
 
+import androidx.compose.foundation.layout.widthIn
 import com.labok.goat.ui.liquid.SmoothShape
 import android.content.ActivityNotFoundException
 import android.content.ClipData
@@ -36,6 +37,19 @@ import com.labok.goat.ui.liquid.Text
 
 /** 넓은 내부 화면에서도 읽기 좋은 카드 최대 폭(모든 기능 화면 공통). */
 val ContentMaxWidth = 640.dp
+
+/** 기능 화면의 카드 한 장: 넓은 화면에서도 읽기 좋은 최대 폭([ContentMaxWidth]) 안의 유리 카드(기능 화면 19곳 공통 틀). */
+@Composable
+fun FeatureCard(
+    modifier: Modifier = Modifier,
+    padding: androidx.compose.ui.unit.Dp = Gap.CardPadding,
+    accent: androidx.compose.ui.graphics.Color? = null,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
+) {
+    androidx.compose.foundation.layout.Box(Modifier.widthIn(max = ContentMaxWidth)) {
+        com.labok.goat.ui.liquid.GlassCard(modifier, padding, accent, content)
+    }
+}
 
 /** 기능 화면 목록의 여백: 좌우 16dp, 제목 줄·내비게이션 막대 아래로 내용이 비치도록 위아래는 안쪽 여백에 더한다. */
 fun featurePadding(inner: PaddingValues) = PaddingValues(

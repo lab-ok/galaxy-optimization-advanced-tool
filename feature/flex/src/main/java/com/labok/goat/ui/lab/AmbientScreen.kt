@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.SmoothShape
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
@@ -89,60 +90,54 @@ fun AmbientScreen(contentPadding: PaddingValues) {
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "hero") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    AmbientHero(on)
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSwitchRow(stringResource(R.string.lab_ambient_mode_title), stringResource(R.string.lab_ambient_mode_desc), on, enabled = true, onChange = {
-                        on = it
-                        AmbientOpen.setEnabled(context, it)
-                    })
-                    Spacer(Modifier.height(Gap.Item))
-                    Text(
-                        stringResource(R.string.lab_ambient_mode_body),
-                        color = c.muted,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidButton(stringResource(R.string.lab_ambient_start_now), modifier = Modifier.fillMaxWidth(), onClick = { TentDuo.start(context) })
-                }
+            FeatureCard {
+                AmbientHero(on)
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSwitchRow(stringResource(R.string.lab_ambient_mode_title), stringResource(R.string.lab_ambient_mode_desc), on, enabled = true, onChange = {
+                    on = it
+                    AmbientOpen.setEnabled(context, it)
+                })
+                Spacer(Modifier.height(Gap.Item))
+                Text(
+                    stringResource(R.string.lab_ambient_mode_body),
+                    color = c.muted,
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Spacer(Modifier.height(Gap.Item))
+                LiquidButton(stringResource(R.string.lab_ambient_start_now), modifier = Modifier.fillMaxWidth(), onClick = { TentDuo.start(context) })
             }
         }
         item(key = "clock") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard(Modifier.animateContentSize()) {
-                    LiquidSwitchRow(stringResource(R.string.lab_ambient_clock_title), stringResource(R.string.lab_ambient_clock_desc), clock, enabled = true, onChange = {
-                        clock = it
-                        AmbientOpen.setClock(context, it)
-                    })
-                    if (clock) {
-                        Spacer(Modifier.height(Gap.Item))
-                        ClockPicker(style) {
-                            style = it
-                            StandbyActivity.setStyle(context, it)
-                        }
+            FeatureCard(Modifier.animateContentSize()) {
+                LiquidSwitchRow(stringResource(R.string.lab_ambient_clock_title), stringResource(R.string.lab_ambient_clock_desc), clock, enabled = true, onChange = {
+                    clock = it
+                    AmbientOpen.setClock(context, it)
+                })
+                if (clock) {
+                    Spacer(Modifier.height(Gap.Item))
+                    ClockPicker(style) {
+                        style = it
+                        StandbyActivity.setStyle(context, it)
                     }
                 }
             }
         }
         item(key = "direction") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(stringResource(R.string.lab_ambient_direction_title), fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(stringResource(R.string.lab_ambient_direction_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidButton(stringResource(R.string.lab_ambient_direction_check), primary = false, modifier = Modifier.fillMaxWidth(), onClick = { TentDuo.start(context, check = true) })
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidSwitchRow(stringResource(R.string.lab_ambient_swap_title), stringResource(R.string.lab_ambient_swap_desc), swap, enabled = true, onChange = {
-                        swap = it
-                        TentDuo.setSwap(context, it)
-                    })
-                    Spacer(Modifier.height(Gap.Section))
-                    LiquidSwitchRow(stringResource(R.string.lab_ambient_mirror_title), stringResource(R.string.lab_ambient_mirror_desc), mirror, enabled = true, onChange = {
-                        mirror = it
-                        TentDuo.setMirror(context, it)
-                    })
-                }
+            FeatureCard {
+                Text(stringResource(R.string.lab_ambient_direction_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(stringResource(R.string.lab_ambient_direction_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                LiquidButton(stringResource(R.string.lab_ambient_direction_check), primary = false, modifier = Modifier.fillMaxWidth(), onClick = { TentDuo.start(context, check = true) })
+                Spacer(Modifier.height(Gap.Item))
+                LiquidSwitchRow(stringResource(R.string.lab_ambient_swap_title), stringResource(R.string.lab_ambient_swap_desc), swap, enabled = true, onChange = {
+                    swap = it
+                    TentDuo.setSwap(context, it)
+                })
+                Spacer(Modifier.height(Gap.Section))
+                LiquidSwitchRow(stringResource(R.string.lab_ambient_mirror_title), stringResource(R.string.lab_ambient_mirror_desc), mirror, enabled = true, onChange = {
+                    mirror = it
+                    TentDuo.setMirror(context, it)
+                })
             }
         }
     }

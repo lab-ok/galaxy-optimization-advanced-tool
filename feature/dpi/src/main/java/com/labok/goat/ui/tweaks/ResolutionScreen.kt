@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.LiquidConfirmDialog
 import com.labok.goat.ui.components.NeedSetupCard
 import com.labok.goat.AppHooks
@@ -106,22 +107,18 @@ fun ResolutionScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide:
         modifier = Modifier.fillMaxWidth()
     ) {
         item(key = "intro") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    Text(Copy.RES_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.RES_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    artOption(options, selected).let { ResolutionArt(it.percent, it.points) }
-                }
+            FeatureCard {
+                Text(Copy.RES_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(Copy.RES_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(Gap.Item))
+                artOption(options, selected).let { ResolutionArt(it.percent, it.points) }
             }
         }
         when {
             !supported -> item(key = "fold") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.RES_FOLD_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.RES_FOLD_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    }
+                FeatureCard {
+                    Text(Copy.RES_FOLD_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(Copy.RES_FOLD_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
             !permitted -> item(key = "permission") {
@@ -132,24 +129,22 @@ fun ResolutionScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide:
         }
         if (supported) {
             item(key = "pick") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.RES_PICK_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.resNow(now.first, now.second, base.first, base.second), color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidRadioGroup {
-                            options.forEach { o ->
-                                LiquidRadioRow(
-                                    Copy.resOption(o.name, o.short, o.long, o.percent, o.points),
-                                    if (o.percent >= 100) Copy.RES_ORIGINAL_DESC else Copy.resOptionDesc(o.percent, o.points),
-                                    selected == o,
-                                    enabled = permitted && !busy && pending == 0L
-                                ) {
-                                    if (o == selected) return@LiquidRadioRow
-                                    haptics.segment()
-                                    // 앱별 화면 배율을 정해 둔 앱이 있으면 먼저 알린다(해상도를 낮추면 그 앱들은 커 보인다)
-                                    if (o.percent < 100 && AppHooks.savedAppDensityCount(context) > 0) ask = o else apply(o)
-                                }
+                FeatureCard {
+                    Text(Copy.RES_PICK_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(Copy.resNow(now.first, now.second, base.first, base.second), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    Spacer(Modifier.height(Gap.Item))
+                    LiquidRadioGroup {
+                        options.forEach { o ->
+                            LiquidRadioRow(
+                                Copy.resOption(o.name, o.short, o.long, o.percent, o.points),
+                                if (o.percent >= 100) Copy.RES_ORIGINAL_DESC else Copy.resOptionDesc(o.percent, o.points),
+                                selected == o,
+                                enabled = permitted && !busy && pending == 0L
+                            ) {
+                                if (o == selected) return@LiquidRadioRow
+                                haptics.segment()
+                                // 앱별 화면 배율을 정해 둔 앱이 있으면 먼저 알린다(해상도를 낮추면 그 앱들은 커 보인다)
+                                if (o.percent < 100 && AppHooks.savedAppDensityCount(context) > 0) ask = o else apply(o)
                             }
                         }
                     }
@@ -158,11 +153,9 @@ fun ResolutionScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide:
         }
         if (supported) {
             item(key = "caution") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.RES_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    }
+                FeatureCard {
+                    Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(Copy.RES_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

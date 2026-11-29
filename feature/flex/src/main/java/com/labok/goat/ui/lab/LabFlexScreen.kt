@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.AppHooks
 import android.content.Intent
@@ -212,11 +213,9 @@ fun LabFlexScreen(contentPadding: PaddingValues) {
     val list: LazyListScope.() -> Unit = list@{
         if (!supported) {
             item(key = "unsupported") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.LAB_FLEX_UNSUPPORTED_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.LAB_FLEX_UNSUPPORTED_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    }
+                FeatureCard {
+                    Text(Copy.LAB_FLEX_UNSUPPORTED_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(Copy.LAB_FLEX_UNSUPPORTED_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
             return@list
@@ -244,26 +243,22 @@ fun LabFlexScreen(contentPadding: PaddingValues) {
             }
         }
         item(key = "click") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    LiquidSwitchRow(Copy.LAB_FLEX_CLICK, Copy.LAB_FLEX_CLICK_BODY, click, enabled) { v ->
-                        click = v
-                        AutoFlex.setClick(context, v)
-                    }
-                    Spacer(Modifier.height(Gap.Item))
-                    FlexPanelArt(kkaddak = true)
+            FeatureCard {
+                LiquidSwitchRow(Copy.LAB_FLEX_CLICK, Copy.LAB_FLEX_CLICK_BODY, click, enabled) { v ->
+                    click = v
+                    AutoFlex.setClick(context, v)
                 }
+                Spacer(Modifier.height(Gap.Item))
+                FlexPanelArt(kkaddak = true)
             }
         }
         // 가까이 접으면 밝기 고정: 자동 플렉스와 따로 켜고 끈다(둘 중 하나라도 켜지면 상주 서비스가 힌지를 듣는다)
         item(key = "dim") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard {
-                    LiquidSwitchRow(Copy.LAB_FLEX_DIM, if (shizuku == ShizukuAccess.State.READY) Copy.LAB_FLEX_DIM_BODY else Copy.NEED_SHIZUKU_TITLE, dim, shizuku == ShizukuAccess.State.READY || dim) { v ->
-                        dim = v
-                        AutoFlex.setDimLock(context, v)
-                        AppHooks.syncService(context)
-                    }
+            FeatureCard {
+                LiquidSwitchRow(Copy.LAB_FLEX_DIM, if (shizuku == ShizukuAccess.State.READY) Copy.LAB_FLEX_DIM_BODY else Copy.NEED_SHIZUKU_TITLE, dim, shizuku == ShizukuAccess.State.READY || dim) { v ->
+                    dim = v
+                    AutoFlex.setDimLock(context, v)
+                    AppHooks.syncService(context)
                 }
             }
         }
@@ -275,21 +270,19 @@ fun LabFlexScreen(contentPadding: PaddingValues) {
         fun modeOf(app: AppEntry) = modes[app.pkg] ?: AutoFlex.defaultMode(app.pkg)
         val counts = AutoFlex.MODES.associateWith { m -> apps.orEmpty().count { modeOf(it) == m } }
         item(key = "apps") {
-            Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                GlassCard(padding = Gap.Flush) {
-                    Row(Modifier.fillMaxWidth().clickable { appsOpen = !appsOpen }.padding(Gap.CardPadding), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            NewTag(NewBadge.AUTO_FLEX, Modifier.padding(bottom = Gap.Item))
-                            Text(Copy.LAB_FLEX_APPS_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                            Text(
-                                if (apps == null) stringResource(R.string.lab_flex_apps_loading) else AutoFlex.MODES.filter { counts[it]!! > 0 }.joinToString(" · ") { "${AutoFlex.modeLabel(it)} ${counts[it]}" },
-                                color = c.muted,
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                        val turn by animateFloatAsState(if (appsOpen) 180f else 0f, Springs.pop(), label = "appsChevron")
-                        Icon(Icons.Outlined.KeyboardArrowDown, null, tint = c.ink, modifier = Modifier.graphicsLayer { rotationZ = turn })
+            FeatureCard(padding = Gap.Flush) {
+                Row(Modifier.fillMaxWidth().clickable { appsOpen = !appsOpen }.padding(Gap.CardPadding), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        NewTag(NewBadge.AUTO_FLEX, Modifier.padding(bottom = Gap.Item))
+                        Text(Copy.LAB_FLEX_APPS_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                        Text(
+                            if (apps == null) stringResource(R.string.lab_flex_apps_loading) else AutoFlex.MODES.filter { counts[it]!! > 0 }.joinToString(" · ") { "${AutoFlex.modeLabel(it)} ${counts[it]}" },
+                            color = c.muted,
+                            style = MaterialTheme.typography.bodySmall
+                        )
                     }
+                    val turn by animateFloatAsState(if (appsOpen) 180f else 0f, Springs.pop(), label = "appsChevron")
+                    Icon(Icons.Outlined.KeyboardArrowDown, null, tint = c.ink, modifier = Modifier.graphicsLayer { rotationZ = turn })
                 }
             }
         }
