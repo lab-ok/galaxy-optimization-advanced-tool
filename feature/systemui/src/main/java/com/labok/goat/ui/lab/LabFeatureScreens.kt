@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.NeedSetupContent
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.Canvas
@@ -137,10 +138,7 @@ private fun permissionCard(permitted: Boolean, onGuide: () -> Unit): List<@Compo
     emptyList()
 } else {
     listOf {
-        Text(Copy.STATUS_NEED_SETUP, fontWeight = FontWeight.SemiBold, color = LocalLiquid.current.ink)
-        Text(Copy.TODO_SETUP_BODY, color = LocalLiquid.current.muted, style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.height(Gap.Item))
-        LiquidButton(Copy.MENU_GUIDE, onClick = onGuide, modifier = Modifier.fillMaxWidth())
+        NeedSetupContent(onGuide)
     }
 }
 

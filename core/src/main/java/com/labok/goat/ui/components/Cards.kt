@@ -25,14 +25,22 @@ import com.labok.goat.ui.text.Copy
 /** 제목 + 설명 + 주 단추 하나로 된 할 일 카드. Shizuku 연결·권한 준비처럼 기능을 쓰기 전 해야 할 일을 알린다. */
 @Composable
 fun ActionCard(title: String, body: String, button: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val c = LocalLiquid.current
-    GlassCard(modifier) {
-        Text(title, fontWeight = FontWeight.SemiBold, color = c.ink)
-        Text(body, color = c.muted, style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.height(Gap.Item))
-        LiquidButton(button, onClick = onClick, modifier = Modifier.fillMaxWidth())
-    }
+    GlassCard(modifier) { ActionContent(title, body, button, onClick) }
 }
+
+/** 할 일 카드의 내용(제목·설명·주 단추). 한 카드에 할 일이 둘 이상이면 이것을 차례로 놓는다(사이 간격 Gap.Section). */
+@Composable
+fun ActionContent(title: String, body: String, button: String, onClick: () -> Unit) {
+    val c = LocalLiquid.current
+    Text(title, fontWeight = FontWeight.SemiBold, color = c.ink)
+    Text(body, color = c.muted, style = MaterialTheme.typography.bodySmall)
+    Spacer(Modifier.height(Gap.Item))
+    LiquidButton(button, onClick = onClick, modifier = Modifier.fillMaxWidth())
+}
+
+/** 권한 준비 할 일 내용(시스템 설정 권한 안내 열기). */
+@Composable
+fun NeedSetupContent(onGuide: () -> Unit) = ActionContent(Copy.STATUS_NEED_SETUP, Copy.TODO_SETUP_BODY, Copy.MENU_GUIDE, onGuide)
 
 /** Shizuku가 연결되지 않아 기능을 쓸 수 없을 때(기능 화면 7곳 공통). */
 @Composable
@@ -41,8 +49,7 @@ fun NeedShizukuCard(onConnect: () -> Unit, modifier: Modifier = Modifier) =
 
 /** 시스템 설정 권한이 없어 준비가 필요할 때(기능 화면 6곳 공통). */
 @Composable
-fun NeedSetupCard(onGuide: () -> Unit, modifier: Modifier = Modifier) =
-    ActionCard(Copy.STATUS_NEED_SETUP, Copy.TODO_SETUP_BODY, Copy.MENU_GUIDE, onGuide, modifier)
+fun NeedSetupCard(onGuide: () -> Unit, modifier: Modifier = Modifier) = GlassCard(modifier) { NeedSetupContent(onGuide) }
 
 /**
  * 확인 대화창(트래픽스 danger_confirm의 가벼운 판): 제목·설명 아래 [취소] [확인] 리퀴드 단추.
