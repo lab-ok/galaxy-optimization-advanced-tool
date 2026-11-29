@@ -17,7 +17,15 @@ import com.labok.goat.ui.liquid.Text
  * 제목·설명과 오른쪽 [LiquidSwitch] 한 줄. 화면 읽기가 제목·설명·켜짐 상태를 한 항목으로 읽도록 줄 전체를 묶는다.
  */
 @Composable
-fun LiquidSwitchRow(title: String, desc: String?, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+fun LiquidSwitchRow(
+    title: String,
+    desc: String?,
+    checked: Boolean,
+    enabled: Boolean,
+    /** 화면 읽기가 스위치를 읽을 이름. 보통 제목과 같다. */
+    label: String = title,
+    onChange: (Boolean) -> Unit
+) {
     val c = LocalLiquid.current
     Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
@@ -26,6 +34,6 @@ fun LiquidSwitchRow(title: String, desc: String?, checked: Boolean, enabled: Boo
             desc?.let { Text(it, color = c.muted, style = MaterialTheme.typography.bodySmall) }
         }
         Spacer(Modifier.width(Space.IconText))
-        LiquidSwitch(checked, onChange, enabled = enabled, label = title)
+        LiquidSwitch(checked, onChange, enabled = enabled, label = label)
     }
 }

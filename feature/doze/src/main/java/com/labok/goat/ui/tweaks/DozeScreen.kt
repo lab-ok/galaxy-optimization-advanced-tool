@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.components.LiquidConfirmDialog
 import com.labok.goat.ui.components.NeedShizukuCard
 import android.widget.Toast
@@ -98,22 +99,17 @@ fun DozeScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                     Spacer(Modifier.height(Gap.Item))
                     DozeArt(off = state == Doze.State.OFF)
                     Spacer(Modifier.height(Gap.Item))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text(Copy.FEATURE_DOZE, fontWeight = FontWeight.SemiBold, color = if (ready && state != Doze.State.UNKNOWN) c.ink else c.muted)
-                            Text(
-                                when (state) {
+                    LiquidSwitchRow(
+                        title = Copy.FEATURE_DOZE,
+                        desc = when (state) {
                                     Doze.State.OFF -> Copy.DOZE_STATE_OFF
                                     Doze.State.ON -> Copy.DOZE_STATE_ON
                                     Doze.State.UNKNOWN -> Copy.SHIZUKU_STATE_UNKNOWN
                                 },
-                                color = c.muted,
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                        Spacer(Modifier.width(Space.IconText))
-                        LiquidSwitch(pending ?: (state == Doze.State.OFF), { off -> if (off) confirm = true else apply(off = false) }, enabled = ready && !busy && state != Doze.State.UNKNOWN, label = Copy.FEATURE_DOZE)
-                    }
+                        checked = pending ?: (state == Doze.State.OFF),
+                        enabled = ready && !busy && state != Doze.State.UNKNOWN,
+                        onChange = { off -> if (off) confirm = true else apply(off = false) }
+                    )
 
                     Spacer(Modifier.height(Gap.Item))
                     Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)

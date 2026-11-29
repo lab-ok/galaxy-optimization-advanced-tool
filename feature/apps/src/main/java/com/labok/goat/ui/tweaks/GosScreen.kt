@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.components.LiquidConfirmDialog
 import com.labok.goat.ui.components.NeedShizukuCard
 import android.widget.Toast
@@ -96,22 +97,17 @@ fun GosScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                     // GOS가 없는 기기에는 끌 것이 없어 스위치를 두지 않는다
                     if (state != Gos.State.NONE) {
                         Spacer(Modifier.height(Gap.Item))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text(Copy.GOS_SWITCH_TITLE, fontWeight = FontWeight.SemiBold, color = if (ready && state != Gos.State.UNKNOWN) c.ink else c.muted)
-                                Text(
-                                    when (state) {
+                        LiquidSwitchRow(
+                            title = Copy.GOS_SWITCH_TITLE,
+                            desc = when (state) {
                                         Gos.State.OFF -> Copy.GOS_STATE_OFF
                                         Gos.State.ON -> Copy.GOS_STATE_ON
                                         else -> Copy.SHIZUKU_STATE_UNKNOWN
                                     },
-                                    color = c.muted,
-                                    style = MaterialTheme.typography.bodySmall
-                                )
-                            }
-                            Spacer(Modifier.width(Space.IconText))
-                            LiquidSwitch(state == Gos.State.OFF, { off -> if (off) confirm = true else apply(off = false) }, enabled = ready && !busy && state != Gos.State.UNKNOWN, label = Copy.GOS_SWITCH_TITLE)
-                        }
+                            checked = state == Gos.State.OFF,
+                            enabled = ready && !busy && state != Gos.State.UNKNOWN,
+                            onChange = { off -> if (off) confirm = true else apply(off = false) }
+                        )
                         Spacer(Modifier.height(Gap.Item))
                         Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
                     }
