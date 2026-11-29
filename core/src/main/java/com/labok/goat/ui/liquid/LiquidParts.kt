@@ -46,6 +46,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.labok.goat.ui.components.Gap
 
 /*
  * 트래픽스 liquid_ui 표준 부품을 GOAT로 옮긴 것(261129 UX 레퍼런스화).
@@ -129,12 +130,12 @@ fun LiquidEmptyState(
             Box(Modifier.size(56.dp).background(c.ink.copy(alpha = 0.08f), CircleShape), contentAlignment = Alignment.Center) {
                 Icon(icon, null, tint = c.muted, modifier = Modifier.size(28.dp))
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(Gap.Item))
         }
         Text(title, color = c.ink, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
         if (cause != null) Text(cause, color = c.muted, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
         if (actions != null) {
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(Gap.Item))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), content = actions)
         }
     }
