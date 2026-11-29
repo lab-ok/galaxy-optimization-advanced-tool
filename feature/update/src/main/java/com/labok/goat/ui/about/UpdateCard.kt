@@ -1,5 +1,6 @@
 package com.labok.goat.ui.about
 
+import com.labok.goat.ui.components.LiquidConfirmDialog
 import com.labok.goat.AppBuild
 import android.os.SystemClock
 import android.widget.Toast
@@ -81,19 +82,17 @@ fun UpdateCard(manual: Boolean) {
     val rate = (bps / (4f * 1024 * 1024)).coerceIn(0f, 1f)
     var askStable by remember { mutableStateOf(false) }
     if (askStable) {
-        AlertDialog(
-            onDismissRequest = { askStable = false },
-            title = { Text(Copy.UPDATE_TO_STABLE) },
-            text = { Text(Copy.UPDATE_TO_STABLE_BODY) },
-            confirmButton = {
-                TextButton(onClick = {
+        LiquidConfirmDialog(
+            title = Copy.UPDATE_TO_STABLE,
+            body = Copy.UPDATE_TO_STABLE_BODY,
+            confirm = Copy.UPDATE_TO_STABLE_OK,
+            onConfirm = {
                     askStable = false
                     LabUnlock.lock(context)
                     LogRepository.from(context).add("안정 버전으로 돌아가기: 실험실을 숨기고 안정 버전만 받음")
                     Toast.makeText(context, Copy.UPDATE_TO_STABLE_DONE, Toast.LENGTH_LONG).show()
-                }) { Text(Copy.UPDATE_TO_STABLE_OK) }
             },
-            dismissButton = { TextButton(onClick = { askStable = false }) { Text(Copy.CANCEL) } }
+            onDismiss = { askStable = false }
         )
     }
     GlassCard {

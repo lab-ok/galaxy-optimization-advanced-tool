@@ -1,0 +1,82 @@
+package com.labok.goat.ui.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import com.labok.goat.ui.liquid.GlassCard
+import com.labok.goat.ui.liquid.LiquidButton
+import com.labok.goat.ui.liquid.LiquidShape
+import com.labok.goat.ui.liquid.LocalLiquid
+import com.labok.goat.ui.liquid.SmoothShape
+import com.labok.goat.ui.liquid.Text
+import com.labok.goat.ui.text.Copy
+
+/*
+ * 화면마다 따로 그리던 카드·대화창을 하나로 모은 표준(261129 UX 레퍼런스화, 실험실 UX 레퍼런스에 견본).
+ */
+
+/** 제목 + 설명 + 주 단추 하나로 된 할 일 카드. Shizuku 연결·권한 준비처럼 기능을 쓰기 전 해야 할 일을 알린다. */
+@Composable
+fun ActionCard(title: String, body: String, button: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val c = LocalLiquid.current
+    GlassCard(modifier) {
+        Text(title, fontWeight = FontWeight.SemiBold, color = c.ink)
+        Text(body, color = c.muted, style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.height(Gap.Item))
+        LiquidButton(button, onClick = onClick, modifier = Modifier.fillMaxWidth())
+    }
+}
+
+/** Shizuku가 연결되지 않아 기능을 쓸 수 없을 때(기능 화면 7곳 공통). */
+@Composable
+fun NeedShizukuCard(onConnect: () -> Unit, modifier: Modifier = Modifier) =
+    ActionCard(Copy.NEED_SHIZUKU_TITLE, Copy.NEED_SHIZUKU_BODY, Copy.SHIZUKU_CONNECT, onConnect, modifier)
+
+/** 시스템 설정 권한이 없어 준비가 필요할 때(기능 화면 6곳 공통). */
+@Composable
+fun NeedSetupCard(onGuide: () -> Unit, modifier: Modifier = Modifier) =
+    ActionCard(Copy.STATUS_NEED_SETUP, Copy.TODO_SETUP_BODY, Copy.MENU_GUIDE, onGuide, modifier)
+
+/**
+ * 확인 대화창(트래픽스 danger_confirm의 가벼운 판): 제목·설명 아래 [취소] [확인] 리퀴드 단추.
+ * 되돌리기 어려운 동작이면 [danger]로 확인 단추를 빨간색으로. 모서리는 카드 반경(초타원).
+ */
+@Composable
+fun LiquidConfirmDialog(
+    title: String,
+    body: String,
+    confirm: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+    danger: Boolean = false,
+    cancel: String = Copy.CANCEL
+) {
+    val c = LocalLiquid.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = SmoothShape(LiquidShape.card),
+        containerColor = c.surface,
+        title = { Text(title, color = c.ink, fontWeight = FontWeight.SemiBold) },
+        text = { Text(body, color = c.muted) },
+        confirmButton = {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.Between)) {
+                LiquidButton(cancel, onClick = onDismiss, primary = false, modifier = Modifier.weight(1f))
+                LiquidButton(confirm, onClick = onConfirm, danger = danger, modifier = Modifier.weight(1f))
+            }
+        }
+    )
+}
+
+/** 화면에 보일 것이 없을 때 목록 안 한 줄(작은 빈 상태). 카드 하나를 채울 때는 [com.labok.goat.ui.liquid.LiquidEmptyState]. */
+@Composable
+fun EmptyLine(text: String, modifier: Modifier = Modifier) {
+    val c = LocalLiquid.current
+    Text(text, color = c.muted, style = MaterialTheme.typography.bodySmall, modifier = modifier)
+}

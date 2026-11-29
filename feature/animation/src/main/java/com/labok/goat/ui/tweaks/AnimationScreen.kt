@@ -1,5 +1,7 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.liquid.LiquidAccordion
+import com.labok.goat.ui.components.NeedSetupCard
 import com.labok.goat.ui.liquid.SmoothShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -91,12 +93,7 @@ fun AnimationScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide: 
         if (!permitted) {
             item(key = "permission") {
                 Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.STATUS_NEED_SETUP, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.TODO_SETUP_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidButton(Copy.MENU_GUIDE, onClick = onGuide, modifier = Modifier.fillMaxWidth())
-                    }
+                    NeedSetupCard(onGuide)
                 }
             }
         }
@@ -135,18 +132,7 @@ fun AnimationScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide: 
                     Text(Copy.ANIM_SLIDER_HINT, color = c.muted, style = MaterialTheme.typography.labelSmall)
                     Text(Copy.ANIM_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
                     Spacer(Modifier.height(Gap.Section))
-                    Row(
-                        Modifier.fillMaxWidth().clip(SmoothShape(Radius.Row)).clickable { detail = !detail },
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(Copy.ANIM_DETAIL_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                            Text(Copy.ANIM_DETAIL_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        }
-                        val turn by animateFloatAsState(if (detail) 180f else 0f, label = "chevron")
-                        Icon(Icons.Outlined.KeyboardArrowDown, null, tint = c.ink, modifier = Modifier.graphicsLayer { rotationZ = turn })
-                    }
-                    AnimatedVisibility(detail, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                    LiquidAccordion(Copy.ANIM_DETAIL_TITLE, open = detail, onToggle = { detail = !detail }, subtitle = Copy.ANIM_DETAIL_BODY) {
                         Column {
                             AnimationSpeed.Kind.entries.forEach { kind ->
                                 Spacer(Modifier.height(Gap.Item))

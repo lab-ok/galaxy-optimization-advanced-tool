@@ -1,5 +1,7 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.LiquidConfirmDialog
+import com.labok.goat.ui.components.NeedShizukuCard
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -121,12 +123,7 @@ fun DozeScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         if (!ready) {
             item(key = "connect") {
                 Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.NEED_SHIZUKU_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.NEED_SHIZUKU_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidButton(Copy.SHIZUKU_CONNECT, onClick = onConnect, modifier = Modifier.fillMaxWidth())
-                    }
+                    NeedShizukuCard(onConnect)
                 }
             }
         }
@@ -142,17 +139,15 @@ fun DozeScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     }
 
     if (confirm) {
-        AlertDialog(
-            onDismissRequest = { confirm = false },
-            title = { Text(Copy.FEATURE_DOZE) },
-            text = { Text(Copy.DOZE_CONFIRM_BODY) },
-            confirmButton = {
-                TextButton(onClick = {
+        LiquidConfirmDialog(
+            title = Copy.FEATURE_DOZE,
+            body = Copy.DOZE_CONFIRM_BODY,
+            confirm = Copy.CONFIRM_TURN_OFF,
+            onConfirm = {
                     confirm = false
                     apply(off = true)
-                }) { Text(Copy.CONFIRM_TURN_OFF) }
             },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text(Copy.CANCEL) } }
+            onDismiss = { confirm = false }
         )
     }
 }

@@ -1,5 +1,7 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.liquid.LiquidAccordion
+import com.labok.goat.ui.components.NeedSetupCard
 import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.SmoothShape
 import android.database.ContentObserver
@@ -195,12 +197,7 @@ fun ShakeRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onCali
         if (!permitted) {
             item(key = "permission") {
                 Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.STATUS_NEED_SETUP, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.TODO_SETUP_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidButton(Copy.MENU_GUIDE, onClick = onGuide, modifier = Modifier.fillMaxWidth())
-                    }
+                    NeedSetupCard(onGuide)
                 }
             }
         }
@@ -300,18 +297,7 @@ fun ShakeRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onCali
             Box(Modifier.widthIn(max = ContentMaxWidth)) {
                 GlassCard {
                     // 고급 설정(접었다 펴기): 흔들기를 알아보는 세부값(횟수·빠르기·손목 회전·탭 거르기)만 맨 아래에 접어 둔다. 자동 맞추기가 앞의 셋을 함께 맞춘다
-                    Row(
-                        Modifier.fillMaxWidth().clip(SmoothShape(Radius.Row)).clickable { advanced = !advanced },
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(Copy.SHAKE_ADVANCED_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                            Text(Copy.SHAKE_ADVANCED_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        }
-                        val turnArrow by animateFloatAsState(if (advanced) 180f else 0f, label = "chevron")
-                        Icon(Icons.Outlined.KeyboardArrowDown, null, tint = c.ink, modifier = Modifier.graphicsLayer { rotationZ = turnArrow })
-                    }
-                    AnimatedVisibility(advanced, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                    LiquidAccordion(Copy.SHAKE_ADVANCED_TITLE, open = advanced, onToggle = { advanced = !advanced }, subtitle = Copy.SHAKE_ADVANCED_BODY) {
                         Column {
                             Spacer(Modifier.height(Gap.Section))
                             Text(Copy.SHAKE_SWINGS_TITLE, color = c.ink)

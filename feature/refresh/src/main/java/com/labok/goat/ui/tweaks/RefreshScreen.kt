@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.NeedShizukuCard
 import com.labok.goat.AppBuild
 import android.hardware.display.DisplayManager
 import android.os.Handler
@@ -131,12 +132,7 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         } else if (!canWrite) {
             item(key = "permission") {
                 Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    GlassCard {
-                        Text(Copy.NEED_SHIZUKU_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                        Text(Copy.NEED_SHIZUKU_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.height(Gap.Item))
-                        LiquidButton(Copy.SHIZUKU_CONNECT, onClick = onConnect, modifier = Modifier.fillMaxWidth())
-                    }
+                    NeedShizukuCard(onConnect)
                 }
             }
         }
