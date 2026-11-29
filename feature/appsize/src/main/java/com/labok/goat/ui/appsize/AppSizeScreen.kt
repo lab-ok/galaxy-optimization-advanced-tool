@@ -1,5 +1,6 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.liquid.NoticeKind
 import com.labok.goat.ui.liquid.LiquidNotice
 import com.labok.goat.ui.liquid.LiquidMotion
@@ -257,21 +258,20 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
                 item(key = "notify") {
                     Appear("notify", 1, shown) {
                         GlassCard {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f)) {
-                                    Text(Copy.APP_SIZE_NOTIFY_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                                    Text(Copy.APP_SIZE_NOTIFY_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                                }
-                                Spacer(Modifier.width(Space.IconText))
-                                LiquidSwitch(notify, { on ->
+                            LiquidSwitchRow(
+                                title = Copy.APP_SIZE_NOTIFY_TITLE,
+                                desc = Copy.APP_SIZE_NOTIFY_BODY,
+                                checked = notify,
+                                enabled = true,
+                                onChange = { on ->
                                     if (on && !Notify.canNotify(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                                         notifyPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                                     } else {
                                         notify = on
                                         AppDensityNotifier.setEnabled(context, on)
                                     }
-                                }, label = Copy.APP_SIZE_NOTIFY_TITLE)
-                            }
+                                }
+                            )
                             // 켜기 전에는 알림창 조절이 어떻게 동작하는지 그림으로 보여 준다
                             AnimatedVisibility(!notify) {
                                 Column {

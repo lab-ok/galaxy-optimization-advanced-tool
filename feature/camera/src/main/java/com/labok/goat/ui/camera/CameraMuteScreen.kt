@@ -1,5 +1,6 @@
 package com.labok.goat.ui.camera
 
+import com.labok.goat.ui.liquid.LiquidSwitchRow
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -83,30 +84,25 @@ fun CameraMuteScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                     Spacer(Modifier.height(Gap.Item))
                     ShutterArt()
                     Spacer(Modifier.height(Gap.Item))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text(Copy.FEATURE_CAMERA_MUTE, fontWeight = FontWeight.SemiBold, color = if (ready && state != CameraMute.State.NONE) c.ink else c.muted)
-                            Text(
-                                when (state) {
+                    LiquidSwitchRow(
+                        title = Copy.FEATURE_CAMERA_MUTE,
+                        desc = when (state) {
                                     CameraMute.State.MUTED -> Copy.CAMERA_STATE_MUTED
                                     CameraMute.State.FORCED -> Copy.CAMERA_STATE_FORCED
                                     CameraMute.State.NONE -> Copy.CAMERA_STATE_NONE
                                     CameraMute.State.UNKNOWN -> Copy.SHIZUKU_STATE_UNKNOWN
                                 },
-                                color = c.muted,
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                        Spacer(Modifier.width(Space.IconText))
-                        LiquidSwitch(state == CameraMute.State.MUTED, { want ->
+                        checked = state == CameraMute.State.MUTED,
+                        enabled = ready && !busy && state != CameraMute.State.NONE,
+                        onChange = { want ->
                             busy = true
                             scope.launch {
                                 val ok = withContext(Dispatchers.IO) { CameraMute.set(context, want, "스위치") }
                                 busy = false
                                 Toast.makeText(context, if (ok) (if (want) Copy.CAMERA_TOAST_MUTED else Copy.CAMERA_TOAST_RESTORED) else Copy.SHIZUKU_FAILED, Toast.LENGTH_SHORT).show()
                             }
-                        }, enabled = ready && !busy && state != CameraMute.State.NONE, label = Copy.FEATURE_CAMERA_MUTE)
-                    }
+                        }
+                    )
                     // 강제 설정이 없어 켤 수 없는 기기에는 '켜 두면' 안내를 보이지 않는다(1.24.8 점검)
                     if (state != CameraMute.State.NONE) {
                         Spacer(Modifier.height(Gap.Item))
