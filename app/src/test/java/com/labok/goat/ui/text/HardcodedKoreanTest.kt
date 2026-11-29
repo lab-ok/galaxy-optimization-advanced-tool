@@ -34,6 +34,8 @@ class HardcodedKoreanTest {
         val EXEMPT = listOf(
             "ui/about/Changelog.kt",
             "ui/lab/LabScreen.kt",
+            // 실험실 UX 레퍼런스: 개발자용 부품 견본(조사 도구와 같은 실험실 화면)
+            "ui/lab/UxReference.kt",
             "ui/lab/SensorLiveCard.kt",
             "ui/lab/TentActivity.kt",
             "data/lab/OttFlexTest.kt",

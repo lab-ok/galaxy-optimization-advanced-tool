@@ -58,16 +58,21 @@ internal fun UxReference() {
         }
         Ref("단추") {
             LiquidButton("주 단추", onClick = {}, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(Gap.Item))
             LiquidButton("보조 단추", onClick = {}, primary = false, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(Gap.Item))
             LiquidButton("위험 단추", onClick = {}, danger = true, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(Gap.Item))
             LiquidButton("꺼진 단추(누르면 까닭)", onClick = {}, enabled = false, disabledHint = "Shizuku를 연결하면 쓸 수 있습니다.", modifier = Modifier.fillMaxWidth())
             var p by remember { mutableStateOf<Float?>(null) }
+            Spacer(Modifier.height(Gap.Item))
             LiquidProgressButton("진행 단추", progress = p, status = "진행 중", onClick = { p = if (p == null) 0.6f else null }, modifier = Modifier.fillMaxWidth())
         }
         Ref("선택") {
             var chip by remember { mutableIntStateOf(0) }
             LiquidChips(listOf(0, 1, 2), chip, { listOf("전체", "활성화", "비활성화")[it] }, { chip = it }, Modifier.fillMaxWidth())
             var on by remember { mutableStateOf(true) }
+            Spacer(Modifier.height(Gap.Item))
             LiquidSwitchRow("스위치 줄", "설명 한 줄", on, true) { on = it }
             var r by remember { mutableIntStateOf(0) }
             LiquidRadioGroup {
@@ -75,6 +80,7 @@ internal fun UxReference() {
                 LiquidRadioRow("라디오 둘", null, r == 1, true) { r = 1 }
             }
             var v by remember { mutableIntStateOf(60) }
+            Spacer(Modifier.height(Gap.Item))
             LiquidSlider(v, 0..100, { v = it }, {}, { "$it%" }, "조절바 설명")
         }
         Ref("입력") {
@@ -83,7 +89,9 @@ internal fun UxReference() {
         }
         Ref("안내 상자") {
             LiquidNotice("정보: 재부팅 후에도 설정이 유지됩니다.", kind = NoticeKind.Info)
+            Spacer(Modifier.height(Gap.Item))
             LiquidNotice("경고: Shizuku 연결이 끊어져 이 기능이 멈췄습니다. 다시 연결하면 이어서 동작합니다.", kind = NoticeKind.Warn)
+            Spacer(Modifier.height(Gap.Item))
             LiquidNotice("위험: 되돌릴 수 없습니다.", kind = NoticeKind.Danger)
         }
         Ref("상태 알약") {
@@ -97,6 +105,7 @@ internal fun UxReference() {
         }
         Ref("도움말·접기") {
             LiquidHelpTip("도움말 줄", "? 단추를 누르면 설명 판이 팝업이 아니라 흐름 안에서 열립니다. 다시 누르면 닫힙니다.")
+            Spacer(Modifier.height(Gap.Item))
             LiquidAccordion("접이식 줄", subtitle = "누르면 펼쳐집니다") {
                 Text("펼친 내용입니다. 펼침 0.3초, 접힘 0.5초 부드러운 감속.", color = c.muted, style = MaterialTheme.typography.bodySmall)
             }
@@ -114,7 +123,9 @@ internal fun UxReference() {
         }
         Ref("정보 줄·로딩") {
             InfoRow("버전", "1.58.4")
+            Spacer(Modifier.height(Gap.Item))
             InfoRow("라이선스", "GPL-3.0", emphasize = true)
+            Spacer(Modifier.height(Gap.Item))
             LiquidLoader("불러오는 중")
         }
     }
@@ -127,7 +138,7 @@ private fun Ref(title: String, content: @Composable () -> Unit) {
     GlassCard {
         Text(title, fontWeight = FontWeight.SemiBold, color = c.ink)
         Spacer(Modifier.height(Gap.Item))
-        Column(verticalArrangement = Arrangement.spacedBy(Gap.Item)) { content() }
+        content()
     }
 }
 
