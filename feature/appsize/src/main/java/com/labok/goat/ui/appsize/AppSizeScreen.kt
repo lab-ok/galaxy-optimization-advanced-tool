@@ -1,5 +1,6 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.liquid.LiquidExpand
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.liquid.NoticeKind
 import com.labok.goat.ui.liquid.LiquidNotice
@@ -468,7 +469,7 @@ private fun AppRow(
                 }
             }
         }
-        AnimatedVisibility(expanded, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+        LiquidExpand(expanded) {
             Column(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 12.dp)) {
                 LiquidChips(
                     options = listOf(0) + AppDensityPolicy.STEPS,
