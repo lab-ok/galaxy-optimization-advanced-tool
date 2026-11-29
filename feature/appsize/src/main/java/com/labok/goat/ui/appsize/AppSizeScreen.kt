@@ -1,5 +1,6 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.components.EmptyLine
 import com.labok.goat.ui.liquid.LiquidExpand
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.liquid.NoticeKind
@@ -380,7 +381,7 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
                 item(key = "h-rest") { Section(if (usage) stringResource(R.string.appsize_sort_recent) else stringResource(R.string.appsize_sort_name), Modifier.animateItem()) }
                 if (apps != null && rest.isEmpty()) {
                     item(key = "empty") {
-                        Text(stringResource(R.string.appsize_no_match), color = c.muted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(6.dp))
+                        EmptyLine(stringResource(R.string.appsize_no_match), Modifier.padding(horizontal = Space.Edge, vertical = Gap.Tight))
                     }
                 }
                 items(rest, key = { it.pkg }) { app ->

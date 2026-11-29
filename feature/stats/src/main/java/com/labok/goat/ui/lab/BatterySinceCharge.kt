@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.EmptyLine
 import android.content.Context
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -143,7 +144,7 @@ fun BatterySinceCharge(level: Int?, charging: Boolean) {
         val charges = remember(h, now / 60_000) { BatteryHistory.charges(h, now).takeLast(RECENT_CHARGES).reversed() }
         Card(stringResource(R.string.lab_battery_card_charges)) {
             if (charges.isEmpty()) {
-                Text(stringResource(R.string.lab_battery_charges_empty), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                EmptyLine(stringResource(R.string.lab_battery_charges_empty))
             } else {
                 charges.forEach { ChargeRow(it) }
             }

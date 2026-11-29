@@ -1,5 +1,6 @@
 package com.labok.goat.ui.nav
 
+import com.labok.goat.ui.components.EmptyLine
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -257,7 +258,7 @@ fun SideDrawerContent(
                 val hits = remember(query, items) { SettingsSearch.search(query, items + NavItem.SETTINGS) }
                 Spacer(Modifier.height(Gap.Item))
                 if (hits.isEmpty()) {
-                    Text(Copy.DRAWER_SEARCH_NONE, color = c.muted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = DRAWER_EDGE))
+                    EmptyLine(Copy.DRAWER_SEARCH_NONE, Modifier.padding(horizontal = DRAWER_EDGE))
                 }
                 hits.forEach { hit ->
                     SearchRow(hit) {

@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.EmptyLine
 import com.labok.goat.AppHooks
 import android.content.Intent
 import android.net.Uri
@@ -217,7 +218,7 @@ fun VoiceScreen(contentPadding: PaddingValues) {
                     Text(Copy.text(R.string.voice_31), color = c.muted, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(Gap.Item))
                     if (candidates.isEmpty()) {
-                        Text(Copy.text(R.string.voice_32), color = c.ink, style = MaterialTheme.typography.bodyMedium)
+                        EmptyLine(Copy.text(R.string.voice_32))
                     } else {
                         LiquidRadioGroup {
                             candidates.forEach { info ->
