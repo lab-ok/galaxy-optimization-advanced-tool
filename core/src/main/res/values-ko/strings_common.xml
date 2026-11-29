@@ -82,7 +82,6 @@
     <string name="menu_section_sound">소리·연결</string>
     <string name="menu_section_clean">앱 정리</string>
     <string name="menu_section_share">공유</string>
-    <string name="nav_lab_tag">실험</string>
     <string name="home_permission">시스템 설정 권한</string>
     <string name="home_shizuku">Shizuku 연결</string>
     <string name="bloat_intro_title">사용하지 않는 기본 앱 끄기</string>

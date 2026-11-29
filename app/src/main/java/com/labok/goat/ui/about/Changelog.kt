@@ -56,6 +56,16 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.58.6",
+        "2026-11-29",
+        "숨은 기능을 다듬었습니다(시험 버전).",
+        listOf("변경" to listOf("숨은 기능을 다듬었습니다.")),
+        en = En(
+            "Polished hidden features (test version).",
+            listOf("Changed" to listOf("Polished hidden features."))
+        )
+    ),
+    Release(
         "GOAT 1.58.5",
         "2026-11-29",
         "화면 모서리·누름 표시·움직임을 새 표준으로 맞췄습니다(시험 버전).",

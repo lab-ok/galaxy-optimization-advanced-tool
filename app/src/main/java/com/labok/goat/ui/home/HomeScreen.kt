@@ -312,8 +312,8 @@ internal fun HomeScreen(
         // 사이드바는 기능 단위. DPI를 다루는 두 기능은 '화면 배율'로, 그 밖의 유틸은 '편의 기능'으로 묶는다. 조사 도구는 lab 빌드에서만.
         // 이 기기에서 쓸 수 없는 기능은 숨긴다(실험실을 열면 모두 보인다, [FeatureSupport])
         FeatureSupport.version
-        // : 사용자가 하고 싶은 일로 묶는다. 실험실 기능(염소 열 번)은 따로 모으지 않고
-        // 목적이 같은 칸 끝에 '실험' 표시를 달아 둔다. 실험실 칸에는 조사 도구만 남긴다.
+        // : 사용자가 하고 싶은 일로 묶는다.
+        // 실험실 기능(염소 열 번)은 목적별 칸에 섞지 않고 맨 아래 '실험실' 칸에 모은다.
         // 이 기기에서 쓸 수 없는 기능은 숨기고(실험실을 열면 모두 보인다), 비는 칸은 칸째 숨긴다(폴드가 아니면 '폴더블' 칸이 없다)
         val lab = LabUnlock.unlocked
         fun labOf(item: NavItem) = item.takeIf { lab }
@@ -330,14 +330,14 @@ internal fun HomeScreen(
             // 상단바·조작: 손으로 다루는 것(상단바·회전·버튼)
             section(Copy.MENU_SECTION_TOOLS, NavItem.STATUS_ICONS, NavItem.SHAKE_ROTATE, NavItem.POWER_ROTATE, NavItem.VOLUME_ROTATE)
             // 폴더블: 접는 폰에서만
-            section(Copy.MENU_SECTION_FOLD, NavItem.AUTO_FLEX, labOf(NavItem.LAB_AMBIENT))
+            section(Copy.MENU_SECTION_FOLD, NavItem.AUTO_FLEX)
             section(Copy.MENU_SECTION_SYSTEM, NavItem.GOS, NavItem.DOZE)
             section(Copy.MENU_SECTION_SOUND, NavItem.CAMERA_MUTE, NavItem.AIRPLANE)
             section(Copy.MENU_SECTION_CLEAN, NavItem.APP_CLEANUP)
             section(Copy.MENU_SECTION_SHARE, NavItem.LAB_NOTE)
             section(Copy.text(R.string.menu_section_stats), NavItem.LAB_STATS)
-            // 실험실: 조사 도구만. lab 빌드는 잠금과 상관없이 보인다
-            section(Copy.MENU_SECTION_LAB, labOf(NavItem.LAB_VOICE), NavItem.LAB_TOOLS.takeIf { AppBuild.lab || lab })
+            // 실험실: 실험실 기능 전부(앰비언트·음성 입력·조사 도구). 조사 도구는 lab 빌드면 잠금과 상관없이 보인다
+            section(Copy.MENU_SECTION_LAB, labOf(NavItem.LAB_AMBIENT), labOf(NavItem.LAB_VOICE), NavItem.LAB_TOOLS.takeIf { AppBuild.lab || lab })
         }
         // 점 세 개 메뉴: 지금 기능만의 도구를 먼저, 공통 항목(사용 방법·권한 설정·문제 신고·초기화)은 같은 순서로 뒤에 둔다.
         val common = { help: Sheet, guide: Sheet, reset: Sheet ->
