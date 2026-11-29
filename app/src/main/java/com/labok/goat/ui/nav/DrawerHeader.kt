@@ -1,5 +1,6 @@
 package com.labok.goat.ui.nav
 
+import com.labok.goat.ui.liquid.LiquidMotion
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -98,7 +99,7 @@ internal fun DrawerHeader(version: String, visible: Boolean, modifier: Modifier 
         head.moveTo(headX(), cy(), box.width.toFloat(), headH, animate, corner = headR)
         logo.moveTo(logoX, cy(), logoS, logoS, animate, corner = logoR)
         drop.moveTo(logoX, cy(), 4f * unit, 4f * unit, animate)
-        if (animate) text.animateTo(1f, tween(260, delayMillis = 120)) else text.snapTo(1f)
+        if (animate) text.animateTo(1f, tween(LiquidMotion.FADE_IN_MS, delayMillis = 120, easing = LiquidMotion.Ease)) else text.snapTo(1f)
     }
     // 홈·앱 정보 로고와 같이, 사이드바가 열려 있는 동안 가끔 표면장력으로 일렁인다
     LaunchedEffect(visible, box, reduce) {

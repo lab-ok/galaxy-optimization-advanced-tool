@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -117,7 +116,7 @@ private fun DisplayItem(d: DisplayDensity, state: UiState) {
         modifier = Modifier
             .liquidPress(interaction, sx = 1.015f, sy = 0.985f)
             .clip(shape)
-            .clickable(interaction, ripple(color = c.ink)) { open = !open },
+            .clickable(interaction, androidx.compose.foundation.LocalIndication.current) { open = !open },
         padding = 14.dp,
         accent = if (active) c.ink else null
     ) {

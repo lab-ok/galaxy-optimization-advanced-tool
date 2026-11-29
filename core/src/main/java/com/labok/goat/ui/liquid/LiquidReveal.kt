@@ -57,7 +57,7 @@ fun Modifier.liquidReveal(active: Boolean, reach: Float? = null, origin: (Size) 
             }
         }
         // 누른 자리에서 바로 번져 나와(초반이 빠른 곡선) 사이드바가 물러나는 동안 화면을 덮는다. 앱 설정의 UI 애니메이션 속도를 따른다.
-        r.animateTo(far * 1.08f, tween((640 / UiMotion.speed).toInt(), easing = LinearOutSlowInEasing))
+        r.animateTo(far * 1.08f, tween((LiquidMotion.REVEAL_MS / UiMotion.speed).toInt(), easing = LiquidMotion.Reveal))
         follow.cancel()
         done = true
     }

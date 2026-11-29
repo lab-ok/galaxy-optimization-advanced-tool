@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.SmoothShape
 import android.database.ContentObserver
 import android.os.Handler
@@ -110,7 +111,7 @@ fun ShakeRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onCali
             val now = listState.layoutInfo
             val end = now.visibleItemsInfo.lastOrNull() ?: return@LaunchedEffect
             val remaining = end.offset + end.size - (now.viewportEndOffset - now.afterContentPadding)
-            if (remaining > 0) listState.animateScrollBy(remaining.toFloat(), tween(350))
+            if (remaining > 0) listState.animateScrollBy(remaining.toFloat(), tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft))
         }
     }
     var message by remember { mutableStateOf("") }
