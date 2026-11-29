@@ -343,9 +343,7 @@ internal fun ResetSheet(
             }
         }
     }
-    SheetColumn {
-        Text(Copy.MENU_RESET, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = c.ink)
-        Spacer(Modifier.height(Gap.Section))
+    SheetColumn(title = Copy.MENU_RESET) {
         // 화면 학습 초기화는 두 화면을 배우는 폴드에서만
         if (foldable) {
             GlassCard {

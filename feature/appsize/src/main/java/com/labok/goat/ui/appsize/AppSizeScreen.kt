@@ -1,5 +1,7 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.liquid.NoticeKind
+import com.labok.goat.ui.liquid.LiquidNotice
 import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.AppHooks
@@ -279,7 +281,7 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
                             }
                             if (!usage) {
                                 Spacer(Modifier.height(Gap.Item))
-                                Text(Copy.APP_SIZE_USAGE_NEEDED, color = c.danger, style = MaterialTheme.typography.bodySmall)
+                                LiquidNotice(Copy.APP_SIZE_USAGE_NEEDED, kind = NoticeKind.Warn)
                                 Spacer(Modifier.height(Gap.Item))
                                 LiquidButton(stringResource(R.string.appsize_allow_usage_access), modifier = Modifier.fillMaxWidth(), primary = false, onClick = {
                                     scope.launch {
@@ -290,7 +292,7 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
                             }
                             if (shell == null && !bootOn) {
                                 Spacer(Modifier.height(Gap.Item))
-                                Text(Copy.APP_SIZE_BOOT_OFF, color = c.danger, style = MaterialTheme.typography.bodySmall)
+                                LiquidNotice(Copy.APP_SIZE_BOOT_OFF, kind = NoticeKind.Warn)
                             }
                             if (shell != null) {
                                 Spacer(Modifier.height(Gap.Item))

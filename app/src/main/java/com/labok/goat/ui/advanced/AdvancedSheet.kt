@@ -61,9 +61,7 @@ import java.util.Locale
 @Composable
 internal fun AdvancedSheet(state: UiState, onClearLogs: () -> Unit) {
     val c = LocalLiquid.current
-    SheetColumn {
-        Text(stringResource(R.string.advanced_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = c.ink)
-        Spacer(Modifier.height(Gap.Section))
+    SheetColumn(title = stringResource(R.string.advanced_title)) {
 
         if (state.displays.isEmpty()) {
             GlassCard { Text(if (state.hasPermission) stringResource(R.string.advanced_no_displays) else stringResource(R.string.advanced_need_permission), color = c.muted) }

@@ -1,5 +1,7 @@
 package com.labok.goat.ui.about
 
+import com.labok.goat.ui.liquid.NoticeKind
+import com.labok.goat.ui.liquid.LiquidNotice
 import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.ui.liquid.LiquidRadioRow
 import com.labok.goat.ui.liquid.LiquidRadioGroup
@@ -219,7 +221,7 @@ internal fun SettingsScreen(contentPadding: PaddingValues, onAbout: () -> Unit, 
                     // 이 기기에서 무선 디버깅을 끄자 Shizuku가 멈췄으면 GOAT가 옵션을 스스로 껐다는 것을 알린다
                     if (ShizukuAccess.autoOffStopsShizuku(context)) {
                         Spacer(Modifier.height(Gap.Item))
-                        Text(Copy.AUTO_OFF_STOPS_SHIZUKU, color = c.danger, style = MaterialTheme.typography.bodySmall)
+                        LiquidNotice(Copy.AUTO_OFF_STOPS_SHIZUKU, kind = NoticeKind.Warn)
                     }
                 }
             }
