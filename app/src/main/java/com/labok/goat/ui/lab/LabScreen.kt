@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.data.lab.PunchBand
 import android.widget.Toast
 import androidx.compose.runtime.LaunchedEffect
 import com.labok.goat.ui.liquid.NoticeKind
@@ -89,7 +90,7 @@ internal fun LabScreen(contentPadding: PaddingValues) {
             .padding(top = 4.dp, bottom = 28.dp)
     ) {
         GlassCard {
-            Text("실험 기능", fontWeight = FontWeight.SemiBold, color = c.ink)
+            Text("조사 도구", fontWeight = FontWeight.SemiBold, color = c.ink)
             Text(
                 "아직 시험 중인 기능과, 만들 기능을 위해 기기 반응을 기록하는 도구입니다. 이미 만든 기능의 조사 도구는 정리했습니다(1.59.1).",
                 color = c.muted,
@@ -108,6 +109,8 @@ internal fun LabScreen(contentPadding: PaddingValues) {
         }
         Spacer(Modifier.height(Gap.Card))
         UpdateBlockCard()
+        Spacer(Modifier.height(Gap.Card))
+        PunchBandCard()
         Spacer(Modifier.height(Gap.Card))
         // 지문 센서 터치 조사(11-13 소장님): 인증 없이 센서에 닿기만 해도 시스템이 알아채는지(닿아 있을 때만 자동 회전 검토)
         GlassCard {
@@ -282,5 +285,32 @@ private fun UpdateBlockCard() {
             Spacer(Modifier.height(Gap.Item))
             Text("이름에 update·fota가 든 앱: " + list.joinToString(", "), color = c.muted, style = MaterialTheme.typography.labelSmall)
         }
+    }
+}
+
+/**
+ * 펀치홀 띠 색(실험, 11-28 김동우님 메일 · 261130 소장 「실험실에 남겨」): 삼성 「카메라 영역 감추기」가 검게 칠하는 위쪽 띠를
+ * 고른 색으로 덮는다. 터치를 받지 않는 일반 오버레이라 앱 조작은 그대로다. 실기에서 띠 위에 그려지는지 확인한다.
+ */
+@Composable
+private fun PunchBandCard() {
+    val c = LocalLiquid.current
+    val context = LocalContext.current
+    var color by remember { mutableIntStateOf(PunchBand.color(context)) }
+    GlassCard {
+        Text("펀치홀 띠 색(실험)", fontWeight = FontWeight.SemiBold, color = c.ink)
+        Text("「카메라 영역 감추기」를 켜면 위쪽 띠가 검게 칠해집니다. 그 띠를 고른 색으로 덮어 밝은 화면의 웹소설·웹툰과 어울리게 합니다. 「다른 앱 위에 표시」 권한이 필요합니다.", color = c.muted, style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.height(Gap.Item))
+        LiquidChips(
+            options = PunchBand.COLORS,
+            selected = color,
+            label = { listOf("끔", "흰색", "종이색", "회색")[PunchBand.COLORS.indexOf(it)] },
+            onSelect = {
+                if (PunchBand.set(context, it)) color = it
+                else context.startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:" + context.packageName)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+        )
+        Spacer(Modifier.height(Gap.Item))
+        Text("밝은 띠 위에서는 상태 표시줄 아이콘이 흰색이면 잘 안 보일 수 있습니다.", color = c.muted, style = MaterialTheme.typography.labelSmall)
     }
 }
