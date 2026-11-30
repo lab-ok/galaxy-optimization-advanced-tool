@@ -50,7 +50,12 @@ object DensityShell {
             data.writeInterfaceToken(DensityServer.DESCRIPTOR)
             data.write()
             if (!b.transact(code, data, reply, 0)) throw IllegalStateException(Copy.text(R.string.appsize_helper_rejected))
-            reply.readException()
+            try {
+                reply.readException()
+            } catch (e: UnsupportedOperationException) {
+                // 도우미(셸 프로세스)는 앱 리소스를 못 읽어 문구 없이 보낸다: 여기서 화면 언어 문구로 바꾼다
+                throw UnsupportedOperationException(Copy.text(R.string.appsize_device_unsupported))
+            }
             return reply.read()
         } finally {
             data.recycle()
