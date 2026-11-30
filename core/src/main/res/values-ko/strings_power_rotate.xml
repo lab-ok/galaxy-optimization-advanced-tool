@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="power_rotate_title">하단 제스처 바 3회 터치로 회전 고정</string>
+    <string name="power_rotate_title">제스처 바 회전</string>
     <string name="power_rotate_body">하단 제스처 바 가운데를 %1$s초 안에 3회 터치하면 선택한 회전 동작을 실행해요.</string>
     <string name="power_rotate_auto_on">자동 회전 ON · 화면 회전 고정 OFF</string>
     <string name="power_rotate_locked">자동 회전 OFF · 화면 회전 고정 ON</string>
