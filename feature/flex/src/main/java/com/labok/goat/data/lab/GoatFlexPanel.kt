@@ -218,56 +218,8 @@ object GoatFlexPanel {
 
     /** 설정 화면에서 패널 모양을 8초 동안 미리 본다(지금 재생 중인 미디어가 있으면 그 정보로). */
     fun preview(context: Context) {
-        posterPreview = false
         show(context, "", "GOAT")
         main.postDelayed({ hide(context) }, 8000)
-    }
-
-    /** 실험실: 포스터 표시를 8초 동안 미리 본다(세션 포스터 대신 시험용 포스터를 그려 넣는다). */
-    fun previewPoster(context: Context) {
-        posterPreview = true
-        show(context, "", "GOAT")
-        main.postDelayed({ state.art = samplePoster().asImageBitmap() }, 600)
-        main.postDelayed({
-            hide(context)
-            posterPreview = false
-        }, 8000)
-    }
-
-    @Volatile private var posterPreview = false
-
-    /** 시험용 포스터(세로 2:3): 노을 그라데이션, 해, 산 실루엣, 굵은 제목 — 뒤집혔는지·잘렸는지·가장자리가 부드러운지 한눈에 보인다. */
-    private fun samplePoster(): android.graphics.Bitmap {
-        val w = 600
-        val h = 900
-        val b = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
-        val c = android.graphics.Canvas(b)
-        val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
-        p.shader = android.graphics.LinearGradient(0f, 0f, 0f, h.toFloat(), intArrayOf(0xFF1B1F5E.toInt(), 0xFFE8526B.toInt(), 0xFFFFB347.toInt()), null, android.graphics.Shader.TileMode.CLAMP)
-        c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), p)
-        p.shader = null
-        p.color = 0xFFFFE08A.toInt()
-        c.drawCircle(w * 0.5f, h * 0.62f, w * 0.18f, p)
-        p.color = 0xFF14122A.toInt()
-        val m = android.graphics.Path().apply {
-            moveTo(0f, h * 0.78f)
-            lineTo(w * 0.3f, h * 0.6f)
-            lineTo(w * 0.5f, h * 0.72f)
-            lineTo(w * 0.75f, h * 0.55f)
-            lineTo(w.toFloat(), h * 0.74f)
-            lineTo(w.toFloat(), h.toFloat())
-            lineTo(0f, h.toFloat())
-            close()
-        }
-        c.drawPath(m, p)
-        p.color = 0xFFFFFFFF.toInt()
-        p.textSize = 96f
-        p.typeface = android.graphics.Typeface.DEFAULT_BOLD
-        p.textAlign = android.graphics.Paint.Align.CENTER
-        c.drawText("GOAT", w / 2f, h * 0.18f, p)
-        p.textSize = 34f
-        c.drawText("POSTER TEST ↑", w / 2f, h * 0.26f, p)
-        return b
     }
 
     /** 아래로 내려가며 사라진 뒤 창을 뗀다. */
@@ -858,9 +810,9 @@ object GoatFlexPanel {
             state.ambReady = true
             // 포스터를 쓰는 경우(포스터 모드·보호 화면의 포스터 연출)는 반사 대신 포스터 원본을 똑바로 보여 준다
             // 앱 색 대체도 단색 대신 앱 아이콘을 크게 흐린 빛으로 보여 준다
-            state.posterShown = src.poster || src.appColor || posterPreview
+            state.posterShown = src.poster || src.appColor
             // 무엇을 보일지 따로 정한다
-            state.posterKind = if (src.poster || posterPreview) {
+            state.posterKind = if (src.poster) {
                 2
             } else if (src.appColor) {
                 1

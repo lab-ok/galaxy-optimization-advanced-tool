@@ -34,11 +34,10 @@ object NewBadge {
     const val AUTO_FLEX = "auto_flex"
     const val INK_TONES = "ink_tones"
     const val VOLUME_ROTATE = "volume_rotate"
-    const val SHARE_PROBE = "share_probe"
     const val USAGE_STATS = "usage_stats"
 
     /** 지금 쓰는 모든 새 기능 키(처음 설치한 사람에게는 모두 본 것으로 둔다). 사이드바 항목과의 짝은 앱의 [NEW_BADGE_NAV]에 둔다. */
-    val ALL = listOf(STATUS_BAR_HIDE, AUTO_FLEX, INK_TONES, VOLUME_ROTATE, SHARE_PROBE, USAGE_STATS)
+    val ALL = listOf(STATUS_BAR_HIDE, AUTO_FLEX, INK_TONES, VOLUME_ROTATE, USAGE_STATS)
 
     var seen by mutableStateOf(emptySet<String>())
         private set
