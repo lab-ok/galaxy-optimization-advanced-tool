@@ -136,6 +136,12 @@ object DensityShell {
     private const val KEY_REJECTED = "rejected_fingerprint"
     val REJECTED_MESSAGE: String get() = Copy.text(R.string.appsize_device_unsupported)
 
+    /** 진단 파일용: 연결 방식이 PC 도우미인지. */
+    fun viaHelper(): Boolean = helper()
+
+    /** 진단 파일용: GOAT로 바꿔 둔 앱과 값(11-11 미룬 일: 폴드6 유튜브 신고 때 지원 여부를 알 수 없었다). */
+    fun savedApps(context: Context): Map<String, Int> = prefs(context).all.mapNotNull { (k, v) -> (v as? Int)?.let { k to it } }.toMap()
+
     /** 이 펌웨어에서 배율을 바꿔도 값이 남지 않은 적이 있는지. 펌웨어가 바뀌면 다시 시험한다. */
     fun rejected(context: Context) = state(context).getString(KEY_REJECTED, null) == Build.FINGERPRINT
 

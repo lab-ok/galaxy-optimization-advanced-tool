@@ -1,5 +1,6 @@
 package com.labok.goat.data.log
 
+import com.labok.goat.data.appsize.DensityShell
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -65,6 +66,15 @@ object DiagnosticReport {
 
         appendLine("## 배터리 기록(시스템, 실험실 사용 통계)")
         appendLine(runCatching { BatteryHistory.diagnose() }.getOrElse { "읽기 실패: $it" })
+        appendLine()
+
+        appendLine("## 앱별 화면 배율")
+        runCatching {
+            appendLine("연결=${if (DensityShell.viaHelper()) "PC 도우미" else "Shizuku"} 함수 지원=${runCatching { DensityShell.supported() }.getOrElse { "확인 실패(${it.javaClass.simpleName})" }}")
+            appendLine("이 펌웨어에서 값이 남지 않은 적=${DensityShell.rejected(context)}")
+            val saved = DensityShell.savedApps(context)
+            appendLine("GOAT로 바꾼 앱 ${saved.size}개" + if (saved.isEmpty()) "" else ": " + saved.entries.sortedBy { it.key }.joinToString(", ") { "${it.key}=${it.value}" })
+        }.onFailure { appendLine("읽기 실패: $it") }
         appendLine()
 
         appendLine("## 볼륨 버튼 회전")
