@@ -2,6 +2,18 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.59.0 · 2026-11-30
+
+<sub>화면 모서리·누름 표시·움직임을 새 표준으로 맞췄습니다. / Unified corners, press feedback and motion with the new standard.</sub>
+
+#### 변경 / Changed
+
+- <sub>카드·상자 모서리를 부드러운 둥근 사각으로 바꾸고, 카드 안 상자의 둥글기를 카드와 동심으로 맞췄습니다. / Cards and boxes now use smooth rounded corners, and inner boxes are concentric with their card.</sub>
+- <sub>누르면 누른 자리에서 옅은 잉크가 번집니다. 빨리 떼도 누른 표시가 잠깐 남습니다. / Pressing shows a soft ink spreading from where you touched, and the press stays visible briefly even on a quick tap.</sub>
+- <sub>나타남·접기·전환 움직임의 시간과 곡선을 하나로 맞췄습니다. / Unified the timing and curves of appear, expand and transition animations.</sub>
+- <sub>확인 창·Shizuku 연결·권한 준비 카드·접는 줄·빈 목록 안내·경고 문구를 같은 모양으로 맞췄습니다. / Confirm dialogs, Shizuku and permission setup cards, expandable rows, empty lists and warnings now share one look.</sub>
+- <sub>「전원 버튼 3번으로 회전 고정」을 「버튼으로 화면 회전」으로 바꾸고 화면을 볼륨 버튼 회전과 같은 짜임으로 다듬었습니다. / Renamed the power-button rotation feature to Press to Rotate and aligned its screen with Volume Button Rotation.</sub>
+
 ### GOAT 1.58.6 · 2026-11-29
 
 <sub>숨은 기능을 다듬었습니다(시험 버전). / Polished hidden features (test version).</sub>
