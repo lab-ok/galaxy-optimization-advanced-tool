@@ -2,6 +2,18 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.59.2 · 2026-11-30 (시험 / test)
+
+<sub>홈 화면 타일을 고쳤습니다(시험 버전). / Fixed home screen tiles (test version).</sub>
+
+#### 고침 / Fixed
+
+- <sub>자주 쓰는 기능 타일의 테두리 모서리가 찌그러져 보이던 문제를 고쳤습니다. / Fixed the squashed border corners on Favorites tiles.</sub>
+- <sub>긴 기능 이름 때문에 넓은 화면에서도 기능 타일이 한 줄로만 놓이던 문제를 고쳤습니다. / Fixed feature tiles staying in a single column on wide screens because of a long feature name.</sub>
+- <sub>「하단 제스처 바 3회 터치로 회전 고정」의 이름을 「제스처 바 회전」으로 줄였습니다. / Shortened the name of the gesture bar rotation feature to Gesture Bar Rotation.</sub>
+- <sub>앱별 배율을 지원하지 않는 기기 안내가 영어 화면에서도 영어로 나옵니다. / The unsupported per-app scale message now follows the app language.</sub>
+- <sub>숨은 기능을 다듬었습니다. / Polished hidden features.</sub>
+
 ### GOAT 1.59.1 · 2026-11-30 (시험 / test)
 
 <sub>회전 단축 동작을 제스처 바 터치로 바꿨습니다(시험 버전). / Rotation shortcut now uses gesture bar taps (test version).</sub>
