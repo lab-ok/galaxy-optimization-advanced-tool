@@ -522,7 +522,6 @@ object Copy {
     val DISABLED_NO_PERMISSION: String get() = s(R.string.disabled_no_permission)
     val DISABLED_NOTHING_CHANGED: String get() = s(R.string.disabled_nothing_changed)
     val DISABLED_NO_SIZED_APPS: String get() = s(R.string.disabled_no_sized_apps)
-    val DISABLED_NO_BEFORE: String get() = s(R.string.disabled_no_before)
     val DISABLED_SIZE_UNCHANGED: String get() = s(R.string.disabled_size_unchanged)
     val DISABLED_SIZE_DEFAULT: String get() = s(R.string.disabled_size_default)
 

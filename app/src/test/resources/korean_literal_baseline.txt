@@ -19,7 +19,6 @@ com/labok/goat/data/lab/GoatFlexPanel.kt 7
 com/labok/goat/data/lab/LabTweaks.kt 6
 com/labok/goat/data/lab/MediaRemote.kt 7
 com/labok/goat/data/lab/MirrorCapture.kt 3
-com/labok/goat/data/lab/SettingsSnapshot.kt 3
 com/labok/goat/data/lab/StatusBarHider.kt 4
 com/labok/goat/data/lab/TentDuo.kt 14
 com/labok/goat/data/lab/TentMode.kt 8

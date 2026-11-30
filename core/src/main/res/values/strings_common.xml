@@ -416,7 +416,6 @@
     <string name="disabled_no_permission">No system settings permission. Grant it first in ⋮ → Permission Setup.</string>
     <string name="disabled_nothing_changed">Nothing to revert because no settings were changed.</string>
     <string name="disabled_no_sized_apps">Nothing to revert because no app scales were changed.</string>
-    <string name="disabled_no_before">Tap [Save Before Changes] first.</string>
     <string name="disabled_size_unchanged">Change the width before saving.</string>
     <string name="disabled_size_default">Already using the device default value.</string>
     <string name="sheet_handle">Sheet handle. Drag down to close</string>

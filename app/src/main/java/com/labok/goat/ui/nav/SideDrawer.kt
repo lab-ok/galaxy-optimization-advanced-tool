@@ -426,6 +426,5 @@ val NEW_BADGE_NAV: Map<NavItem, List<String>> = mapOf(
     NavItem.AUTO_FLEX to listOf(NewBadge.AUTO_FLEX),
     NavItem.SETTINGS to listOf(NewBadge.INK_TONES),
     NavItem.VOLUME_ROTATE to listOf(NewBadge.VOLUME_ROTATE),
-    NavItem.LAB_TOOLS to listOf(NewBadge.SHARE_PROBE),
     NavItem.LAB_STATS to listOf(NewBadge.USAGE_STATS)
 )

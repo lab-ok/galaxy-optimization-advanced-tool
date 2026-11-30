@@ -5,7 +5,7 @@ import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / 'app/src/main/java'
 OUT = ROOT / 'app/src/test/resources/korean_literal_baseline.txt'
-EXEMPT = ['ui/about/Changelog.kt','ui/lab/LabScreen.kt','ui/lab/TentActivity.kt','data/lab/OttFlexTest.kt','data/lab/ShareProbe.kt','data/lab/ApiProbe.kt','data/log/DiagnosticReport.kt']
+EXEMPT = ['ui/about/Changelog.kt','ui/lab/LabScreen.kt','ui/lab/TentActivity.kt','data/log/DiagnosticReport.kt']
 def count(src):
     code = re.sub(r'/\*.*?\*/', '', src, flags=re.S); code = re.sub(r'//[^\n]*', '', code)
     n = 0
