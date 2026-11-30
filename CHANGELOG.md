@@ -2,6 +2,17 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.59.1 · 2026-11-30 (시험 / test)
+
+<sub>회전 단축 동작을 제스처 바 터치로 바꿨습니다(시험 버전). / Rotation shortcut now uses gesture bar taps (test version).</sub>
+
+#### 변경 / Changed
+
+- <sub>전원 버튼 세 번 회전을 「하단 제스처 바 3회 터치」로 바꿨습니다. Shizuku 없이 「다른 앱 위에 표시」와 「시스템 설정 변경」 권한만으로 동작합니다(Arc-Jung 님 기여). / Replaced the power-button triple press with Triple-tap gesture bar. It works without Shizuku, using only Display over other apps and Modify system settings (contributed by Arc-Jung).</sub>
+- <sub>기능 화면 카드와 할 일 카드를 같은 틀로 맞췄습니다. / Feature screen cards and to-do cards now share one layout.</sub>
+- <sub>진단 파일에 앱별 화면 배율 지원 여부와 바꾼 앱 목록을 넣었습니다. / The diagnostic file now includes per-app scale support and the apps you changed.</sub>
+- <sub>숨은 기능을 다듬었습니다. / Polished hidden features.</sub>
+
 ### GOAT 1.59.0 · 2026-11-30
 
 <sub>화면 모서리·누름 표시·움직임을 새 표준으로 맞췄습니다. / Unified corners, press feedback and motion with the new standard.</sub>
