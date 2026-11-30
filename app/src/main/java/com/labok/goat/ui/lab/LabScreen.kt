@@ -290,7 +290,7 @@ private fun UpdateBlockCard() {
 
 /**
  * 펀치홀 띠 색: 삼성 「카메라 영역 감추기」가 검게 칠하는 위쪽 띠를
- * 고른 색으로 덮는다. 터치를 받지 않는 일반 오버레이라 앱 조작은 그대로다. 실기에서 띠 위에 그려지는지 확인한다.
+ * 고른 색으로 덮는다. 띠(빈 카메라 영역)의 터치만 받는 일반 오버레이다. 실기에서 띠 위에 그려지는지 확인한다.
  */
 @Composable
 private fun PunchBandCard() {
@@ -299,7 +299,7 @@ private fun PunchBandCard() {
     var color by remember { mutableIntStateOf(PunchBand.color(context)) }
     GlassCard {
         Text("펀치홀 띠 색(실험)", fontWeight = FontWeight.SemiBold, color = c.ink)
-        Text("「카메라 영역 감추기」를 켜면 위쪽 띠가 검게 칠해집니다. 그 띠를 고른 색으로 덮어 밝은 화면의 웹소설·웹툰과 어울리게 합니다. 「다른 앱 위에 표시」 권한이 필요합니다.", color = c.muted, style = MaterialTheme.typography.bodySmall)
+        Text("「카메라 영역 감추기」를 켜면 카메라 쪽 띠가 검게 칠해집니다. 그 띠를 고른 색으로 덮어 밝은 화면의 웹소설·웹툰과 어울리게 합니다. 「다른 앱 위에 표시」 권한이 필요합니다.", color = c.muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(Gap.Item))
         LiquidChips(
             options = PunchBand.COLORS,
@@ -311,6 +311,11 @@ private fun PunchBandCard() {
             }
         )
         Spacer(Modifier.height(Gap.Item))
-        Text("밝은 띠 위에서는 상태 표시줄 아이콘이 흰색이면 잘 안 보일 수 있습니다.", color = c.muted, style = MaterialTheme.typography.labelSmall)
+        Text("띠를 덮으려면 설정 → 디스플레이 → 카메라 컷아웃(카메라 영역 감추기) 앱 목록에서 GOAT를 「전체 화면」으로 두세요. 그러지 않으면 삼성이 GOAT도 띠 밖으로 밀어냅니다.", color = c.muted, style = MaterialTheme.typography.labelSmall)
+        val band = remember(color) { PunchBand.band(context) }
+        Text(
+            band?.let { (edge, px) -> "지금 띠: " + when (edge) { android.view.Gravity.TOP -> "위"; android.view.Gravity.BOTTOM -> "아래"; android.view.Gravity.LEFT -> "왼쪽"; else -> "오른쪽" } + " ${px}px" } ?: "지금 화면에는 카메라 영역이 없습니다.",
+            color = c.muted, style = MaterialTheme.typography.labelSmall
+        )
     }
 }

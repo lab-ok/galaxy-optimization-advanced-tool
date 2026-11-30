@@ -339,7 +339,8 @@ internal fun Dashboard(
     val titleStyle = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold)
     val minTile = with(LocalDensity.current) {
         val widest = features.maxOfOrNull { titleMeasurer.measure(it.label, titleStyle).size.width } ?: 0
-        widest.toDp() + 40.dp + 12.dp + Gap.CardPadding * 2 + 8.dp
+        // 긴 이름 하나 때문에 넓은 화면이 한 칸이 되지 않게 상한을 둔다. 넘치는 이름은 흐른다
+        (widest.toDp() + 40.dp + 12.dp + Gap.CardPadding * 2 + 8.dp).coerceAtMost(MAX_TILE)
     }
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minTile),
@@ -746,6 +747,9 @@ private fun BlobCard(item: NavItem, status: String, on: Boolean, order: Int, int
         }
     }
 }
+
+/** 타일 칸 최소 폭의 상한: 폴드 안쪽 화면(DPI를 올려 550dp 안팎이어도)에서 두 칸이 되게. */
+private val MAX_TILE = 240.dp
 
 /** 카드를 눌러 글자를 거둔 뒤 되살리기까지(ms). 번짐 전환(약 0.64초)이 홈을 다 덮은 뒤다. */
 private const val LEAVE_RESET_MS = 1000L

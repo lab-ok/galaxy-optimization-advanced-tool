@@ -136,14 +136,18 @@ class SoftBlob(private val n: Int = N) {
         val arc = pi / 2 * r
         // 윗변 가운데 → 오른쪽 위 모서리 → 오른쪽 변 → … → 윗변 가운데
         val seg = floatArrayOf(lx / 2, arc, ly, arc, lx, arc, ly, arc, lx / 2)
-        val per = seg.sum()
+        // 점을 둘레에 고르게 놓으면 넓은 카드의 작은 모서리(22dp)에는 점이 두세 개뿐이라 곡선이 찌그러진다.
+        // 모서리 호에 점을 [CORNER_WEIGHT]배 촘촘히 놓는다. 쉬는 곡률(lap0)과 형태 복원은 쉬는 모양 기준이라 간격이 달라도 된다.
+        val wseg = FloatArray(seg.size) { if (it % 2 == 1) seg[it] * CORNER_WEIGHT else seg[it] }
+        val per = wseg.sum()
         for (i in 0 until n) {
             var s = per * i / n
             var k = 0
-            while (k < seg.size - 1 && s > seg[k]) {
-                s -= seg[k]
+            while (k < wseg.size - 1 && s > wseg[k]) {
+                s -= wseg[k]
                 k++
             }
+            if (k % 2 == 1) s /= CORNER_WEIGHT
             val ex = lx / 2
             val ey = ly / 2
             when (k) {
@@ -368,6 +372,9 @@ class SoftBlob(private val n: Int = N) {
 
     companion object {
         const val N = 72
+
+        /** 모서리 호에 점을 놓는 밀도 배수(곧은 변 대비). */
+        private const val CORNER_WEIGHT = 4f
 
         // 서버 시뮬레이션으로 맞춘 계수(단위: 1/s², 압력은 높이 배수)
         private const val KD = 240f
