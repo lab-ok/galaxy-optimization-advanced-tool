@@ -58,6 +58,16 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.59.3",
+        "2026-11-30",
+        "회전 기능 이름을 바꿨습니다(시험 버전).",
+        listOf("변경" to listOf("회전 기능 이름을 「제스처바로 회전 고정」으로 바꿨습니다.")),
+        en = En(
+            "Renamed the rotation feature (test version).",
+            listOf("Changed" to listOf("Renamed the rotation feature to Gesture Bar Rotation Lock."))
+        )
+    ),
+    Release(
         "GOAT 1.59.2",
         "2026-11-30",
         "홈 화면 타일을 고쳤습니다(시험 버전).",

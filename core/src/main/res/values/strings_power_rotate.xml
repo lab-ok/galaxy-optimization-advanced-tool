@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="power_rotate_title">Gesture Bar Rotation</string>
+    <string name="power_rotate_title">Gesture Bar Rotation Lock</string>
     <string name="power_rotate_body">Tap the center of the bottom gesture bar three times within %1$s seconds to run the selected rotation action.</string>
     <string name="power_rotate_auto_on">Auto-rotate ON · Rotation lock OFF</string>
     <string name="power_rotate_locked">Auto-rotate OFF · Rotation lock ON</string>
