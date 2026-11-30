@@ -75,10 +75,11 @@ object DensityServer {
                             reply?.writeInt(VERSION)
                             reply?.writeInt(if (getM != null && setM != null) 1 else 0)
                         }
+                        // 지원하지 않음은 문구 없이 보낸다: 셸 프로세스는 앱 리소스를 못 읽어, 앱 쪽 DensityShell.tx가 화면 언어 문구로 바꾼다
                         GET -> {
                             val pkg = data.readString()!!
                             val user = data.readInt()
-                            if (getM == null) throw UnsupportedOperationException("이 기기는 앱별 배율을 지원하지 않습니다")
+                            if (getM == null) throw UnsupportedOperationException()
                             // (패키지, 사용자, 사용자 설정만): true면 사용자가 정한 값만, false면 삼성이 정해 둔 앱별 기본값까지 돌려준다.
                             val v = unwrap { getM.invoke(atm, pkg, user, true) } as Int
                             reply?.writeNoException()
@@ -88,7 +89,7 @@ object DensityServer {
                             val pkg = data.readString()!!
                             val user = data.readInt()
                             val dpi = data.readInt()
-                            if (setM == null) throw UnsupportedOperationException("이 기기는 앱별 배율을 지원하지 않습니다")
+                            if (setM == null) throw UnsupportedOperationException()
                             require(AppDensityPolicy.isAllowed(dpi)) { "허용되지 않는 값: $dpi" }
                             // 실기기 코드 기준 인자 순서는 (패키지, 사용자, 밀도, 메모). 바뀌면 그 앱을 다시 띄워 바로 적용된다.
                             unwrap { setM.invoke(atm, pkg, user, dpi, "GOAT") }

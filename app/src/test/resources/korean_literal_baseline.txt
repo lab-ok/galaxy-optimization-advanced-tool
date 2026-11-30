@@ -6,7 +6,7 @@ com/labok/goat/background/ExternalChangeNotifier.kt 2
 com/labok/goat/background/FoldWatchService.kt 3
 com/labok/goat/background/GoatService.kt 4
 com/labok/goat/background/ResolutionRevertWorker.kt 1
-com/labok/goat/data/appsize/DensityServer.kt 17
+com/labok/goat/data/appsize/DensityServer.kt 15
 com/labok/goat/data/appsize/DensityShell.kt 1
 com/labok/goat/data/camera/CameraMute.kt 7
 com/labok/goat/data/display/DpiController.kt 1
@@ -19,9 +19,8 @@ com/labok/goat/data/lab/GoatFlexPanel.kt 7
 com/labok/goat/data/lab/LabTweaks.kt 6
 com/labok/goat/data/lab/MediaRemote.kt 7
 com/labok/goat/data/lab/MirrorCapture.kt 3
-com/labok/goat/data/lab/StatusBarHider.kt 4
 com/labok/goat/data/lab/TentDuo.kt 14
-com/labok/goat/data/lab/TentMode.kt 8
+com/labok/goat/data/lab/TentMode.kt 7
 com/labok/goat/data/lab/Transcript.kt 1
 com/labok/goat/data/lab/UsageArchive.kt 2
 com/labok/goat/data/lab/UsageTally.kt 3
@@ -48,7 +47,7 @@ com/labok/goat/ui/home/HomeViewModel.kt 22
 com/labok/goat/ui/lab/ClipShareActivity.kt 1
 com/labok/goat/ui/lab/MemoShareActivity.kt 1
 com/labok/goat/ui/lab/StandbyActivity.kt 2
-com/labok/goat/ui/lab/TranscriptShareActivity.kt 5
+com/labok/goat/ui/lab/TranscriptShareActivity.kt 4
 com/labok/goat/ui/rotate/ShakeCalibration.kt 5
 com/labok/goat/ui/rotate/ShakeRotateScreen.kt 6
 com/labok/goat/ui/text/Copy.kt 1
