@@ -1,5 +1,11 @@
 package com.labok.goat.ui.lab
 
+import android.widget.Toast
+import androidx.compose.runtime.LaunchedEffect
+import com.labok.goat.ui.liquid.NoticeKind
+import com.labok.goat.ui.liquid.LiquidNotice
+import com.labok.goat.ui.liquid.LiquidSwitchRow
+import com.labok.goat.data.tweaks.Bloat
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -113,6 +119,8 @@ internal fun LabScreen(contentPadding: PaddingValues) {
             Spacer(Modifier.height(Gap.Card))
             UxReference()
         }
+        Spacer(Modifier.height(Gap.Card))
+        UpdateBlockCard()
         Spacer(Modifier.height(Gap.Card))
         // 비교 결과 줄이 생길 때 아래 카드가 튀지 않게 높이를 이어 준다(1.24.8 점검)
         GlassCard(Modifier.animateContentSize()) {
@@ -383,4 +391,59 @@ private fun share(context: Context, uri: Uri) {
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(Intent.createChooser(send, "실험실 결과 보내기").withoutGoat(context))
+}
+
+/**
+ * 소프트웨어 업데이트 끄기: 삼성 업데이트 앱을 기본 앱 정리와 같은
+ * 방식(pm disable-user, Shizuku)으로 멈춘다. 지우지 않으므로 스위치로 언제든 되돌린다. 보안 업데이트도 함께 멈추므로 경고를 둔다.
+ * 패키지 이름은 기기마다 다를 수 있어, 이름에 update·fota·syncml·soagent가 든 앱 목록도 함께 보여 준다(실기 확인용).
+ */
+@Composable
+private fun UpdateBlockCard() {
+    val c = LocalLiquid.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val targets = remember {
+        listOf(
+            Bloat.App("com.wssyncmldm", "소프트웨어 업데이트", "업데이트", "설정 → 소프트웨어 업데이트가 열리지 않고, 새 펌웨어 알림·자동 내려받기가 멈춥니다."),
+            Bloat.App("com.sec.android.soagent", "업데이트 확인 도우미", "업데이트", "새 펌웨어를 주기적으로 확인하는 서비스입니다.")
+        )
+    }
+    var state by remember { mutableStateOf<Map<String, Boolean>?>(null) }
+    var related by remember { mutableStateOf<List<String>?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    fun refresh() = scope.launch {
+        val (s, r) = withContext(Dispatchers.IO) { Bloat.scan(targets) to Bloat.find("update", "fota", "syncml", "soagent") }
+        state = s
+        related = r
+    }
+    LaunchedEffect(Unit) { refresh() }
+    GlassCard {
+        Text("소프트웨어 업데이트 끄기(실험)", fontWeight = FontWeight.SemiBold, color = c.ink)
+        Text("구형 기기에서 원치 않는 펌웨어 업데이트를 막습니다. 앱을 지우지 않고 멈추기만 하므로 스위치로 언제든 되돌릴 수 있습니다.", color = c.muted, style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.height(Gap.Item))
+        LiquidNotice("보안 업데이트도 함께 멈춥니다. 시험이 끝나면 다시 켜 두세요.", kind = NoticeKind.Danger)
+        Spacer(Modifier.height(Gap.Item))
+        val s = state
+        when {
+            s == null -> Text("Shizuku를 연결하면 이 기기의 업데이트 앱을 찾습니다.", color = c.muted, style = MaterialTheme.typography.bodySmall)
+            s.isEmpty() -> Text("이 기기에서 알려진 업데이트 앱을 찾지 못했습니다. 아래 관련 앱 목록을 보내 주세요.", color = c.muted, style = MaterialTheme.typography.bodySmall)
+            else -> targets.filter { it.pkg in s }.forEachIndexed { i, app ->
+                if (i > 0) Spacer(Modifier.height(Gap.Item))
+                LiquidSwitchRow(app.name, app.note, checked = s.getValue(app.pkg), enabled = !busy) { off ->
+                    busy = true
+                    scope.launch {
+                        val ok = withContext(Dispatchers.IO) { Bloat.set(context, app, off, "실험실 업데이트 끄기") }
+                        busy = false
+                        Toast.makeText(context, if (ok) (if (off) "${app.name}를 껐습니다." else "${app.name}를 다시 켰습니다.") else "바꾸지 못했습니다. 기록을 확인해 주세요.", Toast.LENGTH_SHORT).show()
+                        refresh()
+                    }
+                }
+            }
+        }
+        related?.takeIf { it.isNotEmpty() }?.let { list ->
+            Spacer(Modifier.height(Gap.Item))
+            Text("이름에 update·fota가 든 앱: " + list.joinToString(", "), color = c.muted, style = MaterialTheme.typography.labelSmall)
+        }
+    }
 }
