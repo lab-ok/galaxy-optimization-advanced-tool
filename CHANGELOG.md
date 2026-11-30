@@ -2,6 +2,14 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.59.4 · 2026-11-30 (시험 / test)
+
+<sub>플립 커버 화면 DPI를 바꿀 수 있습니다(시험 버전). / You can change the Flip cover screen DPI (test version).</sub>
+
+#### 추가 / Added
+
+- <sub>갤럭시 Z 플립에서 「고급 화면 배율」에 커버 화면 DPI 설정이 생겼습니다. 커버 화면만 따로 바꾸고 기본값으로 되돌릴 수 있습니다. / On Galaxy Z Flip, Advanced Display Scale now has a Cover Screen DPI setting that changes only the cover screen, with a button to restore the default.</sub>
+
 ### GOAT 1.59.3 · 2026-11-30 (시험 / test)
 
 <sub>회전 기능 이름을 바꿨습니다(시험 버전). / Renamed the rotation feature (test version).</sub>

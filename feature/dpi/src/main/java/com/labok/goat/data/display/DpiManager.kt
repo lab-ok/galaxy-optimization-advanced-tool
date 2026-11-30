@@ -95,6 +95,18 @@ class DpiManager(context: Context) : DpiController {
         return ApplyResult(false, "-", failures.joinToString(" | "))
     }
 
+    /** 특정 디스플레이 번호의 강제 밀도를 지운다(`wm density reset -d <id>`와 같음). 플립 커버 화면용. */
+    fun clearFor(displayId: Int): ApplyResult {
+        if (!hasPermission()) return ApplyResult(false, "-", "WRITE_SECURE_SETTINGS")
+        return try {
+            invoke("clearForcedDisplayDensityForUser", displayId, userId())
+            ApplyResult(true, METHOD_BINDER, "-d $displayId reset")
+        } catch (t: Throwable) {
+            val r = runShell(listOf("cmd", "window", "density", "reset", "-d", displayId.toString()))
+            ApplyResult(r.exitCode == 0, "cmd window density reset -d $displayId", "${describe(t)} → ${r.summary()}")
+        }
+    }
+
     @Suppress("DEPRECATION")
     override fun currentScreen(): ScreenInfo? = try {
         val display = appContext.getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)
