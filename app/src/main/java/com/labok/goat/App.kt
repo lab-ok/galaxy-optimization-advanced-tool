@@ -60,6 +60,8 @@ class App : Application() {
         super.onCreate()
         // 공통 문구를 리소스(언어별)에서 읽게 한다. 다른 무엇보다 먼저(크래시 기록·부팅 처리도 문구를 쓴다)
         Copy.lookup = resources::getString
+        // 실험실 펀치홀 띠 색(11-28 메일): 프로세스가 다시 뜨면 띠를 다시 덮는다
+        runCatching { com.labok.goat.data.lab.PunchBand.apply(this) }
         // 기능 모듈이 앱에 부탁하는 일(첫 화면, 상주 서비스, 볼륨 키 세기, 앱별 배율 알림 덧붙임, 기능 지원 여부)
         AppHooks.mainActivity = MainActivity::class.java
         AppHooks.syncService = { GoatService.sync(it) }
