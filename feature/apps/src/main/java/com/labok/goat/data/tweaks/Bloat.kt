@@ -57,15 +57,21 @@ object Bloat {
         App("com.netflix.partner.activation", Copy.text(R.string.tweaks_bloat_netflix_activation_name), Copy.text(R.string.tweaks_bloat_group_partner), Copy.text(R.string.tweaks_bloat_netflix_activation_note))
     )
 
-    /** 이 기기에 있는 목록 앱과 꺼져 있는지(작업 스레드). Shizuku가 없으면 null. */
-    fun scan(): Map<String, Boolean>? {
+    /** 이 기기에 있는 목록 앱과 꺼져 있는지(작업 스레드). Shizuku가 없으면 null. [list]를 주면 그 목록만 본다(실험실 업데이트 끄기). */
+    fun scan(list: List<App> = CATALOG): Map<String, Boolean>? {
         val all = ShizukuAccess.shell("pm list packages --user 0") ?: return null
         if (!all.ok) return null
         val off = ShizukuAccess.shell("pm list packages -d --user 0")?.out.orEmpty()
         fun names(text: String) = text.lineSequence().map { it.removePrefix("package:").trim() }.filter { it.isNotEmpty() }.toSet()
         val installed = names(all.out)
         val disabled = names(off)
-        return CATALOG.filter { it.pkg in installed }.associate { it.pkg to (it.pkg in disabled) }
+        return list.filter { it.pkg in installed }.associate { it.pkg to (it.pkg in disabled) }
+    }
+
+    /** 설치된 패키지 중 이름에 [words]가 들어간 것(조사용, 작업 스레드). Shizuku가 없으면 null. */
+    fun find(vararg words: String): List<String>? {
+        val all = ShizukuAccess.shell("pm list packages --user 0")?.takeIf { it.ok } ?: return null
+        return all.out.lineSequence().map { it.removePrefix("package:").trim() }.filter { p -> p.isNotEmpty() && words.any { p.contains(it, ignoreCase = true) } }.sorted().toList()
     }
 
     /** 끄거나(off=true) 다시 켠다(작업 스레드). 성공하면 true. */
