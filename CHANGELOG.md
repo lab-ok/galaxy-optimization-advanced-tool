@@ -2,6 +2,14 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.59.3 · 2026-11-30 (시험 / test)
+
+<sub>회전 기능 이름을 바꿨습니다(시험 버전). / Renamed the rotation feature (test version).</sub>
+
+#### 변경 / Changed
+
+- <sub>회전 기능 이름을 「제스처바로 회전 고정」으로 바꿨습니다. / Renamed the rotation feature to Gesture Bar Rotation Lock.</sub>
+
 ### GOAT 1.59.2 · 2026-11-30 (시험 / test)
 
 <sub>홈 화면 타일을 고쳤습니다(시험 버전). / Fixed home screen tiles (test version).</sub>
