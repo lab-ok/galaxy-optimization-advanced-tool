@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cover_dpi_title">Cover Screen DPI</string>
+    <string name="cover_dpi_body">Changes only the Flip cover screen. Lower values fit more on the screen (default %1$d). The main screen is not affected.</string>
+    <string name="cover_dpi_slider">Applies when you let go. Apps on the cover screen may restart.</string>
+    <string name="cover_dpi_reset">Restore default</string>
+    <string name="cover_dpi_done">Cover screen DPI changed.</string>
+    <string name="cover_dpi_failed">Couldn\'t change it. Check the system settings permission.</string>
+</resources>

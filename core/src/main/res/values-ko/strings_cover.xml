@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cover_dpi_title">커버 화면 DPI</string>
+    <string name="cover_dpi_body">플립 커버 화면만 바꿉니다. 값이 작을수록 화면에 더 많이 들어갑니다(기본 %1$d). 큰 화면에는 영향이 없습니다.</string>
+    <string name="cover_dpi_slider">손을 떼면 적용됩니다. 커버 화면의 앱이 다시 시작될 수 있습니다.</string>
+    <string name="cover_dpi_reset">기본값으로 되돌리기</string>
+    <string name="cover_dpi_done">커버 화면 DPI를 바꿨습니다.</string>
+    <string name="cover_dpi_failed">바꾸지 못했습니다. 시스템 설정 권한을 확인해 주세요.</string>
+</resources>

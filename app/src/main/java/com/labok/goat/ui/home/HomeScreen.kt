@@ -1,5 +1,10 @@
 package com.labok.goat.ui.home
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.compose.runtime.produceState
+import com.labok.goat.ui.tweaks.CoverDpiCard
+import com.labok.goat.data.display.CoverScreen
 import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.feature.statusbar.StatusBarHideCard
@@ -441,6 +446,7 @@ internal fun HomeScreen(
         }
         // 기본 기능(화면 크기 맞추기) 화면. 기능 전환 애니메이션 안에서 그린다.
         val dpiMatchList: @Composable (PaddingValues) -> Unit = { inner ->
+            val cover by produceState<com.labok.goat.data.display.DisplayDensity?>(null) { value = withContext(Dispatchers.IO) { CoverScreen.find(context) } }
             LazyColumn(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 contentPadding = featurePadding(inner),
@@ -475,6 +481,8 @@ internal fun HomeScreen(
                     }
                 }
                 item(key = "card:size") { Box(Modifier.animateItem().widthIn(max = ContentMaxWidth)) { SizeCard(state, vm, onTest = { sheet = Sheet.TEST }) } }
+                // 플립 커버 화면 DPI(이슈 #1): 플립에서 두 번째 디스플레이가 보일 때만
+                cover?.let { cd -> item(key = "card:cover") { Box(Modifier.animateItem().widthIn(max = ContentMaxWidth)) { CoverDpiCard(cd) } } }
             }
         }
 

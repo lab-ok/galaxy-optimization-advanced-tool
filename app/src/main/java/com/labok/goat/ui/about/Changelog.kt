@@ -58,6 +58,16 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.59.4",
+        "2026-11-30",
+        "플립 커버 화면 DPI를 바꿀 수 있습니다(시험 버전).",
+        listOf("추가" to listOf("갤럭시 Z 플립에서 「고급 화면 배율」에 커버 화면 DPI 설정이 생겼습니다. 커버 화면만 따로 바꾸고 기본값으로 되돌릴 수 있습니다.")),
+        en = En(
+            "You can change the Flip cover screen DPI (test version).",
+            listOf("Added" to listOf("On Galaxy Z Flip, Advanced Display Scale now has a Cover Screen DPI setting that changes only the cover screen, with a button to restore the default."))
+        )
+    ),
+    Release(
         "GOAT 1.59.3",
         "2026-11-30",
         "회전 기능 이름을 바꿨습니다(시험 버전).",
