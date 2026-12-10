@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.CardTitle
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -58,7 +59,7 @@ fun BatterySection() {
     // 1.50.3부터 사용 통계 아래 '배터리' 칸으로 들어갔다
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         GlassCard(modifier = Modifier.widthIn(max = ContentMaxWidth)) {
-            Text(Copy.LAB_BATTERY_NOW, fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle(Copy.LAB_BATTERY_NOW)
             Spacer(Modifier.height(Gap.Item))
             val s = now
             if (s == null) {

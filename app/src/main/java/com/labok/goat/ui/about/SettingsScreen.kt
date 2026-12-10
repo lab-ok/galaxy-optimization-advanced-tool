@@ -1,5 +1,6 @@
 package com.labok.goat.ui.about
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.NoticeKind
 import com.labok.goat.ui.liquid.LiquidNotice
@@ -109,7 +110,7 @@ internal fun SettingsScreen(contentPadding: PaddingValues, onAbout: () -> Unit, 
         item(key = "update") { Box(Modifier.widthIn(max = ContentMaxWidth)) { UpdateCard(manual = true) } }
         item(key = "motion") {
             FeatureCard {
-                Text(Copy.MOTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.MOTION_TITLE)
                 Text(Copy.MOTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 var v by remember { mutableIntStateOf(UiMotion.percent) }
                 Spacer(Modifier.height(Gap.Item))
@@ -133,7 +134,7 @@ internal fun SettingsScreen(contentPadding: PaddingValues, onAbout: () -> Unit, 
         }
         item(key = "speed") {
             FeatureCard {
-                Text(Copy.SPEED_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.SPEED_TITLE)
                 Text(Copy.SPEED_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 var sp by remember { mutableIntStateOf(UiMotion.speedPercent) }
                 // 조절바 손잡이 방울도 바뀐 속도로 움직여 바로 느껴 본다
@@ -154,7 +155,7 @@ internal fun SettingsScreen(contentPadding: PaddingValues, onAbout: () -> Unit, 
         item(key = "ink") {
             FeatureCard {
                 NewTag(NewBadge.INK_TONES, Modifier.padding(bottom = Gap.Item))
-                Text(Copy.INK_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.INK_TITLE)
                 Text(Copy.INK_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 LiquidChips(
@@ -174,7 +175,7 @@ internal fun SettingsScreen(contentPadding: PaddingValues, onAbout: () -> Unit, 
         }
         item(key = "goatStyle") {
             FeatureCard {
-                Text(Copy.GOAT_STYLE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.GOAT_STYLE_TITLE)
                 Text(Copy.GOAT_STYLE_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 GoatStylePicker()
@@ -182,7 +183,7 @@ internal fun SettingsScreen(contentPadding: PaddingValues, onAbout: () -> Unit, 
         }
         item(key = "haptic") {
             FeatureCard {
-                Text(Copy.HAPTIC_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.HAPTIC_TITLE)
                 Text(Copy.HAPTIC_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 var h by remember { mutableIntStateOf(UiHaptics.level) }
                 // 조절바 칸이 바뀔 때마다 그 세기로 틱이 울려(조절바의 기본 동작) 바로 느껴 본다
@@ -231,7 +232,7 @@ internal fun SettingsScreen(contentPadding: PaddingValues, onAbout: () -> Unit, 
         // 언어는 「정보」 바로 위에 둔다
         item(key = "language") {
             FeatureCard {
-                Text(stringResource(R.string.settings_language_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(stringResource(R.string.settings_language_title))
                 Text(stringResource(R.string.settings_language_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 // 언어마다 그 나라 국기를 앞에 붙인다. 시스템 기본은 지구본
@@ -282,7 +283,7 @@ private fun InfoLink(label: String, detail: String, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
-            Text(label, color = c.ink, fontWeight = FontWeight.SemiBold)
+            CardTitle(label)
             Text(detail, color = c.muted, style = MaterialTheme.typography.bodySmall)
         }
         Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = c.muted)

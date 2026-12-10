@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.SmoothShape
 import androidx.compose.animation.animateContentSize
@@ -124,7 +125,7 @@ fun AmbientScreen(contentPadding: PaddingValues) {
         }
         item(key = "direction") {
             FeatureCard {
-                Text(stringResource(R.string.lab_ambient_direction_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(stringResource(R.string.lab_ambient_direction_title))
                 Text(stringResource(R.string.lab_ambient_direction_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 LiquidButton(stringResource(R.string.lab_ambient_direction_check), primary = false, modifier = Modifier.fillMaxWidth(), onClick = { TentDuo.start(context, check = true) })

@@ -2,6 +2,22 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.60.6 · 2026-12-11 (시험 / test)
+
+<sub>글자를 크게 키운 사람과 화면 읽기(TalkBack) 사용자를 위해 다듬었습니다(시험 버전). / Polished for large text and TalkBack users (test version).</sub>
+
+#### 변경 / Changed
+
+- <sub>스위치 줄의 글자를 눌러도 스위치가 켜지고 꺼집니다. TalkBack은 제목·설명·상태를 한 번에 읽습니다. / Tapping the text of a switch row now toggles the switch. TalkBack reads the title, description and state together.</sub>
+- <sub>카드 제목을 TalkBack에 「제목」으로 알려 제목 단위로 건너뛸 수 있습니다. / Card titles are marked as headings, so TalkBack can jump between them.</sub>
+- <sub>글자를 크게 키웠거나 「애니메이션 효과 제거」를 켠 경우 홈 기능 타일의 글자가 흐르지 않고 두 줄로 보입니다. / With large text or Remove animations on, home feature tiles show two still lines instead of scrolling text.</sub>
+- <sub>GOAT 안내 알약(토스트)을 TalkBack이 읽습니다. / TalkBack now reads GOAT's own toast messages.</sub>
+- <sub>변경에 실패하면 어디서 다시 연결하면 되는지 알려 줍니다. / When a change fails, the message now says where to reconnect.</sub>
+
+#### 고침 / Fixed
+
+- <sub>업데이트 안내 카드에 「`<sub>`」 같은 태그가 그대로 보이던 문제를 고쳤습니다. 이제 기기 언어 쪽 요약만 보입니다. / The update card showed raw tags like `<sub>`. It now shows only the summary in your device language.</sub>
+
 ### GOAT 1.60.5 · 2026-12-11 (시험 / test)
 
 <sub>번거로운 단계와 중복 안내를 줄였습니다(시험 버전). / Fewer steps and less repeated guidance (test version).</sub>

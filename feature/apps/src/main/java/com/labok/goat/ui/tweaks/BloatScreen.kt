@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidEmptyState
 import com.labok.goat.ui.components.LiquidConfirmDialog
@@ -125,7 +126,7 @@ fun BloatScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     ) {
         item(key = "intro") {
             FeatureCard {
-                Text(Copy.BLOAT_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.BLOAT_INTRO_TITLE)
                 Text(Copy.BLOAT_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 CleanupArt()

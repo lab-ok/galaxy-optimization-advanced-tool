@@ -133,7 +133,7 @@ fun openDeveloperOptions(context: Context) {
 fun HelpTopic(title: String, body: String, art: (@Composable () -> Unit)? = null) {
     val c = LocalLiquid.current
     GlassCard {
-        Text(title, fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle(title)
         if (art != null) {
             Spacer(Modifier.height(Gap.Item))
             art()

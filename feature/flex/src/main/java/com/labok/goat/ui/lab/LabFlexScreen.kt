@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.AppHooks
@@ -185,7 +186,7 @@ fun LabFlexScreen(contentPadding: PaddingValues) {
     // 폰을 접은 채로는 끌기 어려우니 아래 두 버튼으로 지금 각도를 범위 시작·끝에 바로 찍는다
     val rangeCard: @Composable () -> Unit = {
         GlassCard {
-            Text(Copy.LAB_FLEX_RANGE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle(Copy.LAB_FLEX_RANGE_TITLE)
             Text(Copy.LAB_FLEX_RANGE_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(Gap.Item))
             FlexAngleGauge(
@@ -214,7 +215,7 @@ fun LabFlexScreen(contentPadding: PaddingValues) {
         if (!supported) {
             item(key = "unsupported") {
                 FeatureCard {
-                    Text(Copy.LAB_FLEX_UNSUPPORTED_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.LAB_FLEX_UNSUPPORTED_TITLE)
                     Text(Copy.LAB_FLEX_UNSUPPORTED_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -274,7 +275,7 @@ fun LabFlexScreen(contentPadding: PaddingValues) {
                 Row(Modifier.fillMaxWidth().clickable { appsOpen = !appsOpen }.padding(Gap.CardPadding), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         NewTag(NewBadge.AUTO_FLEX, Modifier.padding(bottom = Gap.Item))
-                        Text(Copy.LAB_FLEX_APPS_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                        CardTitle(Copy.LAB_FLEX_APPS_TITLE)
                         Text(
                             if (apps == null) stringResource(R.string.lab_flex_apps_loading) else AutoFlex.MODES.filter { counts[it]!! > 0 }.joinToString(" · ") { "${AutoFlex.modeLabel(it)} ${counts[it]}" },
                             color = c.muted,
@@ -448,7 +449,7 @@ private fun GoatPanelCard() {
     var sec by remember { mutableIntStateOf(GoatFlexPanel.seekSec(context)) }
     var how by remember { mutableIntStateOf(GoatFlexPanel.seekMode(context)) }
     GlassCard {
-        Text(stringResource(R.string.lab_flex_panel_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle(stringResource(R.string.lab_flex_panel_title))
         Text(
             stringResource(R.string.lab_flex_panel_body),
             color = c.muted,

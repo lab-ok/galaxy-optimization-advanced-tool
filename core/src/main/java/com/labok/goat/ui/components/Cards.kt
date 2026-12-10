@@ -1,5 +1,7 @@
 package com.labok.goat.ui.components
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import com.labok.goat.data.shell.GoatConnect
 import com.labok.goat.core.R
 import androidx.compose.ui.res.stringResource
@@ -39,7 +41,7 @@ import com.labok.goat.ui.text.Copy
 @Composable
 fun ActionContent(title: String, body: String, button: String, onClick: () -> Unit) {
     val c = LocalLiquid.current
-    Text(title, fontWeight = FontWeight.SemiBold, color = c.ink)
+    CardTitle(title)
     Text(body, color = c.muted, style = MaterialTheme.typography.bodySmall)
     Spacer(Modifier.height(Gap.Item))
     LiquidButton(button, onClick = onClick, modifier = Modifier.fillMaxWidth())
@@ -117,4 +119,13 @@ fun LiquidConfirmDialog(
 fun EmptyLine(text: String, modifier: Modifier = Modifier) {
     val c = LocalLiquid.current
     Text(text, color = c.muted, style = MaterialTheme.typography.bodySmall, modifier = modifier)
+}
+
+/**
+ * 카드·묶음 제목(굵은 잉크색 한 줄). 화면 읽기(TalkBack)에 「제목」으로 알려 제목 단위로 건너뛰며 훑을 수 있게 한다
+ * (WCAG 1.3.1, 예전에는 제목 표시가 한 곳도 없었다, 261211 접근성 점검).
+ */
+@Composable
+fun CardTitle(text: String) {
+    Text(text, fontWeight = FontWeight.SemiBold, color = LocalLiquid.current.ink, modifier = Modifier.semantics { heading() })
 }

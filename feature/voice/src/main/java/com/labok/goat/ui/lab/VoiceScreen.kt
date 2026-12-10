@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.EmptyLine
 import com.labok.goat.AppHooks
@@ -148,7 +149,7 @@ fun VoiceScreen(contentPadding: PaddingValues) {
         }
         item(key = "steps") {
             FeatureCard {
-                Text(Copy.text(R.string.voice_12), fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.text(R.string.voice_12))
                 Text(Copy.text(R.string.voice_13), color = c.muted, style = MaterialTheme.typography.bodySmall)
                 steps.forEachIndexed { i, step ->
                     Spacer(Modifier.height(Gap.Item))
@@ -210,7 +211,7 @@ fun VoiceScreen(contentPadding: PaddingValues) {
         if (!advanced) return@LazyColumn
         item(key = "target") {
             FeatureCard {
-                Text(Copy.text(R.string.voice_30), fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.text(R.string.voice_30))
                 Text(Copy.text(R.string.voice_31), color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 if (candidates.isEmpty()) {
@@ -239,7 +240,7 @@ fun VoiceScreen(contentPadding: PaddingValues) {
         }
         item(key = "probe") {
             FeatureCard {
-                Text(Copy.text(R.string.voice_38), fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.text(R.string.voice_38))
                 Spacer(Modifier.height(Gap.Tight))
                 val checks = listOf(
                     Copy.text(R.string.voice_39) to (samsungIme != null),

@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.CardTitle
 import android.app.StatusBarManager
 import android.content.ClipboardManager
 import android.content.ComponentName
@@ -106,7 +107,7 @@ internal fun LabNoteScreen(contentPadding: PaddingValues) {
         // 키보드가 올라오면 위 카드를 접어 입력란이 한 줄로 줄지 않게 한다(힌트 글이 잘렸다)
         if (!WindowInsets.isImeVisible) {
             GlassCard(modifier = Modifier.widthIn(max = ContentMaxWidth)) {
-                Text(Copy.FEATURE_LAB_NOTE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.FEATURE_LAB_NOTE)
                 Text(Copy.LAB_NOTE_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 LiquidButton(Copy.LAB_NOTE_PASTE_SHARE, modifier = Modifier.fillMaxWidth(), onClick = {

@@ -13,8 +13,8 @@ android {
         // Android 12 이상(방울 효과에 RenderEffect 필요). Android 11은 지원하지 않는다(사용자 결정).
         minSdk = 31
         targetSdk = 35
-        versionCode = 302
-        versionName = "1.60.5"
+        versionCode = 303
+        versionName = "1.60.6"
         // 실험실 기능은 lab 빌드에만 켠다. 공개 release·debug에는 들어가지 않는다.
         buildConfigField("boolean", "LAB", "false")
         // 대상 기기(갤럭시 폴드)는 모두 arm64다. 라이브러리가 넣는 다른 ABI의 .so는 싣지 않는다.
@@ -71,6 +71,12 @@ android {
                     test.maxHeapSize = "3g"
                 } else {
                     test.exclude("**/screenshot/**")
+                    // 접근성 규칙 시험(a11y 패키지)은 그림 없이 의미 정보만 보므로 ARM64에서도 돈다. 런타임 jar는 미리 받은 것을 쓴다.
+                    test.systemProperty("robolectric.offline", "true")
+                    test.systemProperty(
+                        "robolectric.dependency.dir",
+                        System.getProperty("user.home") + "/.m2/repository/org/robolectric/android-all-instrumented/15-robolectric-12650502-i7"
+                    )
                 }
             }
         }

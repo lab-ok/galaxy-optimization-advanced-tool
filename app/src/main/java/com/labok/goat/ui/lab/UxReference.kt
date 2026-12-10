@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.CardTitle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -53,7 +54,7 @@ internal fun UxReference() {
     val c = LocalLiquid.current
     Column(verticalArrangement = Arrangement.spacedBy(Gap.Card)) {
         GlassCard {
-            Text("UX 레퍼런스", fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle("UX 레퍼런스")
             Text("리퀴드 표준 부품 모음입니다. 새 화면은 여기 있는 부품으로만 만듭니다. 모서리: 카드 22 · 안쪽 6(동심) · 알약은 반원, 둥근 사각은 초타원.", color = c.muted, style = MaterialTheme.typography.bodySmall)
         }
         Ref("단추") {
@@ -136,7 +137,7 @@ internal fun UxReference() {
 private fun Ref(title: String, content: @Composable () -> Unit) {
     val c = LocalLiquid.current
     GlassCard {
-        Text(title, fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle(title)
         Spacer(Modifier.height(Gap.Item))
         content()
     }

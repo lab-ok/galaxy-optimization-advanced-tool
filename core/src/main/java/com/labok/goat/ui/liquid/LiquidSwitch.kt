@@ -35,7 +35,12 @@ fun LiquidSwitch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     /** 화면 읽기(TalkBack)가 읽을 이름(보통 옆 제목). 없으면 '스위치'만 읽혀 무엇을 켜는지 알 수 없다. */
-    label: String? = null
+    label: String? = null,
+    /**
+     * 바깥(스위치 줄 전체)이 누름을 받을 때 그 누름 상태. 주면 스위치는 그리기만 하고 누름·화면 읽기는 바깥이 맡는다
+     * ([LiquidSwitchRow]: 글자를 눌러도 켜지고, TalkBack이 제목·상태·스위치를 한 번에 읽는다, 261211 접근성 점검).
+     */
+    rowInteraction: MutableInteractionSource? = null
 ) {
     val haptics = rememberLiquidHaptics()
     val c = LocalLiquid.current
@@ -54,17 +59,20 @@ fun LiquidSwitch(
         val x = if (checked) box.width - inset - kh / 2 else inset + kh / 2
         blob.moveTo(x, box.height / 2f, kh, kh, animate = !reduce)
     }
-    val interaction = remember { MutableInteractionSource() }
+    val own = remember { MutableInteractionSource() }
+    val interaction = rowInteraction ?: own
+    val input = if (rowInteraction != null) Modifier else Modifier
+        .semantics { if (label != null) contentDescription = label }
+        .toggleable(checked, interaction, null, enabled, Role.Switch) { on ->
+            haptics.toggle(on)
+            onCheckedChange(on)
+        }
     Canvas(
         modifier
             .size(56.dp, 32.dp)
             .onSizeChanged { box = it }
             .liquidPress(interaction, releaseHaptic = false)
-            .semantics { if (label != null) contentDescription = label }
-            .toggleable(checked, interaction, null, enabled, Role.Switch) { on ->
-                haptics.toggle(on)
-                onCheckedChange(on)
-            }
+            .then(input)
     ) {
         blob.frame
         val h = size.height

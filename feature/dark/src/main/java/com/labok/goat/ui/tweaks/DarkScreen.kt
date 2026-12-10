@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.NeedShizukuCard
 import android.provider.Settings
@@ -83,7 +84,7 @@ fun DarkScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     ) {
         item(key = "intro") {
             FeatureCard {
-                Text(Copy.DARK_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.DARK_INTRO_TITLE)
                 Text(Copy.DARK_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 DarkArt(on = state.forced == true)
@@ -115,7 +116,7 @@ fun DarkScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         }
         item(key = "night") {
             FeatureCard {
-                Text(Copy.DARK_NIGHT_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.DARK_NIGHT_TITLE)
                 Text(if (state.night) Copy.DARK_NIGHT_ON else Copy.DARK_NIGHT_OFF, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 // 강제 다크를 켰는데 다크 모드가 꺼져 있을 때만 강조한다(다크 모드를 원하지 않는 사람에게 권하지 않게)
@@ -127,7 +128,7 @@ fun DarkScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         }
         item(key = "caution") {
             FeatureCard {
-                Text(Copy.DARK_CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.DARK_CAUTION_TITLE)
                 Text(Copy.DARK_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Text(Copy.DARK_CAUTION_BODY2, color = c.muted, style = MaterialTheme.typography.bodySmall)
             }

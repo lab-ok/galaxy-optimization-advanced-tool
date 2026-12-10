@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.NeedSetupContent
 import android.content.Context
 import android.widget.Toast
@@ -150,7 +151,7 @@ fun LabAirplaneScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide
     val w = rememberLabWriter()
     LabPage(contentPadding, more = permissionCard(permitted, onGuide)) {
         val raw = remember(w.version) { AirplaneRadios.setting.read(context) }
-        Text(Copy.LAB_AIRPLANE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle(Copy.LAB_AIRPLANE_TITLE)
         Text(Copy.LAB_AIRPLANE_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(Gap.Item))
         AirplaneArt(AirplaneRadios.Radio.entries.map { AirplaneRadios.kept(raw, it) }, AirplaneRadios.Radio.entries.map { it.label })
@@ -206,7 +207,7 @@ fun LabIconsScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide: (
     // 순서: 상단바 숨기기(가장 크게 바뀜) → 아이콘 숨기기 → 초록 점
     LabPage(contentPadding, before = listOf(hideCard), more = listOf(dotCard) + permissionCard(permitted, onGuide)) {
         val raw = remember(w.version) { IconBlacklist.setting.read(context) }
-        Text(Copy.LAB_ICONS_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle(Copy.LAB_ICONS_TITLE)
         Text(Copy.LAB_ICONS_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(Gap.Item))
         StatusDropArt()

@@ -1,5 +1,6 @@
 package com.labok.goat.ui.home
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.liquid.LiquidExpand
 import com.labok.goat.ui.text.Particle
 import androidx.compose.animation.AnimatedContent
@@ -185,7 +186,7 @@ internal fun TodoCard(todo: Todo, onAction: (TodoAction) -> Unit) {
     ) {
         GlassCard(accent = if (todo.blocking) c.ink else null, padding = 16.dp) {
             if (todo.second != null) {
-                Text(todo.title, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(todo.title)
                 todo.body?.let { Text(it, color = c.muted, style = MaterialTheme.typography.bodySmall) }
                 Spacer(Modifier.height(Gap.Card))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.Between)) {
@@ -198,7 +199,7 @@ internal fun TodoCard(todo: Todo, onAction: (TodoAction) -> Unit) {
                     if (maxWidth >= TODO_SIDE_BUTTON) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                Text(todo.title, fontWeight = FontWeight.SemiBold, color = c.ink)
+                                CardTitle(todo.title)
                                 todo.body?.let { Text(it, color = c.muted, style = MaterialTheme.typography.bodySmall) }
                             }
                             if (todo.action != null && todo.actionLabel != null) {
@@ -208,7 +209,7 @@ internal fun TodoCard(todo: Todo, onAction: (TodoAction) -> Unit) {
                         }
                     } else {
                         Column {
-                            Text(todo.title, fontWeight = FontWeight.SemiBold, color = c.ink)
+                            CardTitle(todo.title)
                             todo.body?.let { Text(it, color = c.muted, style = MaterialTheme.typography.bodySmall) }
                             if (todo.action != null && todo.actionLabel != null) {
                                 Spacer(Modifier.height(Gap.Card))
@@ -246,7 +247,7 @@ internal fun SizeCard(state: UiState, vm: HomeViewModel, onTest: () -> Unit) {
         Spacer(Modifier.height(Gap.Item))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(if (state.foldable) Copy.SIZE_OUTER else Copy.SIZE_SINGLE, color = c.ink, modifier = Modifier.weight(1f))
-            Text("$outer dpi", color = c.ink, fontWeight = FontWeight.SemiBold)
+            CardTitle("$outer dpi")
         }
         Text(Copy.SIZE_OUTER_HINT, color = c.muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(Gap.Item))
@@ -264,7 +265,7 @@ internal fun SizeCard(state: UiState, vm: HomeViewModel, onTest: () -> Unit) {
             Spacer(Modifier.height(Gap.Section))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(Copy.SIZE_INNER_TUNE, color = c.ink, modifier = Modifier.weight(1f))
-                Text(innerDpi?.let { "$it dpi" } ?: "—", color = c.ink, fontWeight = FontWeight.SemiBold)
+                CardTitle(innerDpi?.let { "$it dpi" } ?: "—")
             }
             Text(Copy.SIZE_INNER_TUNE_HINT, color = c.muted, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(Gap.Item))
@@ -348,7 +349,7 @@ internal fun ResetSheet(
         // 화면 학습 초기화는 두 화면을 배우는 폴드에서만
         if (foldable) {
             GlassCard {
-                Text(Copy.RESET_RELEARN, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.RESET_RELEARN)
                 Text(Copy.RESET_RELEARN_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 LiquidButton(Copy.RESET_RELEARN, modifier = Modifier.fillMaxWidth(), onClick = onRelearn)
@@ -356,7 +357,7 @@ internal fun ResetSheet(
             Spacer(Modifier.height(Gap.Card))
         }
         GlassCard {
-            Text(Copy.RESET_DEFAULT, fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle(Copy.RESET_DEFAULT)
             Text(if (foldable) Copy.RESET_DEFAULT_BODY else Copy.RESET_DEFAULT_BODY_SINGLE, color = c.muted, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(Gap.Item))
             LiquidButton(Copy.RESET_DEFAULT, modifier = Modifier.fillMaxWidth(), onClick = onDefault, primary = false, enabled = canReset, disabledHint = Copy.DISABLED_NO_PERMISSION)

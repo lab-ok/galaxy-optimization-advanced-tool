@@ -1,5 +1,6 @@
 package com.labok.goat.ui.about
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.PillShape
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
@@ -84,7 +85,7 @@ internal fun PermissionsCard() {
     val c = LocalLiquid.current
     val context = LocalContext.current
     GlassCard {
-        Text(stringResource(R.string.about_permissions_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle(stringResource(R.string.about_permissions_title))
         Text(stringResource(R.string.about_permissions_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
         AppPermissions.all.forEachIndexed { i, item ->
             Spacer(Modifier.height(Gap.Card))

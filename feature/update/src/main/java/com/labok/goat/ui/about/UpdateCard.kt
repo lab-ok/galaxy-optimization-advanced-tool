@@ -1,5 +1,6 @@
 package com.labok.goat.ui.about
 
+import com.labok.goat.ui.components.CardTitle
 import java.util.Locale
 import com.labok.goat.ui.components.LiquidConfirmDialog
 import com.labok.goat.AppBuild
@@ -103,23 +104,23 @@ fun UpdateCard(manual: Boolean) {
             Spacer(Modifier.height(Gap.Item))
             when (val s = state) {
                 is Updater.State.Available -> {
-                    Text(Copy.updateTitle(s.release.version) + if (s.release.test) Copy.UPDATE_TEST_SUFFIX else "", fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.updateTitle(s.release.version) + if (s.release.test) Copy.UPDATE_TEST_SUFFIX else "")
                     Text(firstLine(s.release.notes), color = c.muted, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Spacer(Modifier.height(Gap.Item))
                     LiquidButton(Copy.UPDATE_NOW, modifier = Modifier.fillMaxWidth(), onClick = { run { Updater.update(context, s.release) } })
                 }
                 is Updater.State.Downloading -> {
-                    Text(Copy.updateTitle(s.release.version), fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.updateTitle(s.release.version))
                     // 받은 양·전체 크기·속도
                     Text(Copy.updateProgress((s.progress * 100).toInt(), s.progress * s.release.size, s.release.size.toFloat(), bps), color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
                 is Updater.State.Installing -> {
-                    Text(Copy.updateTitle(s.release.version), fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.updateTitle(s.release.version))
                     Text(Copy.UPDATE_INSTALLING, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
                 is Updater.State.Failed -> {
                     // 받을 판(release)이 없으면 확인 단계에서 실패한 것이다: 업데이트를 못 한 것이 아니라 확인을 못 한 것
-                    Text(if (s.release == null) Copy.UPDATE_CHECK_FAILED_TITLE else Copy.UPDATE_FAILED_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(if (s.release == null) Copy.UPDATE_CHECK_FAILED_TITLE else Copy.UPDATE_FAILED_TITLE)
                     Text(s.message, color = c.muted, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(Gap.Item))
                     LiquidButton(Copy.UPDATE_RETRY, modifier = Modifier.fillMaxWidth(), primary = false, onClick = {
@@ -137,7 +138,7 @@ fun UpdateCard(manual: Boolean) {
                     }
                 }
                 else -> {
-                    Text(Copy.UPDATE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.UPDATE_TITLE)
                     Text(
                         when (s) {
                             Updater.State.UpToDate -> Copy.updateLatest(AppBuild.versionName)
@@ -156,7 +157,7 @@ fun UpdateCard(manual: Boolean) {
             // 버전 채널: 실험실을 열었거나 시험 버전을 쓰는 중이면 안내하고, 실험실을 열었으면 안정 버전으로 돌아가는 버튼을 둔다
             if (manual && (LabUnlock.unlocked || Updater.isTestBuild())) {
                 Spacer(Modifier.height(Gap.Section))
-                Text(Copy.UPDATE_CHANNEL_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.UPDATE_CHANNEL_TITLE)
                 Text(
                     when {
                         LabUnlock.unlocked -> Copy.UPDATE_CHANNEL_TEST

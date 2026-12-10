@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidAccordion
 import com.labok.goat.ui.components.NeedSetupCard
@@ -155,7 +156,7 @@ fun ShakeRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onCali
     ) {
         item(key = "intro") {
             FeatureCard {
-                Text(Copy.SHAKE_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.SHAKE_INTRO_TITLE)
                 Text(Copy.SHAKE_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 ShakeTurnArt()
@@ -204,7 +205,7 @@ fun ShakeRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onCali
         if (on && autoOn && permitted) {
             item(key = "auto") {
                 FeatureCard(accent = c.ink) {
-                    Text(Copy.SHAKE_AUTO_ON_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.SHAKE_AUTO_ON_TITLE)
                     Text(Copy.SHAKE_AUTO_ON_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(Gap.Item))
                     LiquidButton(Copy.SHAKE_AUTO_OFF_BUTTON, onClick = {
@@ -216,7 +217,7 @@ fun ShakeRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onCali
         }
         item(key = "sensitivity") {
             FeatureCard {
-                Text(Copy.SHAKE_SENSITIVITY_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.SHAKE_SENSITIVITY_TITLE)
                 Text(Copy.SHAKE_SENSITIVITY_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 LiquidSlider(
@@ -252,7 +253,7 @@ fun ShakeRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onCali
         }
         item(key = "vibration") {
             FeatureCard {
-                Text(Copy.SHAKE_VIBRATION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.SHAKE_VIBRATION_TITLE)
                 Text(Copy.SHAKE_VIBRATION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 // 값이 바뀔 때마다 그 세기로 예시(휙 … 휘힉)를 울린다

@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.LiquidConfirmDialog
 import com.labok.goat.ui.components.NeedSetupCard
@@ -108,7 +109,7 @@ fun ResolutionScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide:
     ) {
         item(key = "intro") {
             FeatureCard {
-                Text(Copy.RES_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.RES_INTRO_TITLE)
                 Text(Copy.RES_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 artOption(options, selected).let { ResolutionArt(it.percent, it.points) }
@@ -117,7 +118,7 @@ fun ResolutionScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide:
         when {
             !supported -> item(key = "fold") {
                 FeatureCard {
-                    Text(Copy.RES_FOLD_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.RES_FOLD_TITLE)
                     Text(Copy.RES_FOLD_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -130,7 +131,7 @@ fun ResolutionScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide:
         if (supported) {
             item(key = "pick") {
                 FeatureCard {
-                    Text(Copy.RES_PICK_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.RES_PICK_TITLE)
                     Text(Copy.resNow(now.first, now.second, base.first, base.second), color = c.muted, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(Gap.Item))
                     LiquidRadioGroup {
@@ -154,7 +155,7 @@ fun ResolutionScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide:
         if (supported) {
             item(key = "caution") {
                 FeatureCard {
-                    Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.CAUTION_TITLE)
                     Text(Copy.RES_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }

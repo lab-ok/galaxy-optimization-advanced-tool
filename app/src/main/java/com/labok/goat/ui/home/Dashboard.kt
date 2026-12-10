@@ -1,5 +1,6 @@
 package com.labok.goat.ui.home
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.liquid.LiquidExpand
 import com.labok.goat.ui.liquid.ExpandChevron
 import com.labok.goat.ui.liquid.LiquidEmptyState
@@ -407,7 +408,7 @@ internal fun Dashboard(
         if (!state.loading && !state.hasPermission) {
             item(key = "setup", span = { GridItemSpan(maxLineSpan) }) {
                 GlassCard(accent = c.ink) {
-                    Text(Copy.HOME_SETUP_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.HOME_SETUP_TITLE)
                     Text(Copy.HOME_SETUP_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(Gap.Item))
                     LiquidButton(Copy.HOME_SETUP_ACTION, modifier = Modifier.fillMaxWidth(), onClick = onSetup)
@@ -524,7 +525,7 @@ private fun CategoryCard(
         ) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(title, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(title)
                     Spacer(Modifier.width(Space.Inline))
                     Text(count, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }

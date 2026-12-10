@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.CardTitle
 import android.widget.Toast
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -48,7 +49,7 @@ fun CoverDpiCard(cover: DisplayDensity) {
         Toast.makeText(context, if (ok) context.getString(R.string.cover_dpi_done) else context.getString(R.string.cover_dpi_failed), Toast.LENGTH_SHORT).show()
     }
     GlassCard {
-        Text(stringResource(R.string.cover_dpi_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle(stringResource(R.string.cover_dpi_title))
         Text(stringResource(R.string.cover_dpi_body, cover.physical), color = c.muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(Gap.Item))
         LiquidSlider(

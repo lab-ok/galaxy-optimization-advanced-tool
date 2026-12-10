@@ -1,5 +1,6 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.ConnectWithoutShizukuButton
 import androidx.compose.ui.platform.LocalConfiguration
 import com.labok.goat.ui.components.EmptyLine
@@ -224,7 +225,7 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
             Appear("intro", 0, shown) {
                 GlassCard {
                     // 다른 기능 화면과 같은 순서: 제목 → 설명 → 그림
-                    Text(Copy.APP_SIZE_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.APP_SIZE_INTRO_TITLE)
                     Text(Copy.APP_SIZE_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(Gap.Item))
                     // 왼쪽 앱만 배율이 바뀌고 오른쪽 앱은 기본 그대로: 기능을 한눈에
@@ -236,7 +237,7 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
             !ready -> item(key = "connect") {
                 Appear("connect", 1, shown) {
                     GlassCard {
-                        Text(Copy.NEED_SHIZUKU_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                        CardTitle(Copy.NEED_SHIZUKU_TITLE)
                         Spacer(Modifier.height(Gap.Item))
                         ShizukuBridgeArt()
                         Spacer(Modifier.height(Gap.Item))
@@ -255,7 +256,7 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
             supported == false -> item(key = "unsupported") {
                 Appear("unsupported", 1, shown) {
                     GlassCard {
-                        Text(stringResource(R.string.appsize_unsupported_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+                        CardTitle(stringResource(R.string.appsize_unsupported_title))
                         Text(Copy.APP_SIZE_UNSUPPORTED, color = c.muted, style = MaterialTheme.typography.bodySmall)
                     }
                 }
@@ -307,7 +308,7 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
                     item(key = "home") {
                         Appear("home", 2, shown) {
                             GlassCard {
-                                Text(Copy.APP_SIZE_HOME_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                                CardTitle(Copy.APP_SIZE_HOME_TITLE)
                                 Text(Copy.APP_SIZE_HOME_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                                 Spacer(Modifier.height(Gap.Item))
                                 LiquidChips(

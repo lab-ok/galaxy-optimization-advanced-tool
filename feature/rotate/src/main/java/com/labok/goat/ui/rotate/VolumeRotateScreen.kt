@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.NeedSetupCard
 import android.hardware.display.DisplayManager
@@ -96,7 +97,7 @@ fun VolumeRotateScreen(contentPadding: PaddingValues, permitted: Boolean, onGuid
     ) {
         item(key = "intro") {
             FeatureCard {
-                Text(Copy.FEATURE_VOLUME_ROTATE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.FEATURE_VOLUME_ROTATE)
                 Text(Copy.VOLUME_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 VolumeRotateArt()

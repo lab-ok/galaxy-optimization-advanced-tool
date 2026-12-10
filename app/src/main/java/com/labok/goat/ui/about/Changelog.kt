@@ -1,5 +1,6 @@
 package com.labok.goat.ui.about
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.liquid.LiquidExpand
 import com.labok.goat.ui.liquid.ExpandChevron
 import androidx.compose.ui.platform.LocalConfiguration
@@ -57,6 +58,32 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
+    Release(
+        "GOAT 1.60.6",
+        "2026-12-11",
+        "글자를 크게 키운 사람과 화면 읽기(TalkBack) 사용자를 위해 다듬었습니다(시험 버전).",
+        listOf("변경" to listOf(
+            "스위치 줄의 글자를 눌러도 스위치가 켜지고 꺼집니다. TalkBack은 제목·설명·상태를 한 번에 읽습니다.",
+            "카드 제목을 TalkBack에 「제목」으로 알려 제목 단위로 건너뛸 수 있습니다.",
+            "글자를 크게 키웠거나 「애니메이션 효과 제거」를 켠 경우 홈 기능 타일의 글자가 흐르지 않고 두 줄로 보입니다.",
+            "GOAT 안내 알약(토스트)을 TalkBack이 읽습니다.",
+            "변경에 실패하면 어디서 다시 연결하면 되는지 알려 줍니다."
+        ), "고침" to listOf(
+            "업데이트 안내 카드에 「<sub>」 같은 태그가 그대로 보이던 문제를 고쳤습니다. 이제 기기 언어 쪽 요약만 보입니다."
+        )),
+        en = En(
+            "Polished for large text and TalkBack users (test version).",
+            listOf("Changed" to listOf(
+            "Tapping the text of a switch row now toggles the switch. TalkBack reads the title, description and state together.",
+            "Card titles are marked as headings, so TalkBack can jump between them.",
+            "With large text or Remove animations on, home feature tiles show two still lines instead of scrolling text.",
+            "TalkBack now reads GOAT's own toast messages.",
+            "When a change fails, the message now says where to reconnect."
+        ), "Fixed" to listOf(
+            "The update card showed raw tags like <sub>. It now shows only the summary in your device language."
+        ))
+        )
+    ),
     Release(
         "GOAT 1.60.5",
         "2026-12-11",
@@ -3511,7 +3538,7 @@ private fun ReleaseCard(r: Release, initiallyOpen: Boolean) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f).padding(end = Space.Inline)) {
-                Text("${r.version} · ${r.date}", fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle("${r.version} · ${r.date}")
                 Text(summary, color = c.muted, style = MaterialTheme.typography.bodySmall)
             }
             ExpandChevron(open)

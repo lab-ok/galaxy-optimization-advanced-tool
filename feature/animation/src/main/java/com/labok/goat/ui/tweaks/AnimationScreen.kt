@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidAccordion
 import com.labok.goat.ui.components.NeedSetupCard
@@ -81,7 +82,7 @@ fun AnimationScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide: 
     ) {
         item(key = "intro") {
             FeatureCard {
-                Text(Copy.ANIM_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.ANIM_INTRO_TITLE)
                 Text(Copy.ANIM_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 // 셋을 따로 맞췄으면 기본(1배)으로 그리지 않고, 그림이 보여 주는 앱 열기에 걸리는 화면 전환 배율을 그린다
@@ -98,7 +99,7 @@ fun AnimationScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide: 
         }
         item(key = "presets") {
             FeatureCard {
-                Text(Copy.ANIM_PRESET_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.ANIM_PRESET_TITLE)
                 Text(
                     if (same == null) {
                         // 셋을 따로 맞춘 때는 어느 값이 어느 항목인지 짧은 이름을 붙인다(창·전환·움직임)

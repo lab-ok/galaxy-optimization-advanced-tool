@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.data.lab.PunchBand
 import android.widget.Toast
 import androidx.compose.runtime.LaunchedEffect
@@ -90,7 +91,7 @@ internal fun LabScreen(contentPadding: PaddingValues) {
             .padding(top = 4.dp, bottom = 28.dp)
     ) {
         GlassCard {
-            Text("조사 도구", fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle("조사 도구")
             Text(
                 "아직 시험 중인 기능과, 만들 기능을 위해 기기 반응을 기록하는 도구입니다. 이미 만든 기능의 조사 도구는 정리했습니다(1.59.1).",
                 color = c.muted,
@@ -114,7 +115,7 @@ internal fun LabScreen(contentPadding: PaddingValues) {
         Spacer(Modifier.height(Gap.Card))
         // 지문 센서 터치 조사: 인증 없이 센서에 닿기만 해도 시스템이 알아채는지(닿아 있을 때만 자동 회전 검토)
         GlassCard {
-            Text("지문 센서 터치 조사", fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle("지문 센서 터치 조사")
             Text(
                 "누르면 진동과 함께 ${FingerTouchProbe.SECONDS}초 동안 기록합니다. 그동안 화면은 만지지 말고, 측면 지문 센서(전원 버튼)를 누르지 말고 손가락으로 톡톡 닿았다 떼기와 위아래로 쓸기를 여러 번 해 주세요. 끝나면 다시 진동하고 결과 파일 공유 창이 열립니다.",
                 color = c.muted,
@@ -149,7 +150,7 @@ internal fun LabScreen(contentPadding: PaddingValues) {
         Spacer(Modifier.height(Gap.Card))
         // 손 쥠 센서 시험: grip_sensor로 측면 손 닿음·쥠을 구분할 수 있는지(닿아 있을 때만 자동 회전 검토)
         GlassCard {
-            Text("손 쥠 센서 시험", fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle("손 쥠 센서 시험")
             Text(
                 "누르면 진동이 울릴 때마다 다음 단계로 넘어가며 단계마다 ${GripProbe.PHASE_SECONDS}초씩 기록합니다.\n" + GripProbe.PHASES.joinToString("\n") + "\n끝나면 길게 진동하고 결과 파일 공유 창이 열립니다.",
                 color = c.muted,
@@ -182,7 +183,7 @@ internal fun LabScreen(contentPadding: PaddingValues) {
         // 펼침 잠금화면 실험: 잠긴 채 펼칠 때 PIN 입력창 대신 시계·배경 잠금화면에 머물게 할 수 있는지 실기에서 비교한다
         GlassCard {
             var unfoldMode by remember { mutableIntStateOf(UnfoldLock.mode(context)) }
-            Text("펼침 잠금화면 실험", fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle("펼침 잠금화면 실험")
             Text(
                 "안 깨움: 접힌 채 화면이 꺼지면 접힘 상태를 닫힘으로 고정해 펼쳐도 화면이 켜지지 않게 하고, 전원 버튼으로 켜면 풉니다. 다시 끔: 펼쳐서 켜지면 바로 다시 끕니다. 입력창 닫기·껐다 켜기: 잠긴 채 펼칠 때 PIN 입력창 대신 잠금화면에 머물게 합니다. 잠금은 풀지 않습니다. 결과는 문제 신고의 앱 로그로 보내 주세요. Shizuku가 필요합니다.",
                 color = c.muted,
@@ -259,7 +260,7 @@ private fun UpdateBlockCard() {
     }
     LaunchedEffect(Unit) { refresh() }
     GlassCard {
-        Text("소프트웨어 업데이트 끄기(실험)", fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle("소프트웨어 업데이트 끄기(실험)")
         Text("구형 기기에서 원치 않는 펌웨어 업데이트를 막습니다. 앱을 지우지 않고 멈추기만 하므로 스위치로 언제든 되돌릴 수 있습니다.", color = c.muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(Gap.Item))
         LiquidNotice("보안 업데이트도 함께 멈춥니다. 시험이 끝나면 다시 켜 두세요.", kind = NoticeKind.Danger)
@@ -298,7 +299,7 @@ private fun PunchBandCard() {
     val context = LocalContext.current
     var color by remember { mutableIntStateOf(PunchBand.color(context)) }
     GlassCard {
-        Text("펀치홀 띠 색(실험)", fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle("펀치홀 띠 색(실험)")
         Text("「카메라 영역 감추기」를 켜면 카메라 쪽 띠가 검게 칠해집니다. 그 띠를 고른 색으로 덮어 밝은 화면의 웹소설·웹툰과 어울리게 합니다. 「다른 앱 위에 표시」 권한이 필요합니다.", color = c.muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(Gap.Item))
         LiquidChips(

@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.NeedShizukuCard
 import com.labok.goat.AppBuild
@@ -105,7 +106,7 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     ) {
         item(key = "intro") {
             FeatureCard {
-                Text(Copy.REFRESH_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.REFRESH_INTRO_TITLE)
                 Text(Copy.REFRESH_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 val high = if (supported) top else 120
@@ -124,7 +125,7 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         if (!supported) {
             item(key = "unsupported") {
                 FeatureCard {
-                    Text(Copy.REFRESH_UNSUPPORTED_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.REFRESH_UNSUPPORTED_TITLE)
                     Text(Copy.refreshUnsupported(real), color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -138,7 +139,7 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         if (supported) {
             item(key = "choice") {
                 FeatureCard {
-                    Text(Copy.REFRESH_PICK_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.REFRESH_PICK_TITLE)
                     Text(Copy.refreshNow(nowHz, top), color = c.muted, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(Gap.Item))
                     LiquidRadioGroup {
@@ -176,7 +177,7 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         if (psm || AppBuild.lab) {
             item(key = "powersave") {
                 FeatureCard {
-                    Text(stringResource(R.string.tweaks_psm_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(stringResource(R.string.tweaks_psm_title))
                     Text(stringResource(R.string.tweaks_psm_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(Gap.Item))
                     listOf(
@@ -206,7 +207,7 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         if (supported) {
             item(key = "caution") {
                 FeatureCard {
-                    Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.CAUTION_TITLE)
                     Text(Copy.REFRESH_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }

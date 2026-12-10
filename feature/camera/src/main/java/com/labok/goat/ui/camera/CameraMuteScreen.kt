@@ -1,5 +1,6 @@
 package com.labok.goat.ui.camera
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.NeedShizukuContent
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidSwitchRow
@@ -80,7 +81,7 @@ fun CameraMuteScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     ) {
         item(key = "intro") {
             FeatureCard {
-                Text(Copy.CAMERA_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.CAMERA_INTRO_TITLE)
                 Text(Copy.CAMERA_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 ShutterArt()
@@ -128,7 +129,7 @@ fun CameraMuteScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         }
         item(key = "etiquette") {
             FeatureCard {
-                Text(Copy.CAMERA_ETIQUETTE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.CAMERA_ETIQUETTE_TITLE)
                 Text(Copy.CAMERA_ETIQUETTE_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
             }
         }

@@ -1,5 +1,6 @@
 package com.labok.goat.ui.help
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.liquid.SmoothShape
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -245,7 +246,7 @@ private fun TroubleCard(items: List<GrantGuideContent.Trouble>, onCopy: (String)
     val c = LocalLiquid.current
     var open by remember { mutableStateOf<String?>(null) }
     GlassCard {
-        Text(stringResource(R.string.help_guide_troubles_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle(stringResource(R.string.help_guide_troubles_title))
         Text(stringResource(R.string.help_guide_troubles_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
         items.forEachIndexed { i, tr ->
             Spacer(Modifier.height(Gap.Item))

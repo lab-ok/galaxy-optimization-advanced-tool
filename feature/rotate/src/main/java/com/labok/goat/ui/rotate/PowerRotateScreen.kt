@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.AppBuild
 import android.database.ContentObserver
 import android.os.Handler
@@ -194,22 +195,22 @@ private fun GestureBarSetupCard() {
         onPauseOrDispose { }
     }
     GlassCard {
-        Text(stringResource(R.string.gesture_bar_setup_title), color = c.ink, fontWeight = FontWeight.SemiBold)
+        CardTitle(stringResource(R.string.gesture_bar_setup_title))
         Text(stringResource(R.string.gesture_bar_setup_intro), color = c.muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(Gap.Section))
-        Text(stringResource(R.string.gesture_bar_setup_overlay_title), color = c.ink, fontWeight = FontWeight.SemiBold)
+        CardTitle(stringResource(R.string.gesture_bar_setup_overlay_title))
         Text(stringResource(R.string.gesture_bar_setup_overlay_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
         Text(stringResource(if (overlay) R.string.gesture_bar_permission_granted else R.string.gesture_bar_permission_needed), color = c.muted, style = MaterialTheme.typography.labelSmall)
         Spacer(Modifier.height(Gap.Item))
         PermissionButton(overlay = true)
         Spacer(Modifier.height(Gap.Section))
-        Text(stringResource(R.string.gesture_bar_setup_write_title), color = c.ink, fontWeight = FontWeight.SemiBold)
+        CardTitle(stringResource(R.string.gesture_bar_setup_write_title))
         Text(stringResource(R.string.gesture_bar_setup_write_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
         Text(stringResource(if (permitted) R.string.gesture_bar_permission_granted else R.string.gesture_bar_permission_needed), color = c.muted, style = MaterialTheme.typography.labelSmall)
         Spacer(Modifier.height(Gap.Item))
         PermissionButton(overlay = false)
         Spacer(Modifier.height(Gap.Section))
-        Text(stringResource(R.string.gesture_bar_setup_use_title), color = c.ink, fontWeight = FontWeight.SemiBold)
+        CardTitle(stringResource(R.string.gesture_bar_setup_use_title))
         Text(stringResource(R.string.gesture_bar_setup_use_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
         Text(stringResource(R.string.gesture_bar_setup_nav_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
         Text(stringResource(R.string.gesture_bar_setup_note), color = c.muted, style = MaterialTheme.typography.labelSmall)
@@ -232,7 +233,7 @@ private fun GestureBarAreaCard() {
     val widthLabel = stringResource(R.string.gesture_bar_width)
     val heightLabel = stringResource(R.string.gesture_bar_height)
     GlassCard {
-        Text(stringResource(R.string.gesture_bar_area_title), color = c.ink, fontWeight = FontWeight.SemiBold)
+        CardTitle(stringResource(R.string.gesture_bar_area_title))
         Text(stringResource(R.string.gesture_bar_area_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(Gap.Item))
         LiquidSwitchRow(stringResource(R.string.gesture_bar_area_visible), stringResource(R.string.gesture_bar_area_visible_body), area.visible, true) {
@@ -262,7 +263,7 @@ private fun PowerRotateWindowCard() {
     val changed by PowerRotate.changed.collectAsStateWithLifecycle()
     val selected = remember(changed) { PowerRotate.window(context) }
     GlassCard {
-        Text(stringResource(R.string.power_rotate_window_title), color = c.ink, fontWeight = FontWeight.SemiBold)
+        CardTitle(stringResource(R.string.power_rotate_window_title))
         Spacer(Modifier.height(Gap.Item))
         Text(stringResource(R.string.power_rotate_window_note), color = c.muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(Gap.Item))
@@ -297,7 +298,7 @@ private fun PowerRotateModeCard() {
     val c = LocalLiquid.current
     var mode by remember { mutableStateOf(PowerRotate.mode(context)) }
     GlassCard {
-        Text(stringResource(R.string.power_rotate_action), color = c.ink, fontWeight = FontWeight.SemiBold)
+        CardTitle(stringResource(R.string.power_rotate_action))
         Spacer(Modifier.height(Gap.Item))
         LiquidRadioGroup {
             LiquidRadioRow(

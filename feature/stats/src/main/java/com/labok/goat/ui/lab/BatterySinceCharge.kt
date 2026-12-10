@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.EmptyLine
 import android.content.Context
 import androidx.compose.foundation.Image
@@ -162,7 +163,7 @@ private fun Card(title: String, desc: String? = null, content: @Composable Colum
     val c = LocalLiquid.current
     Spacer(Modifier.height(Gap.Card))
     GlassCard(modifier = Modifier.widthIn(max = ContentMaxWidth)) {
-        Text(title, fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle(title)
         desc?.let { Text(it, color = c.muted, style = MaterialTheme.typography.bodySmall) }
         Spacer(Modifier.height(Gap.Item))
         content()

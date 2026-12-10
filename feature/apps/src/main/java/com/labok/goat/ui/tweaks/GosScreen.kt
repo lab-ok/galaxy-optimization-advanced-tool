@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.components.LiquidConfirmDialog
@@ -90,7 +91,7 @@ fun GosScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     ) {
         item(key = "intro") {
             FeatureCard {
-                Text(Copy.GOS_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.GOS_INTRO_TITLE)
                 Text(Copy.GOS_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 GosArt(off = state == Gos.State.OFF, none = state == Gos.State.NONE)
@@ -126,14 +127,14 @@ fun GosScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         if (state == Gos.State.NONE) {
             item(key = "none") {
                 FeatureCard {
-                    Text(Copy.GOS_NONE_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.GOS_NONE_TITLE)
                 }
             }
         }
         if (state != Gos.State.NONE) {
             item(key = "caution") {
                 FeatureCard {
-                    Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(Copy.CAUTION_TITLE)
                     Text(Copy.GOS_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }

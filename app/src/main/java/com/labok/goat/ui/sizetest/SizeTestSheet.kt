@@ -1,5 +1,6 @@
 package com.labok.goat.ui.sizetest
 
+import com.labok.goat.ui.components.CardTitle
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
@@ -102,7 +103,7 @@ internal fun SizeTestSheet(state: UiState, onCount: () -> Unit, onCalibrate: (St
 
         if (state.foldable) {
             GlassCard(accent = c.ink) {
-                Text(stringResource(R.string.sizetest_rows_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(stringResource(R.string.sizetest_rows_title))
                 Text(
                     stringResource(R.string.sizetest_rows_body),
                     color = c.muted,
@@ -150,7 +151,7 @@ internal fun SizeTestSheet(state: UiState, onCount: () -> Unit, onCalibrate: (St
         Spacer(Modifier.height(Gap.Item))
 
         GlassCard {
-            Text(stringResource(R.string.sizetest_ref_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle(stringResource(R.string.sizetest_ref_title))
             Text(stringResource(R.string.sizetest_ref_body_fmt, REF_DP), color = c.muted, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(Gap.Card))
             Row(horizontalArrangement = Arrangement.spacedBy(Space.Group)) {
@@ -169,7 +170,7 @@ internal fun SizeTestSheet(state: UiState, onCount: () -> Unit, onCalibrate: (St
         Spacer(Modifier.height(Gap.Item))
 
         GlassCard {
-            Text(stringResource(R.string.sizetest_measure_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle(stringResource(R.string.sizetest_measure_title))
             Text(stringResource(R.string.sizetest_measure_body_fmt, REF_DP, if (state.foldable) stringResource(R.string.sizetest_each_screen) else stringResource(R.string.sizetest_this_screen)), color = c.muted, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(Gap.Item))
             // 화면이 하나면 외부 화면 대신 지금 화면으로 계산한다(외부 화면을 찾으면 늘 '정보 없음'이었다, 1.17.6 점검 2차)
@@ -214,7 +215,7 @@ internal fun SizeTestSheet(state: UiState, onCount: () -> Unit, onCalibrate: (St
 private fun RulerCard(state: UiState, current: PanelSpec.Resolved?, onCalibrate: (String, Float?) -> Unit) {
     val c = LocalLiquid.current
     GlassCard {
-        Text(stringResource(R.string.sizetest_ruler_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle(stringResource(R.string.sizetest_ruler_title))
         if (current == null) {
             Text(stringResource(R.string.sizetest_ruler_no_screen), color = c.muted, style = MaterialTheme.typography.bodySmall)
             return@GlassCard

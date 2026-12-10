@@ -1,5 +1,6 @@
 package com.labok.goat.ui.advanced
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.liquid.SmoothShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -73,7 +74,7 @@ internal fun AdvancedSheet(state: UiState, onClearLogs: () -> Unit) {
         }
 
         GlassCard {
-            Text(stringResource(R.string.advanced_apply_history), fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle(stringResource(R.string.advanced_apply_history))
             state.lastApply?.let {
                 InfoRow(stringResource(R.string.advanced_last_apply), "${if (it.success) stringResource(R.string.advanced_apply_success) else stringResource(R.string.advanced_apply_failure)} · ${SimpleDateFormat("MM-dd HH:mm:ss", Locale.US).format(Date(it.timeMs))}")
                 InfoRow(stringResource(R.string.advanced_apply_detail), it.text)
@@ -82,7 +83,7 @@ internal fun AdvancedSheet(state: UiState, onClearLogs: () -> Unit) {
         }
         Spacer(Modifier.height(Gap.Item))
         GlassCard {
-            Text(stringResource(R.string.advanced_logs), fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle(stringResource(R.string.advanced_logs))
             Text(
                 if (PublicLogFile.enabled(LocalContext.current)) {
                     stringResource(R.string.advanced_logs_public_fmt, PublicLogFile.displayPath)

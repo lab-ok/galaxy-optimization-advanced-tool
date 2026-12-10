@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.components.LiquidConfirmDialog
@@ -94,7 +95,7 @@ fun DozeScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     ) {
         item(key = "intro") {
             FeatureCard {
-                Text(Copy.DOZE_INTRO_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.DOZE_INTRO_TITLE)
                 Text(Copy.DOZE_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 DozeArt(off = state == Doze.State.OFF)
@@ -131,7 +132,7 @@ fun DozeScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         }
         item(key = "caution") {
             FeatureCard {
-                Text(Copy.CAUTION_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.CAUTION_TITLE)
                 Text(Copy.DOZE_CAUTION_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Text(Copy.DOZE_CAUTION_BODY2, color = c.muted, style = MaterialTheme.typography.bodySmall)
             }

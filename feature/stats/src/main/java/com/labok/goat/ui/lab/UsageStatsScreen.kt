@@ -1,5 +1,6 @@
 package com.labok.goat.ui.lab
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.data.lab.UsageTally
 import android.content.Context
@@ -257,7 +258,7 @@ private fun StatsBody(range: StatsRange, v: StatsView) {
         val b = v.base
         if (!r.usageAccess) {
             GlassCard(modifier = Modifier.widthIn(max = ContentMaxWidth)) {
-                Text(Copy.LAB_STATS_NO_ACCESS_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(Copy.LAB_STATS_NO_ACCESS_TITLE)
                 Text(Copy.LAB_STATS_NO_ACCESS_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(Gap.Item))
                 // Shizuku가 없어도 사용자가 직접 허용할 수 있게 시스템 설정의 사용 기록 접근 화면을 연다
@@ -308,7 +309,7 @@ private fun StatsBody(range: StatsRange, v: StatsView) {
         )
         val avgCol = if (r.days > 1) stringResource(R.string.lab_stats_col_avg_day) else v.avgRef?.let { stringResource(R.string.lab_stats_col_avg_recent, it.days) }
         GlassCard(modifier = Modifier.widthIn(max = ContentMaxWidth)) {
-            Text(stringResource(R.string.lab_stats_numbers_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle(stringResource(R.string.lab_stats_numbers_title))
             Text(listOfNotNull(avgNote, range.compare?.let { "▲▼ ${stringResource(it)}" }).joinToString(" · "), color = c.muted, style = MaterialTheme.typography.labelSmall)
             BoxWithConstraints {
                 // 글자를 키우면 같은 폭에 들어가는 글자가 줄어든다: 글자 배율로 나눈 폭이 좁으면 두 칸 대신 쌓아 보여 준다
@@ -343,7 +344,7 @@ private fun StatsBody(range: StatsRange, v: StatsView) {
         if (v.trend.size > 1 && v.trendTitle != null) {
             Spacer(Modifier.height(Gap.Card))
             GlassCard(modifier = Modifier.widthIn(max = ContentMaxWidth)) {
-                Text(v.trendTitle, fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(v.trendTitle)
                 val active = v.trend.filter { it.second > 0 }
                 if (active.isNotEmpty()) {
                     val peak = active.maxBy { it.second }
@@ -355,7 +356,7 @@ private fun StatsBody(range: StatsRange, v: StatsView) {
         }
         Spacer(Modifier.height(Gap.Card))
         GlassCard(modifier = Modifier.widthIn(max = ContentMaxWidth)) {
-            Text(if (r.days > 1) stringResource(R.string.lab_stats_hourly_title_avg) else stringResource(R.string.lab_stats_hourly_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+            CardTitle(if (r.days > 1) stringResource(R.string.lab_stats_hourly_title_avg) else stringResource(R.string.lab_stats_hourly_title))
             Spacer(Modifier.height(Gap.Item))
             HourBars(if (r.days > 1) LongArray(24) { r.hourlyMs[it] / r.days } else r.hourlyMs)
         }
@@ -366,7 +367,7 @@ private fun StatsBody(range: StatsRange, v: StatsView) {
         if (facts.isNotEmpty()) {
             Spacer(Modifier.height(Gap.Card))
             GlassCard(modifier = Modifier.widthIn(max = ContentMaxWidth)) {
-                Text(stringResource(R.string.lab_stats_facts_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(stringResource(R.string.lab_stats_facts_title))
                 Spacer(Modifier.height(Gap.Tight))
                 facts.forEach { Text("• $it", color = c.ink, style = MaterialTheme.typography.bodyMedium) }
             }
@@ -376,13 +377,13 @@ private fun StatsBody(range: StatsRange, v: StatsView) {
             Spacer(Modifier.height(Gap.Card))
             GlassCard(modifier = Modifier.widthIn(max = ContentMaxWidth)) {
                 if (topApps.isNotEmpty()) {
-                    Text(stringResource(R.string.lab_stats_top_apps), fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(stringResource(R.string.lab_stats_top_apps))
                     Spacer(Modifier.height(Gap.Tight))
                     RankList(topApps, stringResource(R.string.lab_stats_unit_times))
                 }
                 if (topNotis.isNotEmpty()) {
                     if (topApps.isNotEmpty()) Spacer(Modifier.height(Gap.Item))
-                    Text(stringResource(R.string.lab_stats_top_notifications), fontWeight = FontWeight.SemiBold, color = c.ink)
+                    CardTitle(stringResource(R.string.lab_stats_top_notifications))
                     Spacer(Modifier.height(Gap.Tight))
                     RankList(topNotis, stringResource(R.string.lab_stats_unit_items))
                 }
@@ -727,7 +728,7 @@ private fun BatteryTab() {
     LaunchedEffect(Unit) { periods = withContext(Dispatchers.IO) { batteryPeriods(context) } }
     val p = periods
     GlassCard(modifier = Modifier.widthIn(max = ContentMaxWidth)) {
-        Text(stringResource(R.string.lab_stats_battery_periods_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+        CardTitle(stringResource(R.string.lab_stats_battery_periods_title))
         if (p == null) {
             Spacer(Modifier.height(Gap.Item))
             LiquidLoader(Copy.LAB_STATS_LOADING)

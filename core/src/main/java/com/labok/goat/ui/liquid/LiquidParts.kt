@@ -1,5 +1,6 @@
 package com.labok.goat.ui.liquid
 
+import com.labok.goat.ui.components.CardTitle
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -211,7 +212,7 @@ fun LiquidAccordion(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
-                Text(title, color = c.ink, fontWeight = FontWeight.SemiBold)
+                CardTitle(title)
                 if (subtitle != null) Text(subtitle, color = c.muted, style = MaterialTheme.typography.bodySmall)
             }
             ExpandChevron(open)

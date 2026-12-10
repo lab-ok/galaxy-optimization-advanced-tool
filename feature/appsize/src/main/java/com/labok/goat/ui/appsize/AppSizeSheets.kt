@@ -1,5 +1,6 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.liquid.SmoothShape
 import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
@@ -109,7 +110,7 @@ fun AppSizeGuideSheet() {
     SheetColumn(title = Copy.MENU_GUIDE) {
         if (shizuku == ShizukuAccess.State.READY || shell != null) {
             GlassCard {
-                Text(stringResource(R.string.appsize_guide_connected), fontWeight = FontWeight.SemiBold, color = c.ink)
+                CardTitle(stringResource(R.string.appsize_guide_connected))
                 Text(
                     if (shell != null) {
                         stringResource(R.string.appsize_guide_pc_running)
