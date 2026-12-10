@@ -154,7 +154,6 @@
     <string name="appsize_step_no_app">No app is open</string>
     <string name="appsize_step_no_foreground_fmt">Couldn\'t find the current app. Turn on Shizuku or allow usage access in \'%1$s\'</string>
     <string name="appsize_step_shizuku_off">Shizuku is off</string>
-    <string name="appsize_stop_pc_helper">Stop PC Shell Helper</string>
     <string name="appsize_unsupported_title">Not available on this device</string>
     <string name="appsize_used_days_fmt">%1$dd ago</string>
     <string name="appsize_used_hours_fmt">%1$dh ago</string>

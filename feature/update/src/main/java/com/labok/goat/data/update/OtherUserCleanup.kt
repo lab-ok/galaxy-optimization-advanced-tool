@@ -26,7 +26,7 @@ object OtherUserCleanup {
         val ctx = context.applicationContext
         if (prefs(ctx).getInt("checked", -1) == AppBuild.versionCode) return
         app = ctx
-        Shizuku.addBinderReceivedListenerSticky(binder)
+        ShizukuAccess.onReady("OtherUserCleanup") { binder.onBinderReceived() }
     }
 
     private fun run(context: Context) {

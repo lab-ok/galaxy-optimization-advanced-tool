@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.AppBuild
 import android.database.ContentObserver
 import android.os.Handler
 import android.os.Looper
@@ -110,8 +111,9 @@ private fun PowerRotateCard() {
                 PowerRotate.Status.ERROR -> R.string.power_rotate_input_error
             }
             Text(stringResource(label), color = if (status == PowerRotate.Status.ERROR) c.danger else c.muted, style = MaterialTheme.typography.bodySmall)
-            Text(stringResource(R.string.power_rotate_diag_counts, detection.events, detection.candidates), color = c.muted, style = MaterialTheme.typography.bodySmall)
-            if (detection.events > 0) {
+            // 받은 터치 수 같은 진단 줄은 개발용(lab 빌드)에서만 보인다(261211 전체 검수)
+            if (AppBuild.lab) Text(stringResource(R.string.power_rotate_diag_counts, detection.events, detection.candidates), color = c.muted, style = MaterialTheme.typography.bodySmall)
+            if (AppBuild.lab && detection.events > 0) {
                 Text(stringResource(R.string.power_rotate_diag_last, detection.count,
                     detection.intervalMs?.let { "${it}ms" } ?: "—", decisionText(detection.decision)),
                     color = c.muted, style = MaterialTheme.typography.bodySmall)
@@ -119,24 +121,19 @@ private fun PowerRotateCard() {
         }
         if (!ready) {
             Spacer(Modifier.height(Gap.Item))
+            // 권한 단추는 바로 아래 「처음 설정하기」 카드에만 둔다(같은 단추가 두 카드에 있었다, 261211 전체 검수)
             Text(stringResource(R.string.power_rotate_permission), color = c.muted, style = MaterialTheme.typography.bodySmall)
-            if (!overlay) {
-                Spacer(Modifier.height(Gap.Item))
-                PermissionButton(overlay = true)
-            }
-            if (!permitted) {
-                Spacer(Modifier.height(Gap.Item))
-                PermissionButton(overlay = false)
-            }
         }
         Spacer(Modifier.height(Gap.Item))
         Text(stringResource(R.string.power_rotate_note), color = c.muted, style = MaterialTheme.typography.labelSmall)
-        Spacer(Modifier.height(Gap.Item))
-        LiquidButton(stringResource(R.string.power_rotate_diag_copy), primary = false, modifier = Modifier.fillMaxWidth(), onClick = {
-            if (copyText(context, PowerRotate.diagnose(context))) {
-                Toast.makeText(context, R.string.power_rotate_diag_copied, Toast.LENGTH_SHORT).show()
-            }
-        })
+        if (AppBuild.lab) {
+            Spacer(Modifier.height(Gap.Item))
+            LiquidButton(stringResource(R.string.power_rotate_diag_copy), primary = false, modifier = Modifier.fillMaxWidth(), onClick = {
+                if (copyText(context, PowerRotate.diagnose(context))) {
+                    Toast.makeText(context, R.string.power_rotate_diag_copied, Toast.LENGTH_SHORT).show()
+                }
+            })
+        }
     }
 }
 
@@ -144,6 +141,12 @@ private fun PowerRotateCard() {
 /** A dedicated feature screen, using the same card width and spacing as the other tools. */
 @Composable
 fun PowerRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit) {
+    val context = LocalContext.current
+    var setupDone by remember { mutableStateOf(PowerRotate.canWriteRotation(context) && PowerRotate.canDraw(context)) }
+    LifecycleResumeEffect(Unit) {
+        setupDone = PowerRotate.canWriteRotation(context) && PowerRotate.canDraw(context)
+        onPauseOrDispose { }
+    }
     LazyColumn(
         horizontalAlignment = Alignment.CenterHorizontally,
         contentPadding = featurePadding(contentPadding),
@@ -153,7 +156,8 @@ fun PowerRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit) {
         item(key = "powerRotate") {
             Box(Modifier.widthIn(max = ContentMaxWidth)) { PowerRotateCard() }
         }
-        item(key = "setup") {
+        // 「처음 설정하기」는 권한을 다 받기 전까지만 보인다
+        if (!setupDone) item(key = "setup") {
             Box(Modifier.widthIn(max = ContentMaxWidth)) { GestureBarSetupCard() }
         }
         item(key = "action") {

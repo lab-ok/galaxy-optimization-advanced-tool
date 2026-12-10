@@ -1,5 +1,6 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.components.ConnectWithoutShizukuButton
 import androidx.compose.ui.platform.LocalConfiguration
 import com.labok.goat.ui.components.EmptyLine
 import com.labok.goat.ui.liquid.LiquidExpand
@@ -242,6 +243,8 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
                         Text(Copy.APP_SIZE_CONNECT_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                         Spacer(Modifier.height(Gap.Item))
                         LiquidButton(Copy.SHIZUKU_CONNECT, modifier = Modifier.fillMaxWidth(), onClick = onGuide)
+                        Spacer(Modifier.height(Gap.Item))
+                        ConnectWithoutShizukuButton()
                     }
                 }
             }
@@ -296,12 +299,6 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
                             if (shell == null && !bootOn) {
                                 Spacer(Modifier.height(Gap.Item))
                                 LiquidNotice(Copy.APP_SIZE_BOOT_OFF, kind = NoticeKind.Warn)
-                            }
-                            if (shell != null) {
-                                Spacer(Modifier.height(Gap.Item))
-                                LiquidButton(stringResource(R.string.appsize_stop_pc_helper), modifier = Modifier.fillMaxWidth(), primary = false, onClick = {
-                                    scope.launch(Dispatchers.IO) { DensityShell.stop() }
-                                })
                             }
                         }
                     }

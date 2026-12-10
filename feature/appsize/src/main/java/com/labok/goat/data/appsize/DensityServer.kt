@@ -27,7 +27,7 @@ import kotlin.system.exitProcess
  *
  * 안전 장치
  * - 호출자 확인: GOAT uid가 아닌 요청은 모두 거절한다.
- * - 기능 제한: 임의 명령 실행은 없다. 바꾸는 값도 삼성이 허용하는 단계와 0(기본)만 받는다([AppDensityPolicy]).
+ * - 기능: 판 2부터 Shizuku 대신 셸 명령 실행·시스템 서비스 호출 대행([GoatShell])도 한다. 앱별 배율 값은 삼성이 허용하는 단계와 0(기본)만 받는다([AppDensityPolicy]).
  * - 수명: 폰을 다시 켜기 전까지 남는다. GOAT 프로세스가 정리되면 다시 뜰 때 바인더를 다시 건넨다(판 2, Shizuku 대신 쓰기).
  *
  * 띄우는 명령은 [startCommand]가 만든다. 앱 쪽 연결은 [ShellBridgeProvider]·[DensityShell].

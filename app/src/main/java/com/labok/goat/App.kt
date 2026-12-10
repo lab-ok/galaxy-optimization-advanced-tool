@@ -1,5 +1,8 @@
 package com.labok.goat
 
+import com.labok.goat.data.appsize.AppUsage
+import android.content.pm.PackageManager
+import android.Manifest
 import com.labok.goat.data.tweaks.PowerSaveKeepWorker
 import com.labok.goat.data.appsize.DensityShell
 import com.labok.goat.data.log.DiagnosticReport
@@ -86,7 +89,17 @@ class App : Application() {
         ShizukuAccess.addListener { app, before, now ->
             ShizukuNotice.update(app)
             if (PowerRotate.enabled(app) && before != now) GoatService.sync(app)
-            if (now == ShizukuAccess.State.READY && before != ShizukuAccess.State.READY) StatusBarHider.onShizukuReady(app)
+            if (now == ShizukuAccess.State.READY && before != ShizukuAccess.State.READY) {
+                StatusBarHider.onShizukuReady(app)
+                // 연결되는 순간 시스템 설정 권한·사용 기록 접근을 스스로 받는다. 예전에는 권한 안내 시트를 열어 두었을 때만 받아,
+                // Shizuku 화면에서 연결한 사람이 「시스템 설정 권한」 안내를 한 번 더 거쳐야 했다(261211 전체 검수)
+                Thread {
+                    runCatching {
+                        if (app.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) != PackageManager.PERMISSION_GRANTED) ShizukuAccess.grantSecureSettings(app)
+                        if (!AppUsage.hasAccess(app)) ShizukuAccess.grantUsageAccess(app)
+                    }
+                }.start()
+            }
             if (before == ShizukuAccess.State.READY && now != ShizukuAccess.State.READY) StatusBarHider.onShizukuLost(app)
         }
         CrashRecorder.install(this)

@@ -108,8 +108,11 @@ fun GosScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                         enabled = ready && !busy && state != Gos.State.UNKNOWN,
                         onChange = { off -> if (off) confirm = true else apply(off = false) }
                     )
-                    Spacer(Modifier.height(Gap.Item))
-                    Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
+                    // 연결 전에는 아래 연결 카드가 같은 안내를 하므로 숨긴다(261211 전체 검수)
+                    if (ready) {
+                        Spacer(Modifier.height(Gap.Item))
+                        Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
+                    }
                 }
             }
         }

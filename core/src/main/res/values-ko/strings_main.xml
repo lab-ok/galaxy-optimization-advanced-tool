@@ -154,7 +154,6 @@
     <string name="appsize_step_no_app">열려 있는 앱이 없습니다</string>
     <string name="appsize_step_no_foreground_fmt">현재 앱을 찾지 못했습니다. Shizuku를 켜거나 \'%1$s\'에서 사용 기록 접근을 허용하세요</string>
     <string name="appsize_step_shizuku_off">Shizuku가 꺼져 있습니다</string>
-    <string name="appsize_stop_pc_helper">PC 셸 도우미 끄기</string>
     <string name="appsize_unsupported_title">이 기기에서는 사용할 수 없습니다</string>
     <string name="appsize_used_days_fmt">%1$d일 전</string>
     <string name="appsize_used_hours_fmt">%1$d시간 전</string>

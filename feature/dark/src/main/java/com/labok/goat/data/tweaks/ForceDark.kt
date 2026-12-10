@@ -144,7 +144,7 @@ object ForceDark {
         val app = context.applicationContext
         if (!wanted(app) || !keep(app)) return
         reapplyAsync = { Thread { reapply(app) }.start() }
-        Shizuku.addBinderReceivedListenerSticky(binder)
+        ShizukuAccess.onReady("ForceDark") { binder.onBinderReceived() }
     }
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREF, Context.MODE_PRIVATE)

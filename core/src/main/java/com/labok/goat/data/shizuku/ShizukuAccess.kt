@@ -81,6 +81,22 @@ object ShizukuAccess {
         listeners += listener
     }
 
+    /**
+     * 셸 권한 길(Shizuku든 GOAT 자체 도우미든)이 열리는 순간 할 일을 [key]로 하나씩 등록한다(같은 key는 덮어씀).
+     * 이미 열려 있으면 바로 한 번 부른다. 작업 스레드에서 부른다. 재부팅 뒤 다시 적용(잠자기·다크·GOS·촬영음 등)이
+     * Shizuku 바인더 신호에만 걸려 있어 GOAT 자체 도우미로 연결하면 다시 적용되지 않던 것을 한 곳으로 모았다(261211 전체 검수).
+     */
+    fun onReady(key: String, block: () -> Unit) {
+        readyActions[key] = block
+        if (state.value == State.READY) kotlin.concurrent.thread(name = "ready-$key") { runCatching(block) }
+    }
+
+    private val readyActions = java.util.concurrent.ConcurrentHashMap<String, () -> Unit>()
+
+    fun offReady(key: String) {
+        readyActions.remove(key)
+    }
+
     fun refresh() {
         val before = state.value
         state.value = when {
@@ -101,6 +117,7 @@ object ShizukuAccess {
         // 잠금 해제 전(재부팅 직후)에는 설정 파일을 못 읽어 앱이 죽을 수 있다(10-17 크래시): 실패해도 넘어간다
         runCatching {
             if (state.value == State.READY) {
+                if (before != State.READY) readyActions.forEach { (k, a) -> kotlin.concurrent.thread(name = "ready-$k") { runCatching(a) } }
                 listeners.forEach { it(app, before, State.READY) }
             } else if (before == State.READY) {
                 LogRepository.from(app).add("Shizuku 연결이 끊김(${state.value})")

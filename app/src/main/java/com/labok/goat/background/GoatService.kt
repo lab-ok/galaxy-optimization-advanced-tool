@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
 import com.labok.goat.data.appsize.AppDensityNotifier
@@ -27,7 +29,6 @@ import rikka.shizuku.Shizuku
  * 둘 다 꺼지면 스스로 멈춘다. 켜고 끄는 쪽은 [sync]만 부른다.
  */
 class GoatService : Service() {
-    private val binderReceived = Shizuku.OnBinderReceivedListener { watchApps() }
     private val permission = Shizuku.OnRequestPermissionResultListener { _, _ -> watchApps() }
     private var shake: ShakeEngine? = null
     private var power: PowerRotateEngine? = null
@@ -68,7 +69,7 @@ class GoatService : Service() {
         if (apps || autoFlex || ambientOpen) {
             if (!shizukuHooked) {
                 ShizukuAccess.watch(this)
-                Shizuku.addBinderReceivedListenerSticky(binderReceived)
+                ShizukuAccess.onReady("GoatService") { Handler(Looper.getMainLooper()).post { watchApps() } }
                 Shizuku.addRequestPermissionResultListener(permission)
                 shizukuHooked = true
             }
@@ -135,7 +136,7 @@ class GoatService : Service() {
 
     private fun unhookShizuku() {
         if (!shizukuHooked) return
-        Shizuku.removeBinderReceivedListener(binderReceived)
+        ShizukuAccess.offReady("GoatService")
         Shizuku.removeRequestPermissionResultListener(permission)
         shizukuHooked = false
     }

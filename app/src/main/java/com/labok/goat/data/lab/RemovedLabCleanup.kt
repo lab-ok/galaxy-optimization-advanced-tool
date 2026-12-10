@@ -27,7 +27,7 @@ object RemovedLabCleanup {
         dropGestureService(app)
         if (narrowPrefs(app).all.isEmpty()) return
         cleanupAsync = { Thread { clearNarrow(app) }.start() }
-        Shizuku.addBinderReceivedListenerSticky(binder)
+        ShizukuAccess.onReady("RemovedLabCleanup") { binder.onBinderReceived() }
     }
 
     /** 맨 위로 가기·꾹 눌러 좁히기가 켠 접근성 서비스를 목록에서 뺀다(서비스는 앱에서 없어졌다). */

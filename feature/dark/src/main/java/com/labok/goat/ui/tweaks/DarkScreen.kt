@@ -99,8 +99,11 @@ fun DarkScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                     state.forced == true,
                     ready && !busy && state.forced != null
                 ) { on -> change({ ForceDark.setForced(context, on, "스위치") }, if (on) Copy.DARK_TOAST_FORCE_ON else Copy.DARK_TOAST_FORCE_OFF) }
-                Spacer(Modifier.height(Gap.Item))
-                Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
+                // 연결 전에는 아래 연결 카드가 같은 안내를 하므로 숨긴다(261211 전체 검수)
+                if (ready) {
+                    Spacer(Modifier.height(Gap.Item))
+                    Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
+                }
             }
         }
         if (!ready) {

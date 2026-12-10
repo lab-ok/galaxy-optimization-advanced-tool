@@ -158,9 +158,4 @@ object DensityShell {
         LogRepository.from(context).add("앱별 화면 배율 초기화: ${it}개 앱을 기본으로")
         notifyChanged()
     }
-
-    fun stop() {
-        runCatching { tx(DensityServer.EXIT) { } }
-        binder.value = null
-    }
 }

@@ -1,5 +1,6 @@
 package com.labok.goat.ui.camera
 
+import com.labok.goat.ui.components.NeedShizukuContent
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import android.widget.Toast
@@ -104,7 +105,7 @@ fun CameraMuteScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                     }
                 )
                 // 강제 설정이 없어 켤 수 없는 기기에는 '켜 두면' 안내를 보이지 않는다(1.24.8 점검)
-                if (state != CameraMute.State.NONE) {
+                if (ready && state != CameraMute.State.NONE) {
                     Spacer(Modifier.height(Gap.Item))
                     Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
                 }
@@ -113,10 +114,8 @@ fun CameraMuteScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         if (!ready) {
             item(key = "connect") {
                 FeatureCard {
-                    Text(Copy.NEED_SHIZUKU_TITLE, fontWeight = FontWeight.SemiBold, color = c.ink)
-                    Text(Copy.NEED_SHIZUKU_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    LiquidButton(Copy.SHIZUKU_CONNECT, onClick = onConnect, modifier = Modifier.fillMaxWidth())
+                    // 공용 연결 내용(「Shizuku 없이 연결」 포함, 261211 전체 검수) 뒤에 PC 명령을 붙인다
+                    NeedShizukuContent(onConnect)
                     Spacer(Modifier.height(Gap.Section))
                     Text(Copy.CAMERA_PC_TITLE, color = c.ink)
                     Text(Copy.CAMERA_PC_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)

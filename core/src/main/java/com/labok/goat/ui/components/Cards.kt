@@ -51,12 +51,24 @@ fun NeedSetupContent(onGuide: () -> Unit) = ActionContent(Copy.STATUS_NEED_SETUP
 
 /** Shizuku가 연결되지 않아 기능을 쓸 수 없을 때(기능 화면 7곳 공통). */
 @Composable
-fun NeedShizukuCard(onConnect: () -> Unit, modifier: Modifier = Modifier) = GlassCard(modifier) {
+fun NeedShizukuCard(onConnect: () -> Unit, modifier: Modifier = Modifier) = GlassCard(modifier) { NeedShizukuContent(onConnect) }
+
+/** [NeedShizukuCard]의 내용. 카드 안에 다른 안내를 더 붙이는 화면(촬영음의 PC 명령 등)이 쓴다. */
+@Composable
+fun NeedShizukuContent(onConnect: () -> Unit) {
     ActionContent(Copy.NEED_SHIZUKU_TITLE, Copy.NEED_SHIZUKU_BODY, Copy.SHIZUKU_CONNECT, onConnect)
-    // Shizuku 앱 없이 GOAT가 무선 디버깅으로 스스로 셸 권한을 얻는 길. 알림 권한이 있어야 페어링 코드를 받는다.
+    Spacer(Modifier.height(Gap.Item))
+    ConnectWithoutShizukuButton()
+}
+
+/**
+ * 「Shizuku 없이 연결」: Shizuku 앱 없이 GOAT가 무선 디버깅으로 스스로 셸 권한을 얻는 길.
+ * 알림 권한이 있어야 페어링 코드를 받으므로 먼저 묻는다. Shizuku 연결 단추 아래 보조 단추로 둔다.
+ */
+@Composable
+fun ConnectWithoutShizukuButton() {
     val context = LocalContext.current
     val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { GoatConnect.begin(context) }
-    Spacer(Modifier.height(Gap.Item))
     LiquidButton(stringResource(R.string.goat_connect_without_shizuku), primary = false, modifier = Modifier.fillMaxWidth(), onClick = {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED

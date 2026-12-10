@@ -24,7 +24,7 @@ class ShellBridgeProvider : ContentProvider() {
         extras?.getBinder("binder")?.let {
             DensityShell.attach(it)
             GoatShell.attach(it)
-            context?.let { ctx -> LogRepository.from(ctx).add("PC 셸 도우미 연결됨") }
+            context?.let { ctx -> LogRepository.from(ctx).add("GOAT 셸 도우미 연결됨") }
         }
         return Bundle()
     }

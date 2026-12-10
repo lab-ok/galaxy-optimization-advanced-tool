@@ -58,6 +58,34 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.60.5",
+        "2026-12-11",
+        "번거로운 단계와 중복 안내를 줄였습니다(시험 버전).",
+        listOf("변경" to listOf(
+            "Shizuku나 GOAT 도우미가 연결되면 시스템 설정 권한과 사용 기록 접근을 GOAT가 바로 받습니다. 권한 안내를 한 번 더 거치지 않아도 됩니다.",
+            "기능 화면 메뉴에서 「권한 설정」을 뺐습니다. 권한이 필요하면 화면 안 카드가 안내합니다.",
+            "「Shizuku 없이 연결」을 앱별 배율·카메라 촬영음 끄기 화면에서도 쓸 수 있습니다.",
+            "제스처바로 회전 고정: 권한을 다 받으면 「처음 설정하기」 카드를 숨기고, 같은 권한 단추가 두 번 나오지 않게 했습니다.",
+            "연결 전에는 스위치 아래 「다시 켜도 유지」 안내를 숨기고, 상태 표시줄 아이콘 숨기기에서 내부 이름을 뺐습니다."
+        ), "고침" to listOf(
+            "Shizuku 없이 GOAT 도우미로 연결한 경우에도 재부팅 뒤 잠자기·다크 모드·GOS·촬영음 설정을 다시 적용합니다.",
+            "앱별 배율의 「PC 셸 도우미 끄기」가 다른 기능이 쓰는 도우미까지 끄던 문제를 고쳤습니다(단추 삭제)."
+        )),
+        en = En(
+            "Fewer steps and less repeated guidance (test version).",
+            listOf("Changed" to listOf(
+            "When Shizuku or the GOAT helper connects, GOAT grants itself the system settings permission and usage access right away. No second permission guide.",
+            "Removed Permission setup from feature screen menus. If a permission is needed, the card on the screen shows how.",
+            "Connect without Shizuku is now also on Per-app Scale and Camera Shutter Sound.",
+            "Gesture bar rotation: the setup card hides once both permissions are granted, and the same permission buttons no longer appear twice.",
+            "Before connecting, the keep-after-restart note under switches is hidden, and status bar icon switches no longer show internal names."
+        ), "Fixed" to listOf(
+            "Doze, dark mode, GOS and shutter sound settings are reapplied after a reboot even when connected through the GOAT helper instead of Shizuku.",
+            "Stop PC Shell Helper in Per-app Scale also stopped the helper other features use (button removed)."
+        ))
+        )
+    ),
+    Release(
         "GOAT 1.60.4",
         "2026-12-11",
         "「절전 모드에서도 120Hz」가 풀리면 다시 켭니다(시험 버전).",

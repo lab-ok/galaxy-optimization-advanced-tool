@@ -345,10 +345,11 @@ internal fun HomeScreen(
             section(Copy.MENU_SECTION_LAB, labOf(NavItem.LAB_AMBIENT), labOf(NavItem.LAB_VOICE), NavItem.LAB_TOOLS.takeIf { AppBuild.lab || lab })
         }
         // 점 세 개 메뉴: 지금 기능만의 도구를 먼저, 공통 항목(사용 방법·권한 설정·문제 신고·초기화)은 같은 순서로 뒤에 둔다.
-        val common = { help: Sheet, guide: Sheet, reset: Sheet ->
+        // 기능 화면 메뉴: 사용 방법·문제 신고·초기화. 「권한 설정」은 뺐다 — 권한이 없으면 화면 안 카드가 같은 안내를 열고,
+        // 연결되면 시스템 설정 권한·사용 기록 접근을 스스로 받는다(261211 전체 검수). 권한 확인은 홈 알약과 설정 → 필요 권한에서.
+        val common = { help: Sheet, reset: Sheet ->
             listOf(
                 Copy.MENU_HELP to { sheet = help },
-                Copy.MENU_GUIDE to { sheet = guide },
                 Copy.MENU_REPORT to report,
                 Copy.MENU_RESET to { sheet = reset }
             )
@@ -358,63 +359,52 @@ internal fun HomeScreen(
                 // 크기 테스트는 두 화면을 비교하는 도구라 폴드에서만
                 (Copy.SIZE_TEST to { sheet = Sheet.TEST }).takeIf { state.foldable },
                 Copy.MENU_ADVANCED to { sheet = Sheet.ADVANCED }
-            ) + common(Sheet.HELP, Sheet.GUIDE, Sheet.RESET)
-            NavItem.APP_SIZE -> common(Sheet.APP_HELP, Sheet.APP_GUIDE, Sheet.APP_RESET)
-            // 권한은 고급 화면 배율 설정과 같은 시스템 설정 권한이라 같은 권한 설정 안내를 연다. 초기화할 것은 없다.
+            ) + common(Sheet.HELP, Sheet.RESET)
+            NavItem.APP_SIZE -> common(Sheet.APP_HELP, Sheet.APP_RESET)
+            // 권한(다른 앱 위에 표시·시스템 설정 변경)은 화면 안 「처음 설정하기」 카드가 받는다. 메뉴의 권한 설정은 엉뚱하게 Shizuku 안내를 열고 있었다(261211 전체 검수). 초기화할 것은 없다.
             NavItem.POWER_ROTATE -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.POWER_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.APP_GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.SHAKE_ROTATE -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.SHAKE_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.GUIDE },
                 Copy.MENU_REPORT to report
             )
             // Shizuku 연결 안내는 앱별 화면 배율 설정과 같은 시트를 쓴다
             NavItem.CAMERA_MUTE -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.CAMERA_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.APP_GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.VOLUME_ROTATE -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.VOLUME_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.ANIMATION -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.ANIM_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.APP_CLEANUP -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.BLOAT_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.APP_GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.REFRESH -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.REFRESH_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.APP_GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.GOS -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.GOS_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.APP_GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.DOZE -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.DOZE_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.APP_GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.RESOLUTION -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.RES_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.DARK -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.DARK_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.APP_GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.HOME -> listOf(Copy.MENU_REPORT to report)
@@ -422,18 +412,15 @@ internal fun HomeScreen(
             NavItem.AUTO_FLEX -> listOf(
                 Copy.MENU_GOAT_PANEL to { sheet = Sheet.GOAT_PANEL },
                 Copy.MENU_HELP to { sheet = Sheet.FLEX_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.APP_GUIDE },
                 Copy.MENU_REPORT to report
             )
             // 상태 표시줄 아이콘·비행기 모드 무선은 시스템 설정 권한(보안 설정 쓰기)으로 바꿔 같은 권한 설정 안내를 연다
             NavItem.STATUS_ICONS -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.ICONS_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.AIRPLANE -> listOf(
                 Copy.MENU_HELP to { sheet = Sheet.AIRPLANE_HELP },
-                Copy.MENU_GUIDE to { sheet = Sheet.GUIDE },
                 Copy.MENU_REPORT to report
             )
             NavItem.LAB_NOTE -> listOf(

@@ -217,7 +217,7 @@ fun LabIconsScreen(contentPadding: PaddingValues, permitted: Boolean, onGuide: (
                 StatusBarGlyph(slot, c.ink)
                 Spacer(Modifier.width(Space.IconText))
                 Box(Modifier.weight(1f)) {
-                    LiquidSwitchRow(stringResource(R.string.lab_status_icons_hide_slot, slot.label), slot.id, IconBlacklist.hidden(raw, slot), true) { hide ->
+                    LiquidSwitchRow(stringResource(R.string.lab_status_icons_hide_slot, slot.label), null, IconBlacklist.hidden(raw, slot), true) { hide ->
                         w.write(IconBlacklist.setting, IconBlacklist.edit(raw, slot, hide))
                     }
                 }

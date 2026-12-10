@@ -84,7 +84,7 @@ object AutoFlex {
     fun watchStuckBrightness(context: Context) {
         val app = context.applicationContext
         if (!prefs(app).getBoolean("dimmed", false)) return
-        Shizuku.addBinderReceivedListenerSticky { Thread { restoreBrightnessIfStuck(app) }.start() }
+        ShizukuAccess.onReady("AutoFlexBrightness") { restoreBrightnessIfStuck(app) }
     }
 
     fun restoreBrightnessIfStuck(context: Context) {
