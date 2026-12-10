@@ -87,7 +87,7 @@
     <string name="bloat_intro_body">Apps are disabled, not deleted. You can turn them back on anytime.</string>
     <string name="bloat_empty_title">No built-in apps to clean up</string>
     <string name="bloat_empty_body">None of the built-in apps GOAT cleans up are installed on this device.</string>
-    <string name="shizuku_failed">Couldn\'t change it. Check the Shizuku connection</string>
+    <string name="shizuku_failed">Couldn\'t change it. The connection may have dropped. Reconnect from the card on this screen</string>
     <string name="bloat_restore_all">Turn All Disabled Apps Back On</string>
     <string name="anim_intro_title">Faster animations</string>
     <string name="anim_intro_body">Changes the animation speed when opening and closing apps. Setting 0.5x makes things feel faster.</string>

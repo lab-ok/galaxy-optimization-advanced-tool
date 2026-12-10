@@ -88,7 +88,7 @@
     <string name="bloat_intro_body">삭제하지 않고 사용만 중지합니다. 언제든 다시 켤 수 있습니다.</string>
     <string name="bloat_empty_title">정리할 기본 앱이 없습니다</string>
     <string name="bloat_empty_body">GOAT가 정리하는 기본 앱이 이 기기에는 설치되어 있지 않습니다.</string>
-    <string name="shizuku_failed">변경하지 못했습니다. Shizuku 연결을 확인하세요</string>
+    <string name="shizuku_failed">변경하지 못했습니다. 연결이 끊겼을 수 있습니다. 이 화면의 연결 카드에서 다시 연결하세요</string>
     <string name="bloat_restore_all">중지한 앱 모두 다시 켜기</string>
     <string name="anim_intro_title">빠른 애니메이션</string>
     <string name="anim_intro_body">앱을 열고 닫을 때의 애니메이션 속도를 변경합니다. 0.5배로 설정하면 더 빠르게 느껴집니다.</string>

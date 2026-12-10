@@ -1,5 +1,8 @@
 package com.labok.goat.ui.liquid
 
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -31,7 +34,8 @@ fun LiquidToast(text: String) {
             launch { sy.animateTo(1f, Springs.water(reduce)) }
         }
     }
-    Box(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 18.dp), contentAlignment = Alignment.Center) {
+    // 화면 읽기(TalkBack)가 토스트 문구를 바로 읽도록 알림 영역으로 표시한다(시스템 토스트와 같게, 261211 접근성 점검)
+    Box(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 18.dp).semantics { liveRegion = LiveRegionMode.Polite }, contentAlignment = Alignment.Center) {
         Box(
             Modifier
                 .wrapContentWidth()

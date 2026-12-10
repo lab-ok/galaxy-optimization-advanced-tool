@@ -1,5 +1,6 @@
 package com.labok.goat.ui.about
 
+import java.util.Locale
 import com.labok.goat.ui.components.LiquidConfirmDialog
 import com.labok.goat.AppBuild
 import android.os.SystemClock
@@ -174,4 +175,14 @@ fun UpdateCard(manual: Boolean) {
 }
 
 /** 릴리스 노트에서 첫 번째 바뀐 점(제목·빈 줄·목록 기호를 뺀다). */
-private fun firstLine(notes: String): String = notes.lineSequence().map { it.trim().removePrefix("-").trim() }.firstOrNull { it.isNotEmpty() && !it.startsWith("#") } ?: ""
+/**
+ * 릴리스 노트의 첫 요약 줄. 노트는 1.57.1부터 「<sub>한국어 / English</sub>」 형식이라, 태그를 지우고 기기 언어 쪽 절반만 보인다
+ * (예전에는 「<sub>…/ …」가 그대로 보였다, 261211 접근성 점검).
+ */
+internal fun firstLine(notes: String, korean: Boolean = Locale.getDefault().language == "ko"): String {
+    val line = notes.lineSequence()
+        .map { it.replace(Regex("<[^>]+>"), "").trim().removePrefix("-").trim() }
+        .firstOrNull { it.isNotEmpty() && !it.startsWith("#") } ?: return ""
+    val parts = line.split(" / ")
+    return if (parts.size == 2) parts[if (korean) 0 else 1].trim() else line
+}

@@ -742,8 +742,12 @@ private fun BlobCard(item: NavItem, status: String, on: Boolean, order: Int, int
             }
             Spacer(Modifier.width(Space.IconText))
             Column(Modifier.weight(1f)) {
-                Text(item.label, fontWeight = FontWeight.SemiBold, color = c.ink, maxLines = 1, modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 1500))
-                Text(status, color = c.muted, style = MaterialTheme.typography.bodySmall, maxLines = 1, modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 1500))
+                // 글자를 크게 키웠거나 애니메이션을 끈 사람에게는 흐르는 글자 대신 두 줄로 접어 보인다(움직이는 글은 읽기 어렵다, 261211 접근성 점검)
+                val still = LocalDensity.current.fontScale >= 1.3f || LocalReduceMotion.current
+                val flow = if (still) Modifier else Modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 1500)
+                val lines = if (still) 2 else 1
+                Text(item.label, fontWeight = FontWeight.SemiBold, color = c.ink, maxLines = lines, overflow = TextOverflow.Ellipsis, modifier = flow)
+                Text(status, color = c.muted, style = MaterialTheme.typography.bodySmall, maxLines = lines, overflow = TextOverflow.Ellipsis, modifier = flow)
             }
         }
     }
@@ -757,3 +761,4 @@ private const val LEAVE_RESET_MS = 1000L
 
 /** 홈이 처음 보인 뒤 이 시간 안에 나타난 카드만 등장 애니메이션을 한다(ms). */
 private const val INTRO_MS = 1200L
+
