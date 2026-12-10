@@ -1,5 +1,6 @@
 package com.labok.goat
 
+import com.labok.goat.data.tweaks.PowerSaveKeepWorker
 import com.labok.goat.data.appsize.DensityShell
 import com.labok.goat.data.log.DiagnosticReport
 import com.labok.goat.ui.nav.NavItem
@@ -134,6 +135,7 @@ class App : Application() {
         runCatching {
             AnimationSpeed.seedIfMissing(this)
             AnimationKeepWorker.sync(this)
+            PowerSaveKeepWorker.sync(this)
         }
         // 기본값으로 풀린 사이 앱이 멈춰 있었으면(강제 종료 등) 바뀜 감지가 지나가 버리므로, 앱이 뜰 때 한 번 직접 확인한다(1.17.5 전수 점검)
         Thread { runCatching { AnimationSpeed.restoreIfReset(this) } }.start()

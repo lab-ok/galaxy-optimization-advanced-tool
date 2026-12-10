@@ -58,6 +58,16 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.60.4",
+        "2026-12-11",
+        "「절전 모드에서도 120Hz」가 풀리면 다시 켭니다(시험 버전).",
+        listOf("변경" to listOf("삼성 설정에서 CPU 70% 제한을 껐다 켜거나 업데이트로 60Hz 묶음이 다시 걸리면, GOAT가 알아채고 다시 풉니다. CPU 70% 제한 자체를 끈 경우는 그대로 둡니다.")),
+        en = En(
+            "Keep 120 Hz in Power saving now turns itself back on (test version).",
+            listOf("Changed" to listOf("If the 60 Hz cap comes back after toggling the 70% CPU limit in Samsung Settings or after an update, GOAT notices and lifts it again. If you turn the 70% CPU limit off, GOAT leaves it off."))
+        )
+    ),
+    Release(
         "GOAT 1.60.3",
         "2026-12-11",
         "Shizuku 없이도 GOAT가 스스로 권한을 얻을 수 있습니다(시험 버전).",

@@ -23,4 +23,13 @@ class PowerSaveRefreshTest {
     @Test fun offWithoutGoatChangeDoesNothing() {
         assertEquals(emptyList<String>(), PowerSaveRefresh.plan(u, false, false, "1,0"))
     }
+
+    @Test fun reappliesOnlyWhenCpuLimitStillOn() {
+        assertEquals(true, PowerSaveRefresh.reapplyTarget(u, true, "1,0"))
+        assertEquals(false, PowerSaveRefresh.reapplyTarget(u, true, "0,0"))
+        assertEquals(false, PowerSaveRefresh.reapplyTarget(u, true, "1,1"))
+        assertEquals(false, PowerSaveRefresh.reapplyTarget(u, false, "1,0"))
+        assertEquals(true, PowerSaveRefresh.reapplyTarget(b, true, "1"))
+        assertEquals(false, PowerSaveRefresh.reapplyTarget(b, true, "0"))
+    }
 }

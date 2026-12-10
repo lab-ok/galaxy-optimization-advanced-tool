@@ -2,6 +2,14 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.60.4 · 2026-12-11 (시험 / test)
+
+<sub>「절전 모드에서도 120Hz」가 풀리면 다시 켭니다(시험 버전). / Keep 120 Hz in Power saving now turns itself back on (test version).</sub>
+
+#### 변경 / Changed
+
+- <sub>삼성 설정에서 CPU 70% 제한을 껐다 켜거나 업데이트로 60Hz 묶음이 다시 걸리면, GOAT가 알아채고 다시 풉니다. CPU 70% 제한 자체를 끈 경우는 그대로 둡니다. / If the 60 Hz cap comes back after toggling the 70% CPU limit in Samsung Settings or after an update, GOAT notices and lifts it again. If you turn the 70% CPU limit off, GOAT leaves it off.</sub>
+
 ### GOAT 1.60.3 · 2026-12-11 (시험 / test)
 
 <sub>Shizuku 없이도 GOAT가 스스로 권한을 얻을 수 있습니다(시험 버전). / GOAT can now get its permissions without Shizuku (test version).</sub>

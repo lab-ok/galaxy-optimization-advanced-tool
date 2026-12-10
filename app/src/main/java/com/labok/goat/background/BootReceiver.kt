@@ -1,5 +1,6 @@
 package com.labok.goat.background
 
+import com.labok.goat.data.tweaks.PowerSaveKeepWorker
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -81,6 +82,7 @@ class BootReceiver : BroadcastReceiver() {
                 FoldWatchService.syncWithSettings(context)
                 DensityWatchWorker.sync(context)
                 AnimationKeepWorker.sync(context)
+                PowerSaveKeepWorker.sync(context)
             }
         }
     }

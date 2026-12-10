@@ -60,6 +60,9 @@ object PowerSaveRefresh {
         val now = get(context, item.key)
         val ok = r?.ok == true && if (on) now == item.onValue else now == original
         if (!on && ok) p.edit().remove(savedFlag).remove(item.key).apply()
+        // 사용자가 켜 둔 상태를 기억해, 삼성 쪽에서 풀리면 다시 건다([PowerSaveKeepWorker])
+        if (ok) p.edit().putBoolean(wantKey(item), on).apply()
+        PowerSaveKeepWorker.sync(context)
         log.add(
             "PowerSaveRefresh: ${item.name} ${if (on) "on" else "off"} -> $now" + when {
                 r == null -> " failed (Shizuku not connected)"
@@ -68,6 +71,33 @@ object PowerSaveRefresh {
             }
         )
         return ok
+    }
+
+
+    private fun wantKey(item: Item) = "want_${item.key}"
+
+    /** 켜 둔 항목이 하나라도 있는지(유지 감지가 필요한지). */
+    fun keepNeeded(context: Context) = Item.entries.any { prefs(context).getBoolean(wantKey(it), false) }
+
+    /**
+     * 풀렸으면 다시 걸 값(시험할 수 있게 뗀 판단). 켜 둔 항목만, 지금 값이 다를 때만.
+     * 60Hz 풀기는 CPU 70% 제한이 아직 켜져 있을 때(값이 「1,」로 시작)만 다시 건다 — 사용자가 70% 제한 자체를 끈 것이면 그 선택을 따른다.
+     */
+    fun reapplyTarget(item: Item, want: Boolean, now: String?): Boolean = when {
+        !want || now == item.onValue -> false
+        item == Item.UNLOCK_120 -> now?.startsWith("1,") == true
+        else -> true
+    }
+
+    /** 켜 둔 설정이 삼성 쪽에서 풀렸으면 다시 건다(작업 스레드, Shizuku·GOAT 도우미가 없으면 넘어간다). */
+    fun restoreIfReset(context: Context) {
+        if (!ShizukuAccess.available()) return
+        Item.entries.forEach { item ->
+            if (reapplyTarget(item, prefs(context).getBoolean(wantKey(item), false), get(context, item.key))) {
+                LogRepository.from(context).add("PowerSaveRefresh: ${item.name} was reset by the system, re-applying")
+                set(context, item, true)
+            }
+        }
     }
 
     private fun isSamsung() = Build.MANUFACTURER.equals("samsung", ignoreCase = true)
