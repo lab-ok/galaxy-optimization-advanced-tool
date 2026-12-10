@@ -10,6 +10,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // libadb-android(폰 안 무선 디버깅 페어링·연결, GPL-3.0-or-later OR Apache-2.0)와 spake2-java만 JitPack에서 받는다
+        maven("https://jitpack.io") { content { includeGroupByRegex("com\\.github\\.MuntashirAkon.*") } }
     }
 }
 rootProject.name = "GOAT"

@@ -58,6 +58,24 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.60.3",
+        "2026-12-11",
+        "Shizuku 없이도 GOAT가 스스로 권한을 얻을 수 있습니다(시험 버전).",
+        listOf("추가" to listOf(
+            "「Shizuku 연결이 필요합니다」 카드에 「Shizuku 없이 연결」이 생겼습니다. 무선 디버깅의 페어링 코드를 알림에 한 번 입력하면 GOAT가 직접 셸 권한 도우미를 띄웁니다.",
+            "재부팅 뒤에도 GOAT가 무선 디버깅을 켜고 다시 연결합니다(Android 13 이상).",
+            "PC로 띄운 GOAT 셸 도우미가 Shizuku가 하던 일을 모두 대신하고, 폰을 다시 켜기 전까지 계속 켜져 있습니다."
+        )),
+        en = En(
+            "GOAT can now get its permissions without Shizuku (test version).",
+            listOf("Added" to listOf(
+                "The Shizuku connection card now has Connect without Shizuku. Enter the wireless debugging pairing code once in the notification, and GOAT starts its own shell helper.",
+                "After a reboot, GOAT turns wireless debugging back on and reconnects (Android 13 and later).",
+                "The GOAT shell helper started from a PC now does everything Shizuku did, and keeps running until you restart the phone."
+            ))
+        )
+    ),
+    Release(
         "GOAT 1.60.2",
         "2026-12-11",
         "앱별 배율에 「태블릿 화면으로 보기」가 생겼습니다(시험 버전).",

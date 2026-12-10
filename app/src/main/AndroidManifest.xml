@@ -190,6 +190,15 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Re-applies the user's display density when the foldable switches screens" />
         </service>
+        <!-- GOAT 자체 연결(Shizuku 없이): 무선 디버깅 페어링 코드를 알림으로 받아 셸 도우미를 띄운다 -->
+        <service
+            android:name=".background.PairingService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Receives the wireless debugging pairing code the user types into the notification to start the app's own shell helper" />
+        </service>
         <!-- Shizuku가 GOAT에 셸 권한 바인더를 건네는 통로(PC 없이 WRITE_SECURE_SETTINGS 받기) -->
         <!-- 앱 안 업데이트: 시스템 설치 결과(사용자 확인 필요·실패)를 받는다 -->
         <receiver

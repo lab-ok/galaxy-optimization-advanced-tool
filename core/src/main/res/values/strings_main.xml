@@ -442,4 +442,13 @@
     <string name="appsize_tablet_desc_fmt">Opens this app with the wide two-pane layout on this screen (%1$d dpi).</string>
     <string name="appsize_manual_show">Choose size manually</string>
     <string name="appsize_manual_hide">Hide manual sizes</string>
+    <string name="goat_pair_channel">GOAT connection</string>
+    <string name="goat_pair_title">Connect GOAT without Shizuku</string>
+    <string name="goat_pair_text">Open Developer options → Wireless debugging → Pair device with pairing code, then enter the 6-digit code here.</string>
+    <string name="goat_pair_input_label">Enter pairing code</string>
+    <string name="goat_pair_input_hint">6-digit code</string>
+    <string name="goat_pair_working">Connecting</string>
+    <string name="goat_pair_done">GOAT is connected. You can use it without Shizuku.</string>
+    <string name="goat_pair_failed">Couldn\'t connect. Check the code and try again.</string>
+    <string name="goat_connect_without_shizuku">Connect without Shizuku</string>
 </resources>

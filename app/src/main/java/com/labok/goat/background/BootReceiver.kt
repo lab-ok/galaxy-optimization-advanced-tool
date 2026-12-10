@@ -3,6 +3,8 @@ package com.labok.goat.background
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import com.labok.goat.data.shell.GoatAdb
+import android.os.Build
 import android.os.UserManager
 import com.labok.goat.data.appsize.AppDensityNotifier
 import com.labok.goat.data.lab.AutoFlex
@@ -34,6 +36,17 @@ class BootReceiver : BroadcastReceiver() {
             ShakeRotate.start(context)
             // 자동 플렉스(폴드8)도 같은 상주 서비스에서 돈다
             if (PowerRotate.enabled(context) || AutoFlex.engineNeeded(context) || com.labok.goat.data.lab.VoiceRedirect.enabled(context)) GoatService.sync(context)
+        }
+        // GOAT 자체 연결(Shizuku 없이): 페어링해 둔 폰이면 부팅 뒤 무선 디버깅을 켜고 셸 도우미를 다시 띄운다(Android 13+, Shizuku와 같은 길)
+        if (action == Intent.ACTION_BOOT_COMPLETED && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && GoatAdb.paired(context)) {
+            val pending = goAsync()
+            Thread {
+                try {
+                    GoatAdb.startHelper(context, timeoutMs = 9_000)
+                } finally {
+                    pending.finish()
+                }
+            }.start()
         }
         // 해상도 낮추기: 확인하지 않은 채 재부팅됐으면 잠금을 풀기 전에도 원래 해상도로 되돌린다(기록은 기기 보호 저장소)
         Resolution.revertIfPending(context, "확인 전 재부팅", force = true)

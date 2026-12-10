@@ -34,6 +34,10 @@ dependencies {
     api(libs.androidx.compose.ui)
     api(libs.kotlinx.coroutines.core)
     api(libs.shizuku.api)
+    // 폰 안 무선 디버깅으로 GOAT 셸 도우미를 띄운다(Shizuku 없이, 261211). TLS는 플랫폼 Conscrypt를 숨은 API로 쓴다(hiddenapibypass는 아래에 이미 있음).
+    implementation(libs.libadb)
+    // 페어링용 자체 서명 인증서를 만든다(libadb가 쓰는 bcprov와 같은 판)
+    implementation(libs.bcpkix)
     // 기능 모듈들이 함께 쓰는 Android 라이브러리(화면 상태·액티비티·예약 작업·접힘 감지·블러)
     api(libs.androidx.lifecycle.runtime.compose)
     api(libs.androidx.lifecycle.viewmodel.compose)

@@ -1,5 +1,14 @@
 package com.labok.goat.ui.components
 
+import com.labok.goat.data.shell.GoatConnect
+import com.labok.goat.core.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.rememberLauncherForActivityResult
+import android.os.Build
+import android.content.pm.PackageManager
+import android.Manifest
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,12 +35,6 @@ import com.labok.goat.ui.text.Copy
  * 화면마다 따로 그리던 카드·대화창을 하나로 모은 표준(261129 UX 레퍼런스화, 실험실 UX 레퍼런스에 견본).
  */
 
-/** 제목 + 설명 + 주 단추 하나로 된 할 일 카드. Shizuku 연결·권한 준비처럼 기능을 쓰기 전 해야 할 일을 알린다. */
-@Composable
-fun ActionCard(title: String, body: String, button: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    GlassCard(modifier) { ActionContent(title, body, button, onClick) }
-}
-
 /** 할 일 카드의 내용(제목·설명·주 단추). 한 카드에 할 일이 둘 이상이면 이것을 차례로 놓는다(사이 간격 Gap.Section). */
 @Composable
 fun ActionContent(title: String, body: String, button: String, onClick: () -> Unit) {
@@ -48,8 +51,18 @@ fun NeedSetupContent(onGuide: () -> Unit) = ActionContent(Copy.STATUS_NEED_SETUP
 
 /** Shizuku가 연결되지 않아 기능을 쓸 수 없을 때(기능 화면 7곳 공통). */
 @Composable
-fun NeedShizukuCard(onConnect: () -> Unit, modifier: Modifier = Modifier) =
-    ActionCard(Copy.NEED_SHIZUKU_TITLE, Copy.NEED_SHIZUKU_BODY, Copy.SHIZUKU_CONNECT, onConnect, modifier)
+fun NeedShizukuCard(onConnect: () -> Unit, modifier: Modifier = Modifier) = GlassCard(modifier) {
+    ActionContent(Copy.NEED_SHIZUKU_TITLE, Copy.NEED_SHIZUKU_BODY, Copy.SHIZUKU_CONNECT, onConnect)
+    // Shizuku 앱 없이 GOAT가 무선 디버깅으로 스스로 셸 권한을 얻는 길. 알림 권한이 있어야 페어링 코드를 받는다.
+    val context = LocalContext.current
+    val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { GoatConnect.begin(context) }
+    Spacer(Modifier.height(Gap.Item))
+    LiquidButton(stringResource(R.string.goat_connect_without_shizuku), primary = false, modifier = Modifier.fillMaxWidth(), onClick = {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) notify.launch(Manifest.permission.POST_NOTIFICATIONS) else GoatConnect.begin(context)
+    })
+}
 
 /** 시스템 설정 권한이 없어 준비가 필요할 때(기능 화면 6곳 공통). */
 @Composable

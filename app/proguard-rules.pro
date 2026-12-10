@@ -25,3 +25,11 @@
 
 # 그 밖의 리플렉션 대상(IWindowManager·IActivityTaskManager·ServiceManager 등)은 모두 프레임워크 클래스라 축소 대상이 아니다.
 # hiddenapibypass·WorkManager·androidx.window·Shizuku provider는 AAR에 든 소비자 규칙을 쓴다.
+
+# GOAT 자체 연결(Shizuku 없이, 261211): libadb-android가 플랫폼 Conscrypt·자체 클래스를 리플렉션으로 찾는다. spake2-java는 페어링 암호 계산.
+-keep class io.github.muntashirakon.adb.** { *; }
+-keep class io.github.muntashirakon.crypto.** { *; }
+-dontwarn io.github.muntashirakon.**
+-dontwarn org.bouncycastle.**
+-dontwarn com.android.org.conscrypt.**
+-dontwarn org.conscrypt.**
