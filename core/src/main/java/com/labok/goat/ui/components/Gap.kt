@@ -1,10 +1,11 @@
 package com.labok.goat.ui.components
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.dp
+import com.labok.goat.ui.liquid.CapsuleShape
 import com.labok.goat.ui.liquid.LiquidShape
 
 /**
@@ -122,8 +123,8 @@ object Radius {
     val Row = 6.dp
 }
 
-/** 알약 모양(배지·태그·칭호·버튼·막대). */
-val PillShape = RoundedCornerShape(50)
+/** 알약 모양(배지·태그·칭호·버튼·막대). 큰 가로 알약은 양 끝이 클로소이드로 이어지는 부드러운 알약(원본 웹 UI 2.35). */
+val PillShape: Shape = CapsuleShape
 
 /** 아이콘 칸 크기 표준. */
 object Tile {

@@ -58,6 +58,42 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.60.0",
+        "2026-12-10",
+        "알약 모양과 알림·확인 창을 다듬고, 1.59 시험 버전의 개선을 정식으로 냈습니다.",
+        listOf(
+            "변경" to listOf(
+                "버튼·칩·배지 같은 알약 모양의 양 끝을 곧은 변과 끊김 없이 이어지는 부드러운 곡선으로 바꿨습니다.",
+                "불러오는 중 안내 글 끝의 「…」를 뺐습니다.",
+                "긴 알림 글은 자르지 않고 줄을 바꿔 끝까지 보입니다.",
+                "확인 창에서 확인을 빠르게 두 번 눌러도 한 번만 실행됩니다.",
+                "전원 버튼 세 번 회전을 「제스처바로 회전 고정」(하단 제스처 바 3회 터치)으로 바꿨습니다. Shizuku 없이 「다른 앱 위에 표시」와 「시스템 설정 변경」 권한만으로 동작합니다(Arc-Jung 님 기여).",
+                "갤럭시 Z 플립에서 「고급 화면 배율」에 커버 화면 DPI 설정이 생겼습니다.",
+                "진단 파일에 앱별 화면 배율 지원 여부와 바꾼 앱 목록을 넣었습니다."
+            ),
+            "고침" to listOf(
+                "자주 쓰는 기능 타일의 테두리 모서리가 찌그러져 보이던 문제와, 넓은 화면에서도 타일이 한 줄로만 놓이던 문제를 고쳤습니다."
+            )
+        ),
+        en = En(
+            "Refined pill shapes, notices and confirm dialogs, and released the 1.59 test improvements.",
+            listOf(
+                "Changed" to listOf(
+                    "Pill shapes such as buttons, chips and badges now have smooth ends that flow from the straight edges without a break.",
+                    "Removed the trailing \"…\" from loading messages.",
+                    "Long notices now wrap to show the whole message instead of being cut off.",
+                    "Tapping Confirm twice quickly in a dialog now runs the action only once.",
+                    "Replaced the power-button triple press with Gesture Bar Rotation Lock (triple-tap the gesture bar). It works without Shizuku, using only Display over other apps and Modify system settings (contributed by Arc-Jung).",
+                    "On Galaxy Z Flip, Advanced Display Scale now has a Cover Screen DPI setting.",
+                    "The diagnostic file now includes per-app scale support and the list of changed apps."
+                ),
+                "Fixed" to listOf(
+                    "Fixed squashed border corners on Favorites tiles and tiles staying in a single column on wide screens."
+                )
+            )
+        )
+    ),
+    Release(
         "GOAT 1.59.4",
         "2026-11-30",
         "플립 커버 화면 DPI를 바꿀 수 있습니다(시험 버전).",

@@ -178,7 +178,7 @@
     <string name="rotate_calibrate_ok">확인</string>
     <string name="rotate_calibrate_result_fmt">민감도를 %1$d%2$s 맞췄습니다</string>
     <string name="rotate_calibrate_retry">다시 시도</string>
-    <string name="rotate_calibrate_shaking">흔드는 중…</string>
+    <string name="rotate_calibrate_shaking">흔드는 중</string>
     <string name="rotate_calibrate_start">시작</string>
     <string name="rotate_calibrate_start_hint_fmt">[시작]을 누르고 %1$d초 동안 평소처럼 흔드세요.</string>
     <string name="rotate_shake_help_app_orientation_body">동영상 전체 화면처럼 앱이 화면 방향을 지정하면 그 방향을 따릅니다. 해당 앱을 닫으면 잠가 둔 방향으로 돌아갑니다.</string>

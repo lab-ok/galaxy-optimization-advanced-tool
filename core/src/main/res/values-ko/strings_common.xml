@@ -75,7 +75,7 @@
     <string name="app_size_home_hint">숫자가 작을수록 작게 표시됩니다. 변경하면 홈 화면이 잠시 다시 시작됩니다.</string>
     <string name="feature_animation">애니메이션 속도</string>
     <string name="feature_app_cleanup">기본 앱 정리</string>
-    <string name="bloat_loading">기본 앱을 확인하는 중…</string>
+    <string name="bloat_loading">기본 앱을 확인하는 중</string>
     <string name="menu_section_screen">화면 크기</string>
     <string name="menu_section_system">배터리·성능</string>
     <string name="menu_section_fold">폴더블</string>
@@ -341,7 +341,7 @@
     <string name="update_to_stable_body">실험실을 숨기고 이후에는 안정 버전만 받습니다. 현재 버전은 다음 안정 버전 출시 때 교체됩니다.</string>
     <string name="update_to_stable_ok">돌아가기</string>
     <string name="update_to_stable_done">실험실을 숨겼습니다. 다음 안정 버전부터 받습니다.</string>
-    <string name="update_checking">새 버전 확인 중…</string>
+    <string name="update_checking">새 버전 확인 중</string>
     <string name="update_now">지금 업데이트</string>
     <string name="update_downloading">다운로드 중</string>
     <string name="update_installing">설치 중… 완료되면 GOAT가 다시 시작됩니다</string>

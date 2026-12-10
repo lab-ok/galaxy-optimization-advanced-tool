@@ -131,7 +131,7 @@
     <string name="appsize_help_what_title">기능 설명</string>
     <string name="appsize_helper_not_connected">셸 도우미가 연결되어 있지 않습니다</string>
     <string name="appsize_helper_rejected">셸 도우미가 요청을 거절했습니다</string>
-    <string name="appsize_loading_apps">앱 목록을 불러오는 중…</string>
+    <string name="appsize_loading_apps">앱 목록을 불러오는 중</string>
     <string name="appsize_no_match">일치하는 앱이 없습니다.</string>
     <string name="appsize_notif_channel">앱별 배율 조절</string>
     <string name="appsize_notif_flex_on">플렉스 모드 켜짐</string>
@@ -141,10 +141,10 @@
     <string name="appsize_notif_smaller">작게</string>
     <string name="appsize_notif_unknown">배율 확인 불가</string>
     <string name="appsize_reset_count_fmt">배율을 바꾼 앱 %1$d개</string>
-    <string name="appsize_reset_counting">배율을 바꾼 앱을 확인하는 중…</string>
+    <string name="appsize_reset_counting">배율을 바꾼 앱을 확인하는 중</string>
     <string name="appsize_reset_done_fmt">앱 %1$d개를 기본 배율로 되돌렸습니다</string>
     <string name="appsize_reset_not_ready">Shizuku가 연결되지 않아 되돌릴 수 없습니다.</string>
-    <string name="appsize_reset_running">되돌리는 중…</string>
+    <string name="appsize_reset_running">되돌리는 중</string>
     <string name="appsize_search_hint">앱 이름 검색</string>
     <string name="appsize_sort_name">모든 앱(이름 순)</string>
     <string name="appsize_sort_recent">최근 사용 순</string>

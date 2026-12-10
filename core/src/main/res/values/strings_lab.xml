@@ -52,7 +52,7 @@
     <string name="lab_battery_forecast_title">At your current usage</string>
     <string name="lab_battery_history_failed">Couldn\'t load battery history.</string>
     <string name="lab_battery_history_graph_desc">Battery usage by hour graph</string>
-    <string name="lab_battery_history_loading">Loading battery history…</string>
+    <string name="lab_battery_history_loading">Loading battery history</string>
     <string name="lab_battery_history_too_short">Not enough battery history yet. Check again after using your phone for a while.</string>
     <string name="lab_battery_label">Battery</string>
     <string name="lab_battery_legend_charged">Charging period</string>
@@ -74,7 +74,7 @@
     <string name="lab_battery_show_top">Show Top %1$d</string>
     <string name="lab_battery_since_summary">Since %1$s · On battery %2$s</string>
     <string name="lab_battery_stats_failed">Couldn\'t load battery stats.</string>
-    <string name="lab_battery_stats_loading">Loading battery stats…</string>
+    <string name="lab_battery_stats_loading">Loading battery stats</string>
     <string name="lab_battery_status_charging">Charging</string>
     <string name="lab_battery_status_charging_plug">Charging · %1$s</string>
     <string name="lab_battery_status_unknown">Couldn\'t read battery status.</string>
@@ -112,7 +112,7 @@
     <string name="lab_duration_minutes">%1$d min</string>
     <string name="lab_duration_under_minute">Under 1 min</string>
     <string name="lab_flex_apps_empty_mode">No apps set to \'%1$s\'.</string>
-    <string name="lab_flex_apps_loading">Loading apps…</string>
+    <string name="lab_flex_apps_loading">Loading apps</string>
     <string name="lab_flex_apps_not_found">No results.</string>
     <string name="lab_flex_apps_search">Search apps</string>
     <string name="lab_flex_gauge_active">Flex mode</string>
@@ -259,7 +259,7 @@
     <string name="lab_status_icons_hide_slot">Hide %1$s</string>
     <string name="lab_transcript_close">Close</string>
     <string name="lab_transcript_empty">No text received. In your voice recorder app, tap Share → Text file.</string>
-    <string name="lab_transcript_loading">Reading transcript…</string>
+    <string name="lab_transcript_loading">Reading transcript</string>
     <string name="lab_transcript_location">Saved to: Download/GOAT/전사문</string>
     <string name="lab_transcript_no_speakers">No speaker labels found. Saving the text as received.</string>
     <string name="lab_transcript_pick_me">Pick the speaker who is you. That speaker is saved as \'Me\' and all others as \'Other\'.</string>

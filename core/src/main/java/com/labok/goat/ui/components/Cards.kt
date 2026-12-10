@@ -8,6 +8,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import com.labok.goat.ui.liquid.GlassCard
@@ -53,7 +57,7 @@ fun NeedSetupCard(onGuide: () -> Unit, modifier: Modifier = Modifier) = GlassCar
 
 /**
  * 확인 대화창(원본 웹 UI danger_confirm의 가벼운 판): 제목·설명 아래 [취소] [확인] 리퀴드 단추.
- * 되돌리기 어려운 동작이면 [danger]로 확인 단추를 빨간색으로. 모서리는 카드 반경(초타원).
+ * 되돌리기 어려운 동작이면 [danger]로 확인 단추를 빨간색으로. 모서리는 카드 반경(초타원). 확인은 한 번만 받는다.
  */
 @Composable
 fun LiquidConfirmDialog(
@@ -66,6 +70,8 @@ fun LiquidConfirmDialog(
     cancel: String = Copy.CANCEL
 ) {
     val c = LocalLiquid.current
+    // 확인을 한 번 누르면 창이 닫힐 때까지 다시 받지 않는다(빠른 두 번 누름에 동작이 두 번 나가지 않게, 원본 웹 UI danger_confirm busy)
+    var sent by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
         shape = SmoothShape(LiquidShape.card),
@@ -75,7 +81,7 @@ fun LiquidConfirmDialog(
         confirmButton = {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.Between)) {
                 LiquidButton(cancel, onClick = onDismiss, primary = false, modifier = Modifier.weight(1f))
-                LiquidButton(confirm, onClick = onConfirm, danger = danger, modifier = Modifier.weight(1f))
+                LiquidButton(confirm, onClick = { if (!sent) { sent = true; onConfirm() } }, danger = danger, modifier = Modifier.weight(1f))
             }
         }
     )

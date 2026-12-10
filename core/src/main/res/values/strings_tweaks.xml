@@ -178,7 +178,7 @@
     <string name="rotate_calibrate_ok">OK</string>
     <string name="rotate_calibrate_result_fmt">Sensitivity set to %1$d%2$s</string>
     <string name="rotate_calibrate_retry">Try Again</string>
-    <string name="rotate_calibrate_shaking">Shaking…</string>
+    <string name="rotate_calibrate_shaking">Shaking</string>
     <string name="rotate_calibrate_start">Start</string>
     <string name="rotate_calibrate_start_hint_fmt">Tap [Start] and shake as usual for %1$d s.</string>
     <string name="rotate_shake_help_app_orientation_body">When an app sets the screen orientation, like full-screen video, the screen follows it. When you close that app, it returns to your locked orientation.</string>

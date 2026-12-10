@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -19,7 +18,7 @@ import com.labok.goat.ui.liquid.Text
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
-/** 액체 토스트(원본 toast): 아래에서 방울처럼 솟아 출렁이며 나타나는 잉크색 알약. */
+/** 액체 토스트(원본 toast): 아래에서 방울처럼 솟아 출렁이며 나타나는 잉크색 알약. 긴 글은 자르지 않고 줄을 바꿔 끝까지 보인다(원본 웹 UI 다음 판). */
 @Composable
 fun LiquidToast(text: String) {
     val c = LocalLiquid.current
@@ -32,7 +31,7 @@ fun LiquidToast(text: String) {
             launch { sy.animateTo(1f, Springs.water(reduce)) }
         }
     }
-    Box(Modifier.fillMaxWidth().padding(bottom = 18.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 18.dp), contentAlignment = Alignment.Center) {
         Box(
             Modifier
                 .wrapContentWidth()
@@ -40,7 +39,7 @@ fun LiquidToast(text: String) {
                     scaleX = sx.value
                     scaleY = sy.value
                 }
-                .background(c.ink, RoundedCornerShape(50))
+                .background(c.ink, SmoothShape(22.dp))
                 .padding(horizontal = 20.dp, vertical = 12.dp)
         ) {
             Text(text, color = c.onInk, fontWeight = FontWeight.SemiBold)

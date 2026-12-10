@@ -116,6 +116,7 @@ import com.labok.goat.ui.about.UpdateCard
 import com.labok.goat.ui.about.worthShowing
 import com.labok.goat.ui.components.Gap
 import com.labok.goat.ui.components.Inset
+import com.labok.goat.ui.components.PillShape
 import com.labok.goat.ui.components.Radius
 import com.labok.goat.ui.components.Space
 import com.labok.goat.ui.components.Tile
@@ -620,9 +621,9 @@ private fun StatusPill(label: String, on: Boolean, onClick: () -> Unit = {}) {
     val k by animateFloatAsState(if (on) 1f else 0f, Springs.pop(reduce), label = "pill")
     Row(
         Modifier
-            .clip(CircleShape)
+            .clip(PillShape)
             .then(if (on) Modifier else Modifier.clickable(onClick = onClick))
-            .border(1.dp, if (c.dark) c.muted.copy(alpha = 0.5f) else c.line, CircleShape)
+            .border(1.dp, if (c.dark) c.muted.copy(alpha = 0.5f) else c.line, PillShape)
             .padding(Inset.Pill),
         verticalAlignment = Alignment.CenterVertically
     ) {

@@ -52,7 +52,7 @@
     <string name="lab_battery_forecast_title">지금처럼 사용하면</string>
     <string name="lab_battery_history_failed">배터리 기록을 불러오지 못했습니다.</string>
     <string name="lab_battery_history_graph_desc">시간대별 배터리 사용량 그래프</string>
-    <string name="lab_battery_history_loading">배터리 기록을 불러오는 중…</string>
+    <string name="lab_battery_history_loading">배터리 기록을 불러오는 중</string>
     <string name="lab_battery_history_too_short">배터리 기록이 아직 충분하지 않습니다. 잠시 사용한 뒤 다시 확인하세요.</string>
     <string name="lab_battery_label">배터리</string>
     <string name="lab_battery_legend_charged">충전 시간대</string>
@@ -74,7 +74,7 @@
     <string name="lab_battery_show_top">상위 %1$d개만 보기</string>
     <string name="lab_battery_since_summary">%1$s부터 · 배터리 사용 %2$s</string>
     <string name="lab_battery_stats_failed">배터리 통계를 불러오지 못했습니다.</string>
-    <string name="lab_battery_stats_loading">배터리 통계를 불러오는 중…</string>
+    <string name="lab_battery_stats_loading">배터리 통계를 불러오는 중</string>
     <string name="lab_battery_status_charging">충전 중</string>
     <string name="lab_battery_status_charging_plug">충전 중 · %1$s</string>
     <string name="lab_battery_status_unknown">배터리 상태를 확인하지 못했습니다.</string>
@@ -112,7 +112,7 @@
     <string name="lab_duration_minutes">%1$d분</string>
     <string name="lab_duration_under_minute">1분 미만</string>
     <string name="lab_flex_apps_empty_mode">\'%1$s\'에 해당하는 앱이 없습니다.</string>
-    <string name="lab_flex_apps_loading">앱 목록을 불러오는 중…</string>
+    <string name="lab_flex_apps_loading">앱 목록을 불러오는 중</string>
     <string name="lab_flex_apps_not_found">검색 결과가 없습니다.</string>
     <string name="lab_flex_apps_search">앱 이름 검색</string>
     <string name="lab_flex_gauge_active">플렉스 모드</string>
@@ -259,7 +259,7 @@
     <string name="lab_status_icons_hide_slot">%1$s 숨기기</string>
     <string name="lab_transcript_close">닫기</string>
     <string name="lab_transcript_empty">받은 텍스트가 없습니다. 음성 녹음 앱에서 공유 → 텍스트 파일로 보내세요.</string>
-    <string name="lab_transcript_loading">전사문을 읽는 중…</string>
+    <string name="lab_transcript_loading">전사문을 읽는 중</string>
     <string name="lab_transcript_location">저장 위치: Download/GOAT/전사문</string>
     <string name="lab_transcript_no_speakers">화자 표시를 찾지 못했습니다. 받은 텍스트를 그대로 저장합니다.</string>
     <string name="lab_transcript_pick_me">본인에 해당하는 화자를 선택하세요. 선택한 화자는 \'나\', 나머지 화자는 모두 \'상대\'로 바꿔 저장합니다.</string>

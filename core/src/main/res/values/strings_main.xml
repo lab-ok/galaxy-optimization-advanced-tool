@@ -131,7 +131,7 @@
     <string name="appsize_help_what_title">What it does</string>
     <string name="appsize_helper_not_connected">Shell helper isn\'t connected</string>
     <string name="appsize_helper_rejected">Shell helper rejected the request</string>
-    <string name="appsize_loading_apps">Loading apps…</string>
+    <string name="appsize_loading_apps">Loading apps</string>
     <string name="appsize_no_match">No matching apps.</string>
     <string name="appsize_notif_channel">Per-app scaling</string>
     <string name="appsize_notif_flex_on">Flex mode on</string>
@@ -141,10 +141,10 @@
     <string name="appsize_notif_smaller">Smaller</string>
     <string name="appsize_notif_unknown">Scale unknown</string>
     <string name="appsize_reset_count_fmt">%1$d apps with custom scale</string>
-    <string name="appsize_reset_counting">Checking apps with custom scale…</string>
+    <string name="appsize_reset_counting">Checking apps with custom scale</string>
     <string name="appsize_reset_done_fmt">Reset %1$d apps to default scale</string>
     <string name="appsize_reset_not_ready">Can\'t reset because Shizuku isn\'t connected.</string>
-    <string name="appsize_reset_running">Resetting…</string>
+    <string name="appsize_reset_running">Resetting</string>
     <string name="appsize_search_hint">Search apps</string>
     <string name="appsize_sort_name">All apps (by name)</string>
     <string name="appsize_sort_recent">Recently used</string>

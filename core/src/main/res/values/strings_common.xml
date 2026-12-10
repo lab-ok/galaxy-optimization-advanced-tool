@@ -74,7 +74,7 @@
     <string name="app_size_home_hint">Lower numbers look smaller. Changing it briefly restarts the Home screen.</string>
     <string name="feature_animation">Animation Speed</string>
     <string name="feature_app_cleanup">Built-in App Cleanup</string>
-    <string name="bloat_loading">Checking built-in apps…</string>
+    <string name="bloat_loading">Checking built-in apps</string>
     <string name="menu_section_screen">Screen Size</string>
     <string name="menu_section_system">Battery &amp; Performance</string>
     <string name="menu_section_fold">Foldable</string>
@@ -340,7 +340,7 @@
     <string name="update_to_stable_body">Hides Lab and gets only stable versions from now on. Your current version is replaced when the next stable version is released.</string>
     <string name="update_to_stable_ok">Go Back</string>
     <string name="update_to_stable_done">Lab hidden. You\'ll get the next stable version onward.</string>
-    <string name="update_checking">Checking for new version…</string>
+    <string name="update_checking">Checking for new version</string>
     <string name="update_now">Update Now</string>
     <string name="update_downloading">Downloading</string>
     <string name="update_installing">Installing… GOAT will restart when done</string>
