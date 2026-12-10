@@ -1,0 +1,76 @@
+package com.labok.goat.data.tweaks
+
+import android.content.Context
+import android.os.Build
+import android.provider.Settings
+import com.labok.goat.data.log.LogRepository
+import com.labok.goat.data.shizuku.ShizukuAccess
+
+/**
+ * 절전 모드 다듬기(삼성): 절전 모드의 「CPU 속도를 70%로 제한」을 켜면 화면도 60Hz로 묶이는데, 이 묶음만 풀고
+ * 절전 중 막히는 백그라운드 네트워크도 허용한다. 갤럭시 갤러리 정보글의 두 명령과 같다.
+ * - [PERF] `restricted_device_performance`: 「1,1」이면 CPU 70% 제한은 그대로, 60Hz 묶음은 풀림(글 작성자 설명, 실기 미확인).
+ * - [BG] `low_power_back_data_off`: 0이면 절전 중에도 백그라운드 데이터 허용.
+ * 둘 다 Global 숨은 설정이라 [RefreshRate]처럼 Shizuku 셸로 쓰고, 처음 바꾸기 전 값을 남겨 끄면 그대로 되돌린다(없던 키는 지운다).
+ * 삼성 설정에서 「CPU 속도를 70%로 제한」을 껐다 켜면 60Hz 묶음이 다시 켜진다(글 작성자 설명) — 화면이 다시 읽어 꺼짐으로 보인다.
+ */
+object PowerSaveRefresh {
+    const val PERF = "restricted_device_performance"
+    const val BG = "low_power_back_data_off"
+    const val UNLOCKED = "1,1"
+    private const val PREF = "power_save_refresh"
+    private val lock = Any()
+
+    enum class Item(val key: String, val onValue: String) { UNLOCK_120(PERF, UNLOCKED), BACKGROUND_DATA(BG, "0") }
+
+    /** 삼성이고 절전 성능 키가 있는 기기에서만 보인다(키가 없으면 이 펌웨어는 다른 방식이다). */
+    fun supported(context: Context) = isSamsung() && get(context, PERF) != null
+
+    fun isOn(context: Context, item: Item) = get(context, item.key) == item.onValue
+
+    fun get(context: Context, key: String): String? = runCatching { Settings.Global.getString(context.contentResolver, key) }.getOrNull()
+
+    /**
+     * [item]을 [on]으로 만들 셸 명령(시험할 수 있게 떼어 둔 판단). 끌 때는 [original](처음 값, 키가 없었으면 null)로 되돌린다.
+     * [wasSaved]가 false면(GOAT로 바꾼 적 없음) 끄기는 아무것도 하지 않는다.
+     */
+    fun plan(item: Item, on: Boolean, wasSaved: Boolean, original: String?): List<String> = when {
+        on -> listOf("settings put global ${item.key} ${item.onValue}")
+        !wasSaved -> emptyList()
+        original == null -> listOf("settings delete global ${item.key}")
+        else -> listOf("settings put global ${item.key} $original")
+    }
+
+    /** [item]을 켜거나 끈다(Shizuku 셸, 작업 스레드). 쓰고 나서 다시 읽어 확인한다. 성공하면 true. */
+    fun set(context: Context, item: Item, on: Boolean): Boolean = synchronized(lock) {
+        val p = prefs(context)
+        val savedFlag = "saved_${item.key}"
+        if (on && !p.getBoolean(savedFlag, false)) {
+            p.edit().putBoolean(savedFlag, true).apply { get(context, item.key)?.let { putString(item.key, it) } }.apply()
+        }
+        val wasSaved = p.getBoolean(savedFlag, false)
+        val original = p.getString(item.key, null)
+        val cmds = plan(item, on, wasSaved, original)
+        val log = LogRepository.from(context)
+        if (cmds.isEmpty()) {
+            log.add("PowerSaveRefresh: ${item.name} off — never changed by GOAT, left as is")
+            return true
+        }
+        val r = ShizukuAccess.shell(cmds.joinToString(" && "))
+        val now = get(context, item.key)
+        val ok = r?.ok == true && if (on) now == item.onValue else now == original
+        if (!on && ok) p.edit().remove(savedFlag).remove(item.key).apply()
+        log.add(
+            "PowerSaveRefresh: ${item.name} ${if (on) "on" else "off"} -> $now" + when {
+                r == null -> " failed (Shizuku not connected)"
+                !ok -> " failed (${r.err.ifBlank { "value differs" }.take(80)})"
+                else -> ""
+            }
+        )
+        return ok
+    }
+
+    private fun isSamsung() = Build.MANUFACTURER.equals("samsung", ignoreCase = true)
+
+    private fun prefs(context: Context) = context.getSharedPreferences(PREF, Context.MODE_PRIVATE)
+}

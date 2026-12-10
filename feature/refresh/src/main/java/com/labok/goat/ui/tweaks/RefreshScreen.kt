@@ -35,6 +35,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.labok.goat.core.R
 import com.labok.goat.data.shizuku.ShizukuAccess
+import com.labok.goat.data.tweaks.PowerSaveRefresh
 import com.labok.goat.data.tweaks.RefreshRate
 import com.labok.goat.ui.components.ContentMaxWidth
 import com.labok.goat.ui.components.Gap
@@ -45,6 +46,7 @@ import com.labok.goat.ui.liquid.GlassCard
 import com.labok.goat.ui.liquid.LiquidButton
 import com.labok.goat.ui.liquid.LiquidRadioGroup
 import com.labok.goat.ui.liquid.LiquidRadioRow
+import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.liquid.LocalLiquid
 import com.labok.goat.ui.liquid.Text
 import com.labok.goat.ui.liquid.rememberLiquidHaptics
@@ -166,6 +168,38 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                             }
                         }
                     }
+                }
+            }
+        }
+        // 절전 모드 다듬기(삼성 절전 키가 있는 기기). lab 빌드는 에뮬레이터에서도 모양을 볼 수 있게 보이되 바꾸지는 못한다.
+        val psm = PowerSaveRefresh.supported(context)
+        if (psm || AppBuild.lab) {
+            item(key = "powersave") {
+                FeatureCard {
+                    Text(stringResource(R.string.tweaks_psm_title), fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(stringResource(R.string.tweaks_psm_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    Spacer(Modifier.height(Gap.Item))
+                    listOf(
+                        PowerSaveRefresh.Item.UNLOCK_120 to (R.string.tweaks_psm_unlock to R.string.tweaks_psm_unlock_desc),
+                        PowerSaveRefresh.Item.BACKGROUND_DATA to (R.string.tweaks_psm_bg to R.string.tweaks_psm_bg_desc)
+                    ).forEachIndexed { i, (item, text) ->
+                        if (i > 0) Spacer(Modifier.height(Gap.Item))
+                        val on = remember(version) { PowerSaveRefresh.isOn(context, item) }
+                        LiquidSwitchRow(stringResource(text.first), stringResource(text.second), on, enabled = psm && canWrite && !busy) { want ->
+                            busy = true
+                            scope.launch {
+                                val ok = withContext(Dispatchers.IO) { PowerSaveRefresh.set(context, item, want) }
+                                busy = false
+                                version++
+                                if (ok) haptics.snap() else {
+                                    haptics.reject()
+                                    Toast.makeText(context, Copy.SHIZUKU_FAILED, Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(Gap.Item))
+                    Text(stringResource(R.string.tweaks_psm_note), color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

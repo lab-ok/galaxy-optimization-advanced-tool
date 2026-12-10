@@ -207,4 +207,11 @@
     <string name="rotate_volume_help_what_body">When you rotate the screen so the volume buttons are on top, the right button (relative to the screen) raises the volume and the left button lowers it. Even if you hold the device upside down, the top button raises the volume.</string>
     <string name="rotate_volume_now_fmt">Current screen: %1$s · %2$s</string>
     <string name="rotate_volume_swapped">Volume Up/Down Swapped</string>
+    <string name="tweaks_psm_title">Power Saving Tune-up</string>
+    <string name="tweaks_psm_body">For Samsung Power saving with “Limit CPU speed to 70%”. Keep the CPU limit but lift the 60 Hz cap, and let apps use the network in the background.</string>
+    <string name="tweaks_psm_unlock">Keep 120 Hz in Power saving</string>
+    <string name="tweaks_psm_unlock_desc">CPU stays limited to 70%. Only the 60 Hz cap is lifted.</string>
+    <string name="tweaks_psm_bg">Allow background network</string>
+    <string name="tweaks_psm_bg_desc">Messages and sync keep working in Power saving.</string>
+    <string name="tweaks_psm_note">Turn on Power saving and “Limit CPU speed to 70%” in Samsung Settings first. Turning the 70% option off and on again, or a software update, can bring the 60 Hz cap back.</string>
 </resources>

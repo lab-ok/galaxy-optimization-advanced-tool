@@ -58,6 +58,16 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.60.1",
+        "2026-12-10",
+        "절전 모드에서도 120Hz를 쓸 수 있습니다(시험 버전).",
+        listOf("추가" to listOf("「주사율 고정」에 「절전 모드 다듬기」가 생겼습니다. 삼성 절전 모드의 CPU 70% 제한은 그대로 두고 60Hz 묶음만 풀며, 절전 중 백그라운드 네트워크도 허용할 수 있습니다.")),
+        en = En(
+            "You can keep 120 Hz in Power saving (test version).",
+            listOf("Added" to listOf("Refresh Rate now has Power Saving Tune-up. It keeps Samsung Power saving's 70% CPU limit but lifts the 60 Hz cap, and can allow background network while saving power."))
+        )
+    ),
+    Release(
         "GOAT 1.60.0",
         "2026-12-10",
         "알약 모양과 알림·확인 창을 다듬고, 1.59 시험 버전의 개선을 정식으로 냈습니다.",

@@ -2,6 +2,14 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.60.1 · 2026-12-10 (시험 / test)
+
+<sub>절전 모드에서도 120Hz를 쓸 수 있습니다(시험 버전). / You can keep 120 Hz in Power saving (test version).</sub>
+
+#### 추가 / Added
+
+- <sub>「주사율 고정」에 「절전 모드 다듬기」가 생겼습니다. 삼성 절전 모드의 CPU 70% 제한은 그대로 두고 60Hz 묶음만 풀며, 절전 중 백그라운드 네트워크도 허용할 수 있습니다. / Refresh Rate now has Power Saving Tune-up. It keeps Samsung Power saving's 70% CPU limit but lifts the 60 Hz cap, and can allow background network while saving power.</sub>
+
 ### GOAT 1.60.0 · 2026-12-10
 
 <sub>알약 모양과 알림·확인 창을 다듬고, 1.59 시험 버전의 개선을 정식으로 냈습니다. / Refined pill shapes, notices and confirm dialogs, and released the 1.59 test improvements.</sub>
