@@ -8,6 +8,7 @@ import android.os.Binder
 import android.os.Bundle
 import android.os.Process
 import com.labok.goat.data.log.LogRepository
+import com.labok.goat.data.shell.GoatShell
 
 /**
  * 셸 도우미([DensityServer])가 바인더를 건네는 통로.
@@ -22,6 +23,7 @@ class ShellBridgeProvider : ContentProvider() {
         if (method != "bind") return null
         extras?.getBinder("binder")?.let {
             DensityShell.attach(it)
+            GoatShell.attach(it)
             context?.let { ctx -> LogRepository.from(ctx).add("PC 셸 도우미 연결됨") }
         }
         return Bundle()

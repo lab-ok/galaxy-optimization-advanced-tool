@@ -6,12 +6,14 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Handler
+import android.os.IBinder
 import android.os.Looper
 import android.provider.Settings
 import com.labok.goat.core.R
 import com.labok.goat.data.HiddenApi
 import com.labok.goat.data.UserId
 import com.labok.goat.data.log.LogRepository
+import com.labok.goat.data.shell.GoatShell
 import com.labok.goat.domain.AppDensityPolicy
 import com.labok.goat.ui.text.Copy
 import java.io.InputStream
@@ -62,6 +64,7 @@ object ShizukuAccess {
             }
             Shizuku.addBinderDeadListener { refresh() }
             Shizuku.addRequestPermissionResultListener { _, _ -> refresh() }
+            GoatShell.addListener { refresh() }
         }
         refresh()
     }
@@ -81,6 +84,7 @@ object ShizukuAccess {
     fun refresh() {
         val before = state.value
         state.value = when {
+            GoatShell.ready() -> State.READY
             Shizuku.pingBinder() && !Shizuku.isPreV11() ->
                 // 앱 시작 직후 binder는 받았지만 연결(attach)이 끝나기 전이면 checkSelfPermission이 'Not an attached client'를 던져
                 // App.onCreate에서 앱이 죽었다(QA 2차, 공용 로그). 그때는 아직 연결 전으로 보고, 연결되면 binder 수신 감시가 다시 부른다
@@ -167,7 +171,7 @@ object ShizukuAccess {
     fun grantSecureSettings(context: Context): Boolean = runCatching {
         val user = UserId.current()
         val perm = Manifest.permission.WRITE_SECURE_SETTINGS
-        val pm = HiddenApi.asInterface("android.permission.IPermissionManager", ShizukuBinderWrapper(SystemServiceHelper.getSystemService("permissionmgr")))
+        val pm = HiddenApi.asInterface("android.permission.IPermissionManager", wrap("permissionmgr"))
         val m = pm.javaClass.methods.first { it.name == "grantRuntimePermission" && it.parameterTypes.size >= 3 }
         val types = m.parameterTypes
         val args = arrayOfNulls<Any>(types.size)
@@ -202,7 +206,7 @@ object ShizukuAccess {
         if (Shizuku.pingBinder()) runCatching { Shizuku.requestPermission(REQUEST) }
     }
 
-    fun atm(): Any = HiddenApi.asInterface("android.app.IActivityTaskManager", ShizukuBinderWrapper(SystemServiceHelper.getSystemService("activity_task")))
+    fun atm(): Any = HiddenApi.asInterface("android.app.IActivityTaskManager", wrap("activity_task"))
 
     /** 맨 앞 작업: 앱, 화면 번호, 창 종류(1 전체 화면, 5 팝업 창, 6 분할 화면). */
     /** [home]: 홈 화면·최근 앱 화면 작업(topActivityType 2·3). 이때 [pkg]는 런처라 앱으로 다루지 않는다. */
@@ -221,7 +225,7 @@ object ShizukuAccess {
     }.getOrNull()
 
     /** 앱 호환성 설정 서비스(셸 권한). `am compat` 명령 대신 앱마다 한 번의 호출로 설정을 건다(명령은 앱당 수백 ms, 이것은 2ms 안팎). */
-    private fun platformCompat(): Any = HiddenApi.asInterface("com.android.internal.compat.IPlatformCompat", ShizukuBinderWrapper(SystemServiceHelper.getSystemService("platform_compat")))
+    private fun platformCompat(): Any = HiddenApi.asInterface("com.android.internal.compat.IPlatformCompat", wrap("platform_compat"))
 
     /** [pkg]의 호환성 설정을 모두 지운다(셸 권한, 작업 스레드, 앱을 닫지 않음). 됐으면 true. */
     fun clearCompat(pkg: String): Boolean = runCatching {
@@ -253,7 +257,7 @@ object ShizukuAccess {
 
     /** GOAT에 사용 기록 접근(최근 사용 순 정렬·지금 앱 찾기용)을 셸 권한으로 허용한다. */
     fun grantUsageAccess(context: Context): Boolean = runCatching {
-        val ops = HiddenApi.asInterface("com.android.internal.app.IAppOpsService", ShizukuBinderWrapper(SystemServiceHelper.getSystemService(Context.APP_OPS_SERVICE)))
+        val ops = HiddenApi.asInterface("com.android.internal.app.IAppOpsService", wrap(Context.APP_OPS_SERVICE))
         val code = runCatching {
             AppOpsManager::class.java.getMethod("strOpToOp", String::class.java).invoke(null, AppOpsManager.OPSTR_GET_USAGE_STATS) as Int
         }.getOrDefault(43)
@@ -279,7 +283,7 @@ object ShizukuAccess {
      * 실행하지 못하면 null. 일반 앱이 바꿀 수 없는 숨은 시스템 설정(settings put system …) 등에 쓴다.
      */
     fun shell(command: String): ShellResult? = runCatching {
-        if (!Shizuku.pingBinder() || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) return null
+        if (!available()) return null
         val p = newProcess(command)
         val out = p.inputStream.bufferedReader().readText().trim()
         val err = p.errorStream.bufferedReader().readText().trim()
@@ -291,7 +295,7 @@ object ShizukuAccess {
      * (예: `pm install -S 크기`로 업데이트 APK 설치) 쓴다.
      */
     fun shellWithInput(command: String, input: InputStream): ShellResult? = runCatching {
-        if (!Shizuku.pingBinder() || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) return null
+        if (!available()) return null
         val p = newProcess(command)
         p.outputStream.use { out -> input.use { it.copyTo(out) } }
         val out = p.inputStream.bufferedReader().readText().trim()
@@ -304,12 +308,28 @@ object ShizukuAccess {
      * Shizuku가 준비되지 않았으면 null.
      */
     fun stream(command: String): Process? = runCatching {
-        if (!Shizuku.pingBinder() || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) return null
+        if (!available()) return null
         newProcess(command)
     }.getOrNull()
 
-    /** Shizuku API에 공개 함수가 없어 리플렉션으로 부른다. */
+    /**
+     * 셸 권한 길이 열려 있는지: GOAT 셸 도우미(판 2)가 붙어 있거나, Shizuku가 켜져 있고 GOAT를 허용했다.
+     * 도우미가 있으면 그쪽이 먼저다.
+     */
+    fun available(): Boolean = GoatShell.ready() || runCatching { Shizuku.pingBinder() && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED }.getOrDefault(false)
+
+    /**
+     * 시스템 서비스 [service]를 셸 권한으로 부르게 감싼 바인더. GOAT 도우미가 있으면 도우미가, 없으면 Shizuku가 대신 보낸다.
+     * 기능 코드는 ShizukuBinderWrapper 대신 이것만 쓴다.
+     */
+    fun wrap(service: String): IBinder {
+        val original = SystemServiceHelper.getSystemService(service) ?: throw IllegalStateException("no service: $service")
+        return if (GoatShell.ready()) GoatShell.wrap(original) else ShizukuBinderWrapper(original)
+    }
+
+    /** 셸 권한으로 `sh -c`를 띄운다. GOAT 도우미가 먼저, 없으면 Shizuku(공개 함수가 없어 리플렉션). */
     private fun newProcess(command: String): Process {
+        if (GoatShell.ready()) return GoatShell.newProcess(command)
         val m = Shizuku::class.java.getDeclaredMethod("newProcess", Array<String>::class.java, Array<String>::class.java, String::class.java)
         m.isAccessible = true
         return m.invoke(null, arrayOf("sh", "-c", command), null, null) as Process

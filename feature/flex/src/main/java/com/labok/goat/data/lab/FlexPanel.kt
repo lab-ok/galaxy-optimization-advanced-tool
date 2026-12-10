@@ -14,8 +14,6 @@ import com.labok.goat.data.shizuku.ShizukuAccess
 import com.labok.goat.ui.liquid.UiGoat
 import com.labok.goat.ui.text.Copy
 import java.util.concurrent.Executors
-import rikka.shizuku.ShizukuBinderWrapper
-import rikka.shizuku.SystemServiceHelper
 
 /**
  * 플렉스 모드 패널 제어(폴드8 자동 플렉스가 쓴다).
@@ -26,7 +24,7 @@ import rikka.shizuku.SystemServiceHelper
 object FlexPanel {
     private const val PREF = "lab_flex_apps"
 
-    private fun wm(): Any = HiddenApi.asInterface("android.view.IWindowManager", ShizukuBinderWrapper(SystemServiceHelper.getSystemService("window")))
+    private fun wm(): Any = HiddenApi.asInterface("android.view.IWindowManager", ShizukuAccess.wrap("window"))
 
     /** 이 기기 창 관리자에 앱별 등록 함수가 있는지(Shizuku 연결 필요). */
     fun hasAppApi(): Boolean = runCatching { setter() != null }.getOrDefault(false)

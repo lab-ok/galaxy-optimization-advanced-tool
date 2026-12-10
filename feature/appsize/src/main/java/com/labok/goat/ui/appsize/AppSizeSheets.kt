@@ -112,7 +112,7 @@ fun AppSizeGuideSheet() {
                 Text(stringResource(R.string.appsize_guide_connected), fontWeight = FontWeight.SemiBold, color = c.ink)
                 Text(
                     if (shell != null) {
-                        stringResource(R.string.appsize_guide_pc_idle_fmt, DensityServer.IDLE_MINUTES)
+                        stringResource(R.string.appsize_guide_pc_running)
                     } else {
                         stringResource(R.string.appsize_guide_shizuku_granted)
                     },
@@ -137,7 +137,7 @@ fun AppSizeGuideSheet() {
         )
         if (showPc) {
             Text(
-                stringResource(R.string.appsize_guide_pc_body_fmt, DensityServer.IDLE_MINUTES),
+                stringResource(R.string.appsize_guide_pc_body),
                 color = c.muted,
                 style = MaterialTheme.typography.bodySmall
             )

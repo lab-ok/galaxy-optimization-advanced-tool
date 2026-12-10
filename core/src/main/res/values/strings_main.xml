@@ -110,9 +110,9 @@
     <string name="appsize_device_unsupported">This device doesn\'t support per-app scaling</string>
     <string name="appsize_guide_connected">Connected</string>
     <string name="appsize_guide_intro">GOAT gets system access through the free app Shizuku. Follow the steps below once to set it up.</string>
-    <string name="appsize_guide_pc_body_fmt">Run the command below once in PowerShell opened from the platform-tools folder on your PC to start the GOAT shell helper. It stops when you close GOAT or don\'t use it for %1$d min.</string>
+    <string name="appsize_guide_pc_body">Run the command below once in PowerShell opened from the platform-tools folder on your PC to start the GOAT shell helper. It keeps running until you restart the phone.</string>
     <string name="appsize_guide_pc_hide">Hide PC Guide</string>
-    <string name="appsize_guide_pc_idle_fmt">The PC shell helper stops when you close GOAT or don\'t use it for %1$d min.</string>
+    <string name="appsize_guide_pc_running">The PC shell helper is running. It keeps running until you restart the phone.</string>
     <string name="appsize_guide_pc_show">Use PC Instead of Shizuku</string>
     <string name="appsize_guide_shizuku_granted">Shizuku access granted. Close this window to continue.</string>
     <string name="appsize_help_fold_body_fmt">Per-app scale is a single DPI value, so the same value applies to both the cover and main screens. The two screens have different PPI, so the same value looks different in size. \'%1$s\' matches the device-wide scale for each screen, but per-app scale can\'t be set per screen. Choose based on the screen you use most.</string>

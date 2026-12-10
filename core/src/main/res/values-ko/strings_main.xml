@@ -110,9 +110,9 @@
     <string name="appsize_device_unsupported">이 기기는 앱별 배율을 지원하지 않습니다</string>
     <string name="appsize_guide_connected">연결되어 있습니다</string>
     <string name="appsize_guide_intro">무료 앱 Shizuku로 시스템 권한을 얻습니다. 처음 한 번 아래 순서대로 설정하세요.</string>
-    <string name="appsize_guide_pc_body_fmt">platform-tools 폴더에서 연 PC PowerShell에서 아래 명령을 한 번 실행하면 GOAT 셸 도우미가 켜집니다. GOAT를 닫거나 %1$d분 동안 사용하지 않으면 꺼집니다.</string>
+    <string name="appsize_guide_pc_body">platform-tools 폴더에서 연 PC PowerShell에서 아래 명령을 한 번 실행하면 GOAT 셸 도우미가 켜집니다. 폰을 다시 켜기 전까지 계속 켜져 있습니다.</string>
     <string name="appsize_guide_pc_hide">PC 안내 접기</string>
-    <string name="appsize_guide_pc_idle_fmt">PC 셸 도우미는 GOAT를 닫거나 %1$d분 동안 사용하지 않으면 꺼집니다.</string>
+    <string name="appsize_guide_pc_running">PC 셸 도우미가 켜져 있습니다. 폰을 다시 켜기 전까지 계속 켜져 있습니다.</string>
     <string name="appsize_guide_pc_show">Shizuku 대신 PC 사용</string>
     <string name="appsize_guide_shizuku_granted">Shizuku 권한을 받았습니다. 창을 닫고 계속하세요.</string>
     <string name="appsize_help_fold_body_fmt">앱별 배율은 DPI 하나로 정해져 외부·내부 화면에 같은 값이 적용됩니다. 두 화면은 PPI가 달라 같은 값이라도 크기가 다르게 보입니다. 기기 전체 배율은 \'%1$s\'이 화면마다 맞추지만, 앱별 배율은 화면마다 따로 정할 수 없습니다. 주로 사용하는 화면에 맞춰 선택하세요.</string>

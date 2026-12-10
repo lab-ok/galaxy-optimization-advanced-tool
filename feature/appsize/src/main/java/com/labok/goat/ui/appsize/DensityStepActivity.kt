@@ -16,7 +16,6 @@ import com.labok.goat.data.log.LogRepository
 import com.labok.goat.data.shizuku.ShizukuAccess
 import com.labok.goat.domain.AppDensityPolicy
 import com.labok.goat.ui.text.Copy
-import rikka.shizuku.Shizuku
 
 /**
  * 알림 버튼을 받아 방금 쓰던 앱의 화면 크기를 한 단계 바꾸는 투명 화면.
@@ -66,7 +65,7 @@ class DensityStepActivity : Activity() {
         // 프로세스가 막 떠서 Shizuku 바인더가 아직 오지 않았을 수 있다: 잠깐 기다린다
         ShizukuAccess.watch(this)
         var tries = 0
-        while (!Shizuku.pingBinder() && tries++ < 20) Thread.sleep(75)
+        while (!ShizukuAccess.available() && tries++ < 20) Thread.sleep(75)
         ShizukuAccess.refresh()
         if (DensityShell.connected.value == null && ShizukuAccess.status.value != ShizukuAccess.State.READY) return Copy.text(R.string.appsize_step_shizuku_off)
         val label = runCatching { packageManager.getApplicationLabel(packageManager.getApplicationInfo(target, 0)).toString() }.getOrDefault(target)

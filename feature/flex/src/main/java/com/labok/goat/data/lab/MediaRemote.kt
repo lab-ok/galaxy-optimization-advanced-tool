@@ -12,8 +12,6 @@ import com.labok.goat.data.HiddenApi
 import com.labok.goat.data.UserId
 import com.labok.goat.data.log.LogRepository
 import com.labok.goat.data.shizuku.ShizukuAccess
-import rikka.shizuku.ShizukuBinderWrapper
-import rikka.shizuku.SystemServiceHelper
 
 /**
  * 다른 앱의 미디어 세션 조작(GOAT 플렉스 패널용). 세션 토큰만 받으면 MediaController로 GOAT가 직접 재생·이동·속도를 바꾼다.
@@ -63,7 +61,7 @@ object MediaRemote {
 
     /** 셸 이름으로 세션 관리자의 목록 함수를 찾아 부른다. 맞는 함수가 없거나 모두 실패하면 예외. */
     private fun shellTokens(): List<MediaSession.Token> {
-        val sm = HiddenApi.asInterface("android.media.session.ISessionManager", ShizukuBinderWrapper(SystemServiceHelper.getSystemService("media_session")))
+        val sm = HiddenApi.asInterface("android.media.session.ISessionManager", ShizukuAccess.wrap("media_session"))
         val candidates = sm.javaClass.methods.filter { it.name.startsWith("getSessions") && List::class.java.isAssignableFrom(it.returnType) }
         var last: Throwable? = null
         for (m in candidates) {

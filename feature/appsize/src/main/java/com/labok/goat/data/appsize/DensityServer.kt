@@ -4,6 +4,9 @@ import com.labok.goat.AppBuild
 import android.content.AttributionSource
 import android.os.Binder
 import android.os.Bundle
+import android.os.ParcelFileDescriptor
+import android.os.Parcelable
+import com.labok.goat.data.shell.GoatShell
 import android.os.Handler
 import android.os.IBinder
 import android.os.IInterface
@@ -25,7 +28,7 @@ import kotlin.system.exitProcess
  * 안전 장치
  * - 호출자 확인: GOAT uid가 아닌 요청은 모두 거절한다.
  * - 기능 제한: 임의 명령 실행은 없다. 바꾸는 값도 삼성이 허용하는 단계와 0(기본)만 받는다([AppDensityPolicy]).
- * - 수명: GOAT 프로세스가 끝나거나 [IDLE_MS] 동안 요청이 없으면 스스로 끝난다.
+ * - 수명: 폰을 다시 켜기 전까지 남는다. GOAT 프로세스가 정리되면 다시 뜰 때 바인더를 다시 건넨다(판 2, Shizuku 대신 쓰기).
  *
  * 띄우는 명령은 [startCommand]가 만든다. 앱 쪽 연결은 [ShellBridgeProvider]·[DensityShell].
  */
@@ -33,14 +36,15 @@ object DensityServer {
     const val PKG = AppBuild.APPLICATION_ID
     const val AUTHORITY = "$PKG.shell"
     const val DESCRIPTOR = "com.labok.goat.IDensityShell"
-    const val VERSION = 1
+    /** 2부터 명령 실행([GoatShell.EXEC])·호출 대행([GoatShell.TRANSACT])도 한다(Shizuku 없이 쓰기, 261211). */
+    const val VERSION = GoatShell.VERSION
     const val PING = IBinder.FIRST_CALL_TRANSACTION
     const val GET = PING + 1
     const val SET = PING + 2
     const val EXIT = PING + 3
 
-    const val IDLE_MINUTES = 30
-    private const val IDLE_MS = IDLE_MINUTES * 60 * 1000L
+    /** GOAT가 정리된 뒤 다시 건네기까지 기다리는 시간. 시스템이 GOAT를 띄워 주므로 짧게 둔다. */
+    private const val REBIND_MS = 5_000L
 
     /** PC PowerShell(platform-tools 폴더)에서 실행할 명령. 작은따옴표 안이라 $( )를 PowerShell이 건드리지 않는다. */
     fun startCommand(): String = ".\\adb shell 'CLASSPATH=\$(pm path $PKG | cut -d: -f2) setsid app_process /system/bin --nice-name=goat_shell " +
@@ -57,7 +61,6 @@ object DensityServer {
         val setM = atm?.javaClass?.methods?.firstOrNull { it.name == "setUserCustomDensity" && it.parameterTypes.size == 4 }
         log("GOAT uid=$appUid · 삼성 함수 ${if (getM != null && setM != null) "있음" else "없음"}")
 
-        val idle = Runnable { quit("${IDLE_MS / 60000}분 동안 요청이 없어 종료합니다.") }
         val binder = object : Binder() {
             override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
                 if (code == INTERFACE_TRANSACTION) return super.onTransact(code, data, reply, flags)
@@ -66,8 +69,6 @@ object DensityServer {
                     return false
                 }
                 data.enforceInterface(DESCRIPTOR)
-                handler.removeCallbacks(idle)
-                handler.postDelayed(idle, IDLE_MS)
                 try {
                     when (code) {
                         PING -> {
@@ -100,6 +101,20 @@ object DensityServer {
                             reply?.writeNoException()
                             handler.post { quit("GOAT가 종료를 요청했습니다.") }
                         }
+                        GoatShell.EXEC -> exec(data.readString()!!, reply!!)
+                        GoatShell.TRANSACT -> {
+                            // GOAT가 감싼 시스템 서비스 호출을 셸 권한으로 대신 보낸다. 받은 바이트를 그대로 붙여 원래 호출과 같게 만든다.
+                            val target = data.readStrongBinder()
+                            val tcode = data.readInt()
+                            val tflags = data.readInt()
+                            val forward = Parcel.obtain()
+                            try {
+                                forward.appendFrom(data, data.dataPosition(), data.dataAvail())
+                                target.transact(tcode, forward, reply, tflags)
+                            } finally {
+                                forward.recycle()
+                            }
+                        }
                         else -> return false
                     }
                 } catch (e: Exception) {
@@ -111,14 +126,66 @@ object DensityServer {
         }
 
         // GOAT의 ShellBridgeProvider를 셸 권한으로 열어 바인더를 건넨다. GOAT가 꺼져 있으면 시스템이 띄운다.
-        val provider = runCatching { openProvider() }.getOrElse { quit("GOAT에 연결하지 못했습니다: ${HiddenApi.describe(it)}") }
-        runCatching { callProvider(provider, Bundle().apply { putBinder("binder", binder) }) }
-            .onFailure { quit("바인더를 전달하지 못했습니다: ${HiddenApi.describe(it)}") }
-        // GOAT 프로세스가 끝나면 도우미도 함께 끝낸다.
-        (provider as IInterface).asBinder().linkToDeath({ quit("GOAT가 종료되어 함께 종료합니다.") }, 0)
-        handler.postDelayed(idle, IDLE_MS)
-        log("연결됨")
+        // Shizuku 대신 쓰므로(판 2) GOAT 프로세스가 시스템에 정리돼도 도우미는 남아 있다가 GOAT가 다시 뜨면 다시 건넨다.
+        // 처음 연결부터 실패하면(GOAT 없음) 그대로 끝낸다.
+        fun bind(first: Boolean) {
+            val provider = runCatching { openProvider() }.getOrElse {
+                if (first) quit("GOAT에 연결하지 못했습니다: ${HiddenApi.describe(it)}")
+                handler.postDelayed({ bind(false) }, REBIND_MS)
+                return
+            }
+            runCatching { callProvider(provider, Bundle().apply { putBinder("binder", binder) }) }.onFailure {
+                if (first) quit("바인더를 전달하지 못했습니다: ${HiddenApi.describe(it)}")
+                handler.postDelayed({ bind(false) }, REBIND_MS)
+                return
+            }
+            (provider as IInterface).asBinder().linkToDeath({ handler.postDelayed({ bind(false) }, REBIND_MS) }, 0)
+            log(if (first) "연결됨" else "GOAT에 다시 연결됨")
+        }
+        bind(true)
         Looper.loop()
+    }
+
+
+    /**
+     * `sh -c [command]`를 셸 권한으로 띄우고, 입력·출력·오류를 파이프로 GOAT에 넘긴다. 다루기(기다리기·끝내기)는 따로 바인더 하나로.
+     * 파이프 한쪽은 이 프로세스가 붙잡아 실제 프로세스와 이어 주고, 다른 쪽은 답장으로 보내며 닫는다.
+     */
+    private fun exec(command: String, reply: Parcel) {
+        val p = ProcessBuilder("sh", "-c", command).start()
+        val stdin = ParcelFileDescriptor.createPipe()
+        val stdout = ParcelFileDescriptor.createPipe()
+        val stderr = ParcelFileDescriptor.createPipe()
+        pump(ParcelFileDescriptor.AutoCloseInputStream(stdin[0]), p.outputStream)
+        pump(p.inputStream, ParcelFileDescriptor.AutoCloseOutputStream(stdout[1]))
+        pump(p.errorStream, ParcelFileDescriptor.AutoCloseOutputStream(stderr[1]))
+        val handle = object : Binder() {
+            override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
+                if (code == INTERFACE_TRANSACTION) return super.onTransact(code, data, reply, flags)
+                data.enforceInterface(GoatShell.PROC_DESCRIPTOR)
+                val v = when (code) {
+                    GoatShell.PROC_WAIT -> p.waitFor()
+                    GoatShell.PROC_EXIT_VALUE -> runCatching { p.exitValue() }.getOrDefault(Int.MIN_VALUE)
+                    GoatShell.PROC_DESTROY -> 0.also { p.destroy() }
+                    GoatShell.PROC_ALIVE -> if (p.isAlive) 1 else 0
+                    else -> return false
+                }
+                reply?.writeNoException()
+                reply?.writeInt(v)
+                return true
+            }
+        }
+        reply.writeNoException()
+        reply.writeStrongBinder(handle)
+        stdin[1].writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE)
+        stdout[0].writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE)
+        stderr[0].writeToParcel(reply, Parcelable.PARCELABLE_WRITE_RETURN_VALUE)
+    }
+
+    private fun pump(from: java.io.InputStream, to: java.io.OutputStream) {
+        Thread {
+            runCatching { from.use { i -> to.use { o -> i.copyTo(o) } } }
+        }.apply { isDaemon = true }.start()
     }
 
     private fun log(msg: String) = println("[goat_shell] $msg")
