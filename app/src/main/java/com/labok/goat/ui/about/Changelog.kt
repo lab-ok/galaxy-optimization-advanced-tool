@@ -58,6 +58,16 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.60.2",
+        "2026-12-11",
+        "앱별 배율에 「태블릿 화면으로 보기」가 생겼습니다(시험 버전).",
+        listOf("추가" to listOf("앱별 배율에서 앱을 누르면 「태블릿 화면으로 보기」 스위치가 보입니다. 켜면 GOAT가 지금 화면에서 두 칸 화면이 켜지는 크기를 골라 줍니다. 숫자로 고르기는 「직접 고르기」에 있습니다.")),
+        en = En(
+            "Per-app scale now has View as tablet (test version).",
+            listOf("Added" to listOf("Tap an app in Per-app Scale to see a View as tablet switch. Turn it on and GOAT picks the size that opens the wide two-pane layout on this screen. Number sizes are under Choose size manually."))
+        )
+    ),
+    Release(
         "GOAT 1.60.1",
         "2026-12-10",
         "절전 모드에서도 120Hz를 쓸 수 있습니다(시험 버전).",

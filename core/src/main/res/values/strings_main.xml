@@ -438,4 +438,8 @@
     <string name="help_grant_step_connect">Connect</string>
     <string name="help_grant_step_grant">Grant Permission</string>
     <string name="help_grant_step_done">Finish</string>
+    <string name="appsize_tablet_title">View as tablet</string>
+    <string name="appsize_tablet_desc_fmt">Opens this app with the wide two-pane layout on this screen (%1$d dpi).</string>
+    <string name="appsize_manual_show">Choose size manually</string>
+    <string name="appsize_manual_hide">Hide manual sizes</string>
 </resources>

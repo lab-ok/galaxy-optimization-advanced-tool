@@ -42,4 +42,13 @@ class AppDensityPolicyTest {
         assertEquals(480, AppDensityPolicy.shown(480, 320))
         assertEquals(0, AppDensityPolicy.shown(0, 320))
     }
+
+    @Test fun tabletDpiPicksLargestStepReaching720dp() {
+        // 폴드7 펼친 화면 짧은 변 1968px: 420dpi → 750dp, 450dpi → 700dp
+        assertEquals(420, AppDensityPolicy.tabletDpi(1968, 449))
+        // 폴드 커버(1080px)는 320dpi로도 540dp라 닿지 않는다
+        assertEquals(null, AppDensityPolicy.tabletDpi(1080, 411))
+        // 이미 720dp 이상인 화면(태블릿)은 필요 없다
+        assertEquals(null, AppDensityPolicy.tabletDpi(1600, 800))
+    }
 }

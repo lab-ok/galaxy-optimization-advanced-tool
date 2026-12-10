@@ -1,5 +1,6 @@
 package com.labok.goat.ui.appsize
 
+import androidx.compose.ui.platform.LocalConfiguration
 import com.labok.goat.ui.components.EmptyLine
 import com.labok.goat.ui.liquid.LiquidExpand
 import com.labok.goat.ui.liquid.LiquidSwitchRow
@@ -472,15 +473,41 @@ private fun AppRow(
         }
         LiquidExpand(expanded) {
             Column(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 12.dp)) {
-                LiquidChips(
-                    options = listOf(0) + AppDensityPolicy.STEPS,
-                    selected = value?.takeIf { it == 0 || it in AppDensityPolicy.STEPS } ?: 0,
-                    label = { if (it == 0) Copy.DEFAULT else "$it" },
-                    onSelect = onSelect,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(Modifier.height(Gap.Item))
-                Text(Copy.APP_SIZE_ROW_HINT, color = c.muted, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(start = 4.dp))
+                // 「태블릿 화면으로 보기」: 지금 화면에서 두 칸 화면(sw720dp)이 켜지는 값을 GOAT가 골라 준다. 숫자를 몰라도 된다.
+                val conf = LocalConfiguration.current
+                val swPx = conf.smallestScreenWidthDp * conf.densityDpi / 160
+                val tablet = remember(swPx, conf.smallestScreenWidthDp) { AppDensityPolicy.tabletDpi(swPx, conf.smallestScreenWidthDp) }
+                var manual by remember { mutableStateOf(tablet == null || (value != null && value > 0 && value != tablet)) }
+                if (tablet != null) {
+                    LiquidSwitchRow(
+                        title = stringResource(R.string.appsize_tablet_title),
+                        desc = stringResource(R.string.appsize_tablet_desc_fmt, tablet),
+                        checked = value == tablet,
+                        enabled = value != null && value != -1,
+                        onChange = { on -> onSelect(if (on) tablet else 0) }
+                    )
+                    Spacer(Modifier.height(Gap.Item))
+                    Text(
+                        stringResource(if (manual) R.string.appsize_manual_hide else R.string.appsize_manual_show),
+                        color = c.muted,
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.clip(PillShape).clickable { manual = !manual }.padding(Inset.Pill)
+                    )
+                }
+                LiquidExpand(manual) {
+                    Column {
+                        if (tablet != null) Spacer(Modifier.height(Gap.Item))
+                        LiquidChips(
+                            options = listOf(0) + AppDensityPolicy.STEPS,
+                            selected = value?.takeIf { it == 0 || it in AppDensityPolicy.STEPS } ?: 0,
+                            label = { if (it == 0) Copy.DEFAULT else "$it" },
+                            onSelect = onSelect,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Spacer(Modifier.height(Gap.Item))
+                        Text(Copy.APP_SIZE_ROW_HINT, color = c.muted, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(start = 4.dp))
+                    }
+                }
             }
         }
     }

@@ -2,6 +2,14 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.60.2 · 2026-12-11 (시험 / test)
+
+<sub>앱별 배율에 「태블릿 화면으로 보기」가 생겼습니다(시험 버전). / Per-app scale now has View as tablet (test version).</sub>
+
+#### 추가 / Added
+
+- <sub>앱별 배율에서 앱을 누르면 「태블릿 화면으로 보기」 스위치가 보입니다. 켜면 GOAT가 지금 화면에서 두 칸 화면이 켜지는 크기를 골라 줍니다. 숫자로 고르기는 「직접 고르기」에 있습니다. / Tap an app in Per-app Scale to see a View as tablet switch. Turn it on and GOAT picks the size that opens the wide two-pane layout on this screen. Number sizes are under Choose size manually.</sub>
+
 ### GOAT 1.60.1 · 2026-12-10 (시험 / test)
 
 <sub>절전 모드에서도 120Hz를 쓸 수 있습니다(시험 버전). / You can keep 120 Hz in Power saving (test version).</sub>
