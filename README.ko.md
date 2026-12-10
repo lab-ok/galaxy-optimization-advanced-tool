@@ -84,4 +84,4 @@ Copyright (C) 2026 lala5bok
 
 [GNU General Public License v3.0](LICENSE)(GPL-3.0)으로 배포되는 자유 소프트웨어입니다. 누구나 무료로 쓰고, 고치고, 다시 배포할 수 있습니다. 고친 버전이나 이 코드를 넣은 프로그램을 배포할 때는 그 소스도 GPL-3.0으로 공개해야 합니다. 이 조건을 지키기 어려운 회사·제품에는 상용 라이선스를 따로 드립니다. 문의: lala5bok@gmail.com
 
-사용한 라이브러리 중 AndroidX·Jetpack Compose·HiddenApiBypass·Haze는 Apache License 2.0, Shizuku-API는 MIT License이며, 모두 GPL-3.0과 함께 쓸 수 있습니다.
+사용한 라이브러리 중 AndroidX·Jetpack Compose·HiddenApiBypass·Haze는 Apache License 2.0, Shizuku-API는 MIT License, libadb-android는 GPL-3.0-or-later(또는 Apache License 2.0), spake2-java는 LGPL-3.0, Bouncy Castle은 Bouncy Castle License(MIT 계열)이며, 모두 GPL-3.0과 함께 쓸 수 있습니다.

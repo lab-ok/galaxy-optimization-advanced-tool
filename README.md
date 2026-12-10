@@ -84,4 +84,4 @@ Copyright (C) 2026 lala5bok
 
 Free software released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0). Anyone can use, modify and redistribute it for free. If you distribute a modified version or a program that includes this code, you must also publish that source code under GPL-3.0. A separate commercial license is available for companies or products that can't meet these terms. Contact: lala5bok@gmail.com
 
-Libraries used: AndroidX, Jetpack Compose, HiddenApiBypass and Haze (Apache License 2.0), Shizuku-API (MIT License) — all compatible with GPL-3.0.
+Libraries used: AndroidX, Jetpack Compose, HiddenApiBypass and Haze (Apache License 2.0), Shizuku-API (MIT License), libadb-android (GPL-3.0-or-later or Apache License 2.0), spake2-java (LGPL-3.0) and Bouncy Castle (Bouncy Castle License, MIT-style) — all compatible with GPL-3.0.
