@@ -122,7 +122,7 @@ GOAT(Galaxy Optimization Advanced Tool)는 삼성 갤럭시 기기용 오픈소�
 
 - Android 12(API 31) 이상, `arm64-v8a`
 - One UI를 사용하는 삼성 갤럭시 기기. 대부분의 기능이 One UI 설정을 사용하며, GOAT는 기능별로 기기 지원 여부를 확인해 사용할 수 없는 기능을 숨깁니다.
-- **Shizuku**가 필요한 기능: [Shizuku](https://shizuku.rikka.app/) 서비스가 실행 중이거나, PC에서 `adb`로 GOAT 셸 도우미를 실행한 상태여야 합니다. 1.60.3 이상의 시험판에는 Shizuku 없이 무선 디버깅으로 시작하는 내장 도우미가 실험 기능으로 포함되어 있습니다.
+- **Shizuku**가 필요한 기능: [Shizuku](https://shizuku.rikka.app/) 서비스가 실행 중이거나, PC에서 `adb`로 GOAT 셸 도우미를 실행한 상태여야 합니다. 1.61.0부터는 Shizuku 없이 무선 디버깅으로 시작하는 내장 도우미(**Shizuku 없이 연결**)도 사용할 수 있습니다.
 
 ## 설치
 
@@ -223,4 +223,4 @@ Copyright (C) 2026 lala5bok
 
 GOAT는 [GNU General Public License v3.0](LICENSE)으로 배포되는 자유 소프트웨어입니다. 라이선스 조건에 따라 사용, 수정, 재배포할 수 있으며, 수정본이나 파생 저작물을 배포할 때에는 해당 소스 코드도 GPL-3.0으로 공개해야 합니다. 별도의 상용 라이선스가 필요하면 lala5bok@gmail.com으로 문의하십시오.
 
-서드파티 라이브러리: AndroidX와 Jetpack Compose, Kotlin Coroutines, HiddenApiBypass, Haze(Apache-2.0), Shizuku API(MIT). 1.60.3 이상의 시험판에는 libadb-android(GPL-3.0-or-later 또는 Apache-2.0), spake2-java(LGPL-3.0), Bouncy Castle(MIT 계열 라이선스)이 추가로 포함됩니다.
+서드파티 라이브러리: AndroidX와 Jetpack Compose, Kotlin Coroutines, HiddenApiBypass, Haze(Apache-2.0), Shizuku API(MIT). 1.61.0부터 libadb-android(GPL-3.0-or-later 또는 Apache-2.0), spake2-java(LGPL-3.0), Bouncy Castle(MIT 계열 라이선스)이 추가로 포함됩니다.

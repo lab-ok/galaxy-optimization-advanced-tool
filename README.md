@@ -122,7 +122,7 @@ The app is available in English and Korean. Change the language in **App Setting
 
 - Android 12 (API 31) or later, `arm64-v8a`
 - A Samsung Galaxy device running One UI. Most features rely on One UI settings; GOAT checks each feature on the device and hides the ones that are unavailable.
-- For features marked **Shizuku**: a running [Shizuku](https://shizuku.rikka.app/) service, or the GOAT shell helper started from a PC with `adb`. Test builds from 1.60.3 also include an experimental built-in helper that starts over wireless debugging without Shizuku.
+- For features marked **Shizuku**: a running [Shizuku](https://shizuku.rikka.app/) service, or the GOAT shell helper started from a PC with `adb`. From 1.61.0, GOAT also includes a built-in helper that starts over wireless debugging without Shizuku (**Connect without Shizuku**).
 
 ## Installation
 
@@ -223,4 +223,4 @@ Copyright (C) 2026 lala5bok
 
 GOAT is free software licensed under the [GNU General Public License v3.0](LICENSE). You may use, modify and redistribute it under the terms of that license; distributed modifications and derivative works must also be licensed under GPL-3.0 with their source code. A separate commercial license is available on request: lala5bok@gmail.com.
 
-Third-party libraries: AndroidX and Jetpack Compose, Kotlin Coroutines, HiddenApiBypass and Haze (Apache-2.0); Shizuku API (MIT). Test builds from 1.60.3 also include libadb-android (GPL-3.0-or-later or Apache-2.0), spake2-java (LGPL-3.0) and Bouncy Castle (MIT-style license).
+Third-party libraries: AndroidX and Jetpack Compose, Kotlin Coroutines, HiddenApiBypass and Haze (Apache-2.0); Shizuku API (MIT). From 1.61.0 GOAT also includes libadb-android (GPL-3.0-or-later or Apache-2.0), spake2-java (LGPL-3.0) and Bouncy Castle (MIT-style license).

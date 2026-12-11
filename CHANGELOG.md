@@ -2,6 +2,33 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.61.0 · 2026-12-11
+
+<sub>Shizuku 없이 연결, 태블릿 화면으로 보기, 절전 중 120Hz 유지를 추가하고, 연결과 화면 사용 흐름을 간결하게 바꿨습니다. / Adds connecting without Shizuku, View as tablet and keeping 120 Hz in power saving, and simplifies connection and screen flows.</sub>
+
+#### 추가 / Added
+
+- <sub>Shizuku 없이 연결: 무선 디버깅의 페어링 코드를 알림에 한 번 입력하면 GOAT가 직접 셸 권한 도우미를 실행합니다. Android 13 이상에서는 재부팅 뒤 자동으로 다시 연결합니다. / Connect without Shizuku: enter the wireless debugging pairing code once in a notification and GOAT starts its own shell helper. On Android 13 and later it reconnects automatically after a reboot.</sub>
+- <sub>앱별 배율에 「태블릿 화면으로 보기」를 추가했습니다. 켜면 현재 화면에서 두 칸 화면이 켜지는 배율을 GOAT가 고릅니다. / View as tablet in Per-App Scale: GOAT picks the scale that opens the two-pane layout on the current screen.</sub>
+- <sub>주사율 고정에 「절전 모드 다듬기」를 추가했습니다. 절전 모드의 CPU 70% 제한은 유지하고 60Hz 제한만 풀며, 절전 중 백그라운드 데이터를 허용합니다. 시스템이 설정을 되돌리면 다시 적용합니다. / Power saving refinements in Lock Refresh Rate: keep the 70% CPU limit of power saving while removing its 60 Hz cap, and allow background data. GOAT reapplies them if the system resets them.</sub>
+- <sub>제스처바로 회전 고정 화면에 기여자(Arc-Jung)를 표시합니다. / The Gesture Bar Rotation Lock screen credits its contributor, Arc-Jung.</sub>
+
+#### 변경 / Changed
+
+- <sub>Shizuku나 GOAT 도우미가 연결되면 시스템 설정 권한과 사용 기록 접근을 자동으로 받습니다. 기능 화면 메뉴의 「권한 설정」은 없앴습니다. / When Shizuku or the GOAT helper connects, GOAT grants itself the system settings permission and usage access. Permission setup was removed from feature screen menus.</sub>
+- <sub>잠자기·다크 모드·GOS·촬영음 화면은 연결 카드 대신, 연결 전에 스위치를 누르면 연결 방법을 고르는 창을 띄웁니다. / Doze, Dark Mode, GOS and Shutter Sound no longer show a connection card; tapping the switch before connecting opens a dialog to choose how to connect.</sub>
+- <sub>기능 화면의 소개 그림은 처음 들어갈 때만 보입니다. / Intro illustrations on feature screens appear only on the first visit.</sub>
+- <sub>앱별 배율 「모두 기본으로」는 확인 없이 바로 실행하고 「실행 취소」로 되돌릴 수 있습니다. / Reset All in Per-App Scale runs immediately and can be undone.</sub>
+- <sub>스위치 줄의 글자를 눌러도 스위치가 바뀌며, TalkBack이 제목·설명·상태를 한 번에 읽습니다. 카드 제목은 「제목」으로 알립니다. / Tapping the text of a switch row toggles the switch, TalkBack reads the title, description and state together, and card titles are marked as headings.</sub>
+- <sub>글자를 크게 키웠거나 애니메이션을 끈 경우 홈 타일 글자가 흐르지 않고 두 줄로 보입니다. / With large text or animations removed, Home tiles show two still lines instead of scrolling text.</sub>
+- <sub>클립보드 공유 TXT 파일 이름을 「날짜시간_첫 줄 요약.txt」로 바꿨습니다. / Clipboard Share names TXT files "date time_summary of the first line.txt".</sub>
+
+#### 고침 / Fixed
+
+- <sub>클립보드 공유·TXT로 공유가 첫 시도에 실패하던 문제를 고쳤습니다. / Clipboard Share and Share as TXT failing on the first attempt.</sub>
+- <sub>GOAT 도우미로 연결한 경우에도 재부팅 뒤 잠자기·다크 모드·GOS·촬영음 설정을 다시 적용합니다. / Doze, Dark Mode, GOS and Shutter Sound settings were not reapplied after a reboot when connected through the GOAT helper.</sub>
+- <sub>업데이트 안내 카드에 태그가 그대로 보이던 문제와, 영어 홈의 「1 features on」 표기를 고쳤습니다. / Raw tags on the update card and "1 features on" on the English Home screen.</sub>
+
 ### GOAT 1.60.9 · 2026-12-11 (시험 / test)
 
 <sub>클립보드 공유가 첫 시도에 실패하던 문제를 고치고, 파일 이름에 날짜·시간과 내용 요약을 넣었습니다(시험 버전). / Clipboard sharing no longer fails on the first try, and shared files are named with the date, time and a summary (test version).</sub>
