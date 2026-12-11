@@ -170,7 +170,7 @@ fun UsageStatsScreen(contentPadding: PaddingValues) {
     var back by remember { mutableIntStateOf(0) }
     // 불러온 기간 보기(어느 기간인지와 함께). 새 기간을 불러오는 동안에는 앞 보기를 그대로 두고, 다 불러오면 번짐 전환으로 바꾼다
     var page by remember { mutableStateOf<StatsPage?>(null) }
-    // : 사용·배터리 두 탭(배터리 숫자는 배터리 탭에만 둔다)
+    // 배터리 사용 내역은 탭으로 분리: 사용·배터리 두 탭(배터리 숫자는 배터리 탭에만 둔다)
     var tab by remember { mutableIntStateOf(0) }
     // 새 보기가 번져 나오는 가로 위치(0 왼쪽 ~ 1 오른쪽): 누른 칩 자리에서 번진다
     var revealX by remember { mutableFloatStateOf(0.5f) }

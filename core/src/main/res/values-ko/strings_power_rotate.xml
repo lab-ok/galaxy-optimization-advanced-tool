@@ -58,4 +58,5 @@
     <string name="gesture_bar_permission_failed">설정 화면을 열지 못했습니다. GOAT 앱 정보에서 해당 권한을 열어 주세요.</string>
     <string name="gesture_bar_setup_restricted">허용 버튼이 회색이거나 Android가 차단하면 GOAT 앱 정보 → ⋮ → 제한된 설정 허용 → 본인 인증 후 다시 시도해 주세요. 이 확인은 Android가 요구하며 GOAT가 생략할 수 없습니다.</string>
     <string name="gesture_bar_app_info">GOAT 앱 정보 열기</string>
+    <string name="power_rotate_credit">Arc-Jung 님이 기여한 기능입니다</string>
 </resources>

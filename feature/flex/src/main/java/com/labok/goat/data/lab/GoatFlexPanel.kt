@@ -104,7 +104,7 @@ object GoatFlexPanel {
 
     /**
      * 바닥 반사 블러(%, 10~200, 기본 30): 거리 블러 곡선 전체에 곱한다.
-     * 기본 30%·버튼 60dp는 이 실기에서 맞춘 값(11-02 "이게 내가 원하는 설정이야 이걸 기본값으로")이다.
+     * 기본 30%·버튼 60dp는 실기기에서 맞춘 값이다.
      */
     fun floorBlur(c: Context) = prefs(c).getInt("floor_blur", 30)
     fun setFloorBlur(c: Context, v: Int) = prefs(c).edit().putInt("floor_blur", v.coerceIn(10, 200)).apply()
@@ -654,7 +654,7 @@ object GoatFlexPanel {
         var gotAny = false
         var failures = 0
         while (ambToken == token) {
-            // 근거리 띠 768칸 원본 + 기본 128칸(도우미가 줄여 보냄). : 캡처는 초당 10장으로 고정하고
+            // 근거리 띠 768칸 원본 + 기본 128칸(도우미가 줄여 보냄). 캡처는 초당 10장으로 고정하고
             // (절전 모드도 같음), 그 사이는 전환 줄이 화면 VSync마다 스프링으로 이어 움직임은 부드럽다
             val p = ShizukuAccess.stream(MirrorCapture.command(apk, MIRROR_W, MIRROR_FPS, 0.5f, ReflectionField.NEAR_FRAC, BASE_W)) ?: return gotAny
             kotlin.concurrent.thread(name = "goat-mirror-watch", isDaemon = true) {
@@ -977,13 +977,13 @@ object GoatFlexPanel {
 
     private fun Field.withHinge(row: IntArray) = Field(px, w, h, near, nw, nh, row)
 
-    /** 근거리 띠용 캡처 폭(기본 필드의 4배). : 384 → 512칸(미러는 GPU가 줄여 주므로 캡처 비용은 그대로) */
+    /** 근거리 띠용 캡처 폭(기본 필드의 4배). 블러 화질을 높이려고 384 → 512칸(미러는 GPU가 줄여 주므로 캡처 비용은 그대로) */
     private const val NEAR_W = 512
 
     /** 기본 반사 필드 폭(4×4 평균): 96 → 128칸. */
     private const val BASE_W = 128
 
-    /** 실시간 미러 폭: 근거리 띠를 이 해상도 그대로 받는다(11-02 "블러 윗부분 원본이 도드라짐" → 512에서 768). 기본은 6×6 평균으로 128칸 */
+    /** 실시간 미러 폭: 근거리 띠를 이 해상도 그대로 받는다(블러 윗부분 원본이 도드라져 512에서 768로). 기본은 6×6 평균으로 128칸 */
     private const val MIRROR_W = 768
 
     /** 실시간 미러 캡처 장수(초당, 고정). */
@@ -1011,7 +1011,7 @@ object GoatFlexPanel {
     /** 포스터를 화면 반사와 같은 96칸 원본(위 화면 자리)으로 줄인 것. */
     private fun artFieldSource(): Triple<IntArray, Int, Int>? {
         val art = state.art ?: return null
-        // : 화면 반사와 같은 384칸(4배)으로 줄여 근거리 띠까지 만든다(예전 96칸은 확대하면 뭉개졌다).
+        // 포스터도 선명하게: 화면 반사와 같은 384칸(4배)으로 줄여 근거리 띠까지 만든다(예전 96칸은 확대하면 뭉개졌다).
         // 세로는 4의 배수로 맞춘다(4×4 평균으로 기본 필드를 만들 때 남는 줄이 없게)
         val bmp = art.asAndroidBitmap()
         val h = ((NEAR_W * bmp.height / bmp.width.coerceAtLeast(1)).coerceIn(32, NEAR_W) / 4) * 4
@@ -1160,7 +1160,7 @@ object GoatFlexPanel {
         }
     }
 
-    // ---- 전환 줄: 화면 VSync(Choreographer)에 맞춰 돈다(11-02 "Continuous Real-Time Ambient Rendering") ----
+    // ---- 전환 줄: 화면 VSync(Choreographer)에 맞춰 돈다 ----
     // 예전에는 Thread.sleep(16) 루프라 화면 새로 고침과 박자가 어긋나 프레임 간격이 들쭉날쭉했다. 이제 전용 HandlerThread의
     // Choreographer 프레임 콜백으로 VSync마다 한 걸음씩 나아가고, 다 오면(정지 화면) 콜백을 더 걸지 않아 쉰다
     private var blendThread: android.os.HandlerThread? = null

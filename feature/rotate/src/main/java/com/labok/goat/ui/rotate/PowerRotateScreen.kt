@@ -1,5 +1,12 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.components.Inset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.clickable
+import android.net.Uri
+import android.content.Intent
 import com.labok.goat.ui.components.rememberFirstVisit
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.AppBuild
@@ -175,8 +182,31 @@ fun PowerRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit) {
         item(key = "window") {
             Box(Modifier.widthIn(max = ContentMaxWidth)) { PowerRotateWindowCard() }
         }
+        // 이 기능을 만든 외부 기여자 표시. 누르면 GitHub 프로필을 연다
+        item(key = "credit") { ContributorCredit() }
     }
 }
+
+@Composable
+private fun ContributorCredit() {
+    val context = LocalContext.current
+    val c = LocalLiquid.current
+    Text(
+        stringResource(R.string.power_rotate_credit),
+        color = c.muted,
+        style = MaterialTheme.typography.labelSmall,
+        textAlign = TextAlign.Center,
+        modifier = Modifier
+            .clickable(role = Role.Button) {
+                runCatching {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(CONTRIBUTOR_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+            }
+            .padding(Inset.Row)
+    )
+}
+
+private const val CONTRIBUTOR_URL = "https://github.com/Arc-Jung"
 
 @Composable
 private fun PermissionButton(overlay: Boolean) {

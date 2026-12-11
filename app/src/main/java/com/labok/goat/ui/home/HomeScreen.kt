@@ -320,7 +320,7 @@ internal fun HomeScreen(
         // 사이드바는 기능 단위. DPI를 다루는 두 기능은 '화면 배율'로, 그 밖의 유틸은 '편의 기능'으로 묶는다. 조사 도구는 lab 빌드에서만.
         // 이 기기에서 쓸 수 없는 기능은 숨긴다(실험실을 열면 모두 보인다, [FeatureSupport])
         FeatureSupport.version
-        // : 사용자가 하고 싶은 일로 묶는다.
+        // 기능을 사용자가 하려는 일(카테고리)로 묶는다.
         // 실험실 기능(염소 열 번)은 목적별 칸에 섞지 않고 맨 아래 '실험실' 칸에 모은다.
         // 이 기기에서 쓸 수 없는 기능은 숨기고(실험실을 열면 모두 보인다), 비는 칸은 칸째 숨긴다(폴드가 아니면 '폴더블' 칸이 없다)
         val lab = LabUnlock.unlocked
@@ -521,7 +521,7 @@ internal fun HomeScreen(
             Scaffold(
                 containerColor = c.bg,
                 topBar = {
-                    // (설정 앱처럼) + "여기까진 블러 먹여줘야지": 상태 표시줄 칸과 제목 줄을
+                    // 상태 표시줄을 투명하게 두고(설정 앱처럼) 그 영역까지 블러를 적용한다: 상태 표시줄 칸과 제목 줄을
                     // 한 장의 블러로 덮되(그라데이션 없음) 덮는 색을 옅게 해 아래 내용이 흐리게 비친다. 블러 판은 자리를 차지하지 않는다(높이 0으로 배치).
                     Box {
                         val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()

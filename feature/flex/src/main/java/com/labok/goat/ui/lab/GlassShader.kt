@@ -210,7 +210,7 @@ half4 main(float2 coord) {
     float hair = clamp(1.0 - abs(sd + density) / (1.5 * density), 0.0, 1.0);
     float inner = -sd - density;
     float glow = clamp(inner / (2.0 * density), 0.0, 1.0) * pow(clamp(1.0 - (inner - 2.0 * density) / (8.0 * density), 0.0, 1.0), 1.5);
-    // : 테두리 1px 실선(hair)은 뺐다. 안쪽 부드러운 빛만 아주 옅게 남긴다
+    // 왼쪽 위 회색 선이 거슬려 테두리 1px 실선(hair)은 뺐다. 안쪽 부드러운 빛만 아주 옅게 남긴다
     // 어두운 장면에서는 광원 쪽 안쪽 빛도 왼쪽 위 회색 호로 보여 함께 뺐다. 테두리는 굴절·Fresnel·안쪽 그늘로만 드러난다
     // 11-03 1.44.8에서 위 가장자리 빛·아래 그늘을 되살렸더니 버튼이 볼록하게 튀어나와 보였다 — 다시 끈다
     float spec = 0.0 * specular * glow * lobeF;

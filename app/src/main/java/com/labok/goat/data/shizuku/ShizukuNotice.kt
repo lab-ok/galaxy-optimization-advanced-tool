@@ -21,7 +21,7 @@ import com.labok.goat.ui.shizuku.ShizukuReconnectActivity
 import com.labok.goat.ui.text.Copy
 
 /**
- * Shizuku 연결이 끊긴 동안 계속 떠 있는 알림(, "상시로 띄워도 좋다",
+ * Shizuku 연결이 끊긴 동안 계속 떠 있는 알림(끊긴 사실과 다시 연결 방법을 알린다. 상시로 띄운다,
  * "개발자 옵션까지 한 번에 다시 설정할 수 있게").
  * 켜 둔 기능 중 Shizuku가 필요한 것이 있으면 그 이름을 알리고, 누르면 [ShizukuReconnectActivity]가 개발자 옵션·무선 디버깅을 켜고
  * Shizuku를 연다. 다시 연결되면 저절로 지운다.

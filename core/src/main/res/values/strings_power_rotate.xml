@@ -58,4 +58,5 @@
     <string name="gesture_bar_permission_failed">Could not open Android settings. Open the permission from GOAT app info.</string>
     <string name="gesture_bar_setup_restricted">If Android blocks either permission, open GOAT app info → ⋮ → Allow restricted settings and authenticate, then try again. This confirmation is controlled by Android; GOAT cannot skip it.</string>
     <string name="gesture_bar_app_info">Open GOAT app info</string>
+    <string name="power_rotate_credit">Contributed by Arc-Jung</string>
 </resources>

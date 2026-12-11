@@ -21,7 +21,7 @@ object UnfoldLock {
     const val MODE_BACK = 1
     const val MODE_SCREEN = 2
 
-    /** 화면이 꺼진 채 접혀 있다가 펼쳐 켜지면 곧바로 다시 끈다(잠금 유지). "화면 꺼진 상태에서 펼치면 화면 꺼진 채로" */
+    /** 화면이 꺼진 채 접혀 있다가 펼쳐 켜지면 곧바로 다시 끈다(잠금 유지). 화면이 꺼진 상태에서 펼치면 꺼진 채로 둔다. */
     const val MODE_STAY_OFF = 3
 
     /**
@@ -51,7 +51,7 @@ object UnfoldLock {
             val now = ShizukuAccess.shell("cmd device_state state")?.out.orEmpty()
             val committed = Regex("Committed state: .*name='(\\w+)'").find(now)?.groupValues?.get(1)
             if (committed != "CLOSED") {
-                // 펼친 채 꺼졌다. 꺼진 채 접었다가 다시 펴면 화면 꺼짐 알림이 없어 고정할 때를 놓친다(11-06 23:53 실기 "똑같다").
+                // 펼친 채 꺼졌다. 꺼진 채 접었다가 다시 펴면 화면 꺼짐 알림이 없어 고정할 때를 놓친다.
                 // 1.52.11은 힌지를 지켜보다 접히면 고정하려 했지만, 꺼진 동안 접힘 값이 오지 않았다(11-07 00:01 실기, 로그 없음).
                 // 그래서 지금 상태(펼침)를 그대로 고정해 둔다. 이미 펼침이라 깨우지 않고, 꺼진 채 접었다 펴도 상태가 바뀌지 않아
                 // 깨우기가 일어나지 않는다. 전원으로 켜면 고정을 풀어 접혀 있으면 바깥 화면으로 간다. 접힘 값이 오면 닫힘으로 바꾼다.

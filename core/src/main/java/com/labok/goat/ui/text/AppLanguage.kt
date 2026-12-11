@@ -10,7 +10,7 @@ import java.util.Locale
 /**
  * 앱 언어 선택(시스템 기본·한국어·English). Android 13부터는 시스템의 앱별 언어(LocaleManager)에 맡기고,
  * 그 아래(Android 12)에서는 저장해 둔 언어로 액티비티·앱 컨텍스트를 감싼다([wrap]).
- * 언어 목록의 국기는 (11-11 "언어설정할때는 그 나라의 국기도 표시해줘").
+ * 언어 목록에는 언어마다 그 나라 국기를 표시한다.
  */
 object AppLanguage {
     /** [tag]가 빈 문자열이면 시스템 기본. */
