@@ -1,97 +1,177 @@
-# GOAT
-
-**🇺🇸 English** · [🇰🇷 한국어](README.ko.md)
-
-**Galaxy Optimization Advanced Tool** — a toolbox that makes Samsung Galaxy phones nicer to use.
-
-GOAT lets you change settings that Galaxy phones either don't offer or normally only allow through PC commands — with simple buttons and switches inside the app. No root needed, and your changes stay after a restart. Free, with no ads.
-
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/lab-ok/galaxy-optimization-advanced-tool?label=Download&style=for-the-badge" alt="Download latest release" height="40" /></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-optimization-advanced-tool"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="40" /></a>
+  <img src="docs/branding/banner-en.png" alt="GOAT — Galaxy Optimization Advanced Tool" width="100%" />
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/en/tour.gif" width="300" alt="A quick tour: home, Fold display scale, animation speed, shake to rotate" />
+  <b>🇺🇸 English</b> · <a href="README.ko.md">🇰🇷 한국어</a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/en/home.png" width="22%" alt="Home" />
-  <img src="docs/screenshots/en/home-dark.png" width="22%" alt="Home (dark mode)" />
-  <img src="docs/screenshots/en/shake.png" width="22%" alt="Shake to rotate" />
-  <img src="docs/screenshots/en/settings.png" width="22%" alt="Settings" />
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/lab-ok/galaxy-optimization-advanced-tool?label=latest&color=6E4E75&style=flat-square" alt="Latest release" /></a>
+  <a href="../../releases"><img src="https://img.shields.io/github/downloads/lab-ok/galaxy-optimization-advanced-tool/total?color=6E4E75&style=flat-square" alt="Downloads" /></a>
+  <img src="https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 12+" />
+  <img src="https://img.shields.io/badge/One%20UI-Galaxy-1428A0?style=flat-square&logo=samsung&logoColor=white" alt="Samsung One UI" />
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lab-ok/galaxy-optimization-advanced-tool?color=555&style=flat-square" alt="License" /></a>
+  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/lab-ok/galaxy-optimization-advanced-tool?color=E3B341&style=flat-square" alt="Stars" /></a>
 </p>
 
-## What it can do
+<p align="center">
+  GOAT changes the settings Galaxy phones hide or only allow through PC commands —<br/>
+  with simple buttons and switches. <b>No root</b>, changes <b>stay after a restart</b>, <b>free with no ads</b>.
+</p>
 
-| Feature | What it does | What you need |
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download%20APK-6E4E75?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" height="44" /></a>
+  &nbsp;
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-optimization-advanced-tool"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="44" /></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/en/home.png" width="19%" alt="Home" />
+  <img src="docs/screenshots/en/home-dark.png" width="19%" alt="Home in dark mode" />
+  <img src="docs/screenshots/en/dpi.png" width="19%" alt="Advanced display scale" />
+  <img src="docs/screenshots/en/anim.png" width="19%" alt="Animation speed" />
+  <img src="docs/screenshots/en/doze-dark.png" width="19%" alt="Turn off Doze" />
+</p>
+
+<details>
+<summary><b>▶ See it in action</b></summary>
+<p align="center"><br/><img src="docs/screenshots/en/tour.gif" width="300" alt="A quick tour: home, display scale, animation speed, shake to rotate, Doze" /></p>
+</details>
+
+---
+
+## ✨ Why GOAT
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 📐 Made for Fold
+Text and icons look the **same size on the cover and main screen**, and stay that way when you fold, unfold or restart.
+
+</td>
+<td width="33%" valign="top">
+
+### 🔓 No root
+Works with a one-time permission or [Shizuku](https://shizuku.rikka.app/). GOAT only changes setting values your Galaxy already has.
+
+</td>
+<td width="33%" valign="top">
+
+### 🆓 Free & private
+No ads, no tracking. Your settings and usage stay on your phone. Open source under GPL-3.0.
+
+</td>
+</tr>
+</table>
+
+## 🧰 What it can do
+
+#### 📏 Screen size
+| Feature | What it does | Needs |
 |---|---|---|
-| **Advanced display scale** | Makes text and icons look the same size on a Fold's cover screen and main screen. It stays that way when you fold, unfold or restart. You can also use exactly the same value on both screens. | One-time permission |
-| **Per-app scale** | Makes each app bigger or smaller on its own. You can also change the current app's size right from the notification shade. | One UI 9 or later, Shizuku |
-| **Lower resolution** | Lowers the screen resolution to save battery while keeping text the same size. If you don't tap "Keep" within 15 seconds, it goes back. | One-time permission (not on Fold) |
-| **Lock refresh rate** | Keeps the screen always at its smoothest (e.g. 120Hz) or at 60Hz to save battery. | Shizuku |
-| **Animation speed** | Makes opening and closing apps faster (or turns animations off). | One-time permission |
+| **Advanced display scale** | Makes text and icons look the same size on a Fold's cover and main screens. Stays after folding, unfolding and restarts. You can also use exactly the same value on both screens. | One-time permission |
+| **Per-app scale** | Makes each app bigger or smaller on its own. Change the current app's size right from the notification shade. | One UI 9+, Shizuku |
+| **Lower resolution** | Lowers the resolution to save battery while keeping text the same size. Goes back unless you tap "Keep" within 15 seconds. | One-time permission (not on Fold) |
+
+#### 🎨 Display
+| Feature | What it does | Needs |
+|---|---|---|
+| **Lock refresh rate** | Keeps the screen at its smoothest (e.g. 120 Hz) or at 60 Hz to save battery. | Shizuku |
+| **Animation speed** | Makes opening and closing apps faster, or turns animations off. | One-time permission |
 | **Force dark mode** | Darkens apps that don't support dark mode. | Shizuku |
-| **Status bar** | Hides the whole status bar at the top, or only the icons you pick (alarm, vibrate, Bluetooth…). | One-time permission; hiding the bar needs Shizuku |
-| **Shake to rotate** | Keeps rotation locked, and rotates only when you shake the phone while holding it the way you want. | One-time permission |
-| **Triple-tap gesture bar to lock rotation** | Tap the center of the bottom gesture bar three times to toggle auto-rotate or rotate once and lock. Adjustable area with preview. | Display over other apps + Modify system settings |
-| **Volume button rotation** | When you rotate the screen, the volume up/down buttons follow the new direction. | One-time permission |
-| **Flex mode** | On Folds that don't report the half-folded state (like the Galaxy Z Fold8), standing the phone like a laptop splits YouTube, Camera and Gallery into top and bottom halves. | Fold, Shizuku |
-| **Mute camera shutter** | Turns off the forced shutter sound on Korean Galaxy models so it follows silent/vibrate mode. | Shizuku |
-| **App cleanup** | Turns off pre-installed apps you don't use, without deleting them. You can turn them back on any time. | Shizuku |
-| **Turn off GOS** | Turns off the Game Optimizing Service that limits game performance. | Shizuku |
+
+#### 🧭 Status bar & controls
+| Feature | What it does | Needs |
+|---|---|---|
+| **Status bar** | Hides the whole status bar, or only the icons you pick (alarm, vibrate, Bluetooth…). | One-time permission; hiding the bar needs Shizuku |
+| **Shake to rotate** | Keeps rotation locked and rotates only when you shake the phone the way you hold it. | One-time permission |
+| **Triple-tap gesture bar** | Tap the center of the gesture bar three times to toggle auto-rotate or rotate once and lock. Adjustable area with preview. ([details](docs/gesture-bar-minimum-permissions.md)) | Display over other apps + Modify system settings |
+| **Volume button rotation** | Volume up/down follow the screen direction when you rotate. | One-time permission |
+
+#### 🔋 Battery & performance
+| Feature | What it does | Needs |
+|---|---|---|
 | **Turn off Doze** | Stops notifications from arriving late while the screen is off (uses more battery). | Shizuku |
-| **Keep radios in airplane mode** | Keeps the Wi‑Fi, Bluetooth or NFC you choose on when you turn on airplane mode. | One-time permission |
+| **Turn off GOS** | Turns off the Game Optimizing Service that limits game performance. | Shizuku |
+| **App cleanup** | Turns off pre-installed apps you don't use, without deleting them. Turn them back on any time. | Shizuku |
+
+#### 📷 Sound & connections
+| Feature | What it does | Needs |
+|---|---|---|
+| **Mute camera shutter** | Turns off the forced shutter sound on Korean Galaxy models so it follows silent/vibrate mode. | Shizuku |
+| **Keep radios in airplane mode** | Keeps the Wi‑Fi, Bluetooth or NFC you choose on in airplane mode. | One-time permission |
+
+#### 🧩 Fold & extras
+| Feature | What it does | Needs |
+|---|---|---|
+| **Flex mode** | On Folds that don't report the half-folded state (like the Galaxy Z Fold8), standing the phone like a laptop splits YouTube, Camera and Gallery into top and bottom halves. | Fold, Shizuku |
 | **Clipboard & TXT sharing** | Turns copied or shared text into a TXT file and sends it to another app. | Nothing |
 | **Usage stats** | Shows how long your screen was on and which apps you opened most. The data never leaves your phone. | Usage access |
 
-The app is available in English and Korean. Change it in App Settings → Language, or in Android's per-app language settings.
+🌐 English and Korean — change it in App Settings → Language, or in Android's per-app language settings.
 
-Experimental gesture-bar mode uses an ordinary app overlay and a user-granted system-settings permission. It does not require accessibility, privileged settings access or a running ADB/Shizuku connection. The tab includes setup buttons, adjustable width/height and area preview. Android may still request restricted-settings confirmation for sideloaded overlays. See [setup, limitations and validation](docs/gesture-bar-minimum-permissions.md).
+## 🚀 Getting started
 
-
-## Getting started
-
-1. Download the latest `GOAT-x.x.x.apk` from [Releases](../../releases/latest) and install it. The first time, you need to allow installing apps from unknown sources.
-   GOAT is only published here (and through Obtainium, which reads these Releases). Copies on other sites or GitHub mirrors are not from us — if you got the APK elsewhere, compare its SHA-256 with the one shown next to the file on the release page.
-2. When you open GOAT for the first time, a **permission setup guide** appears. Just follow the steps on screen.
-   - **Without a PC (recommended):** install the free app [Shizuku](https://shizuku.rikka.app/) and connect it as the guide shows. Wi‑Fi is required. If the connection drops, GOAT tells you with a notification, and its [Reconnect] button gets you back quickly.
-   - **With a PC:** run the command shown in the guide once on your PC.
+1. **Install** — download the latest `GOAT-x.x.x.apk` from [Releases](../../releases/latest) (or add it to [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-optimization-advanced-tool)). The first time, allow installing apps from unknown sources.
+2. **Grant permission** — the first time you open GOAT, a setup guide walks you through it.
+   - **Without a PC (recommended):** install the free app [Shizuku](https://shizuku.rikka.app/) and connect it as the guide shows (Wi‑Fi needed). If the connection drops, GOAT's notification has a **Reconnect** button.
+   - **With a PC:** run this once.
      ```bash
      adb shell pm grant com.labok.goat android.permission.WRITE_SECURE_SETTINGS
      ```
-3. Pick a feature from Home or the left menu (☰) and turn it on.
+3. **Turn things on** — pick a feature from Home or the ☰ menu.
 
-GOAT checks for updates by itself. When a new version is out, an [Update Now] card appears at the top of Home. Uninstalling removes the permission too, so update by installing over the old version instead of uninstalling first.
+GOAT checks for updates by itself and shows an **Update Now** card on Home. Update by installing over the old version — uninstalling first removes the permission.
 
-## FAQ
+> [!IMPORTANT]
+> GOAT is only published in this repository's Releases (and through Obtainium, which reads them). Copies on other sites or GitHub mirrors are not from us. If you got the APK elsewhere, compare its SHA-256 with the one shown next to the file on the release page.
 
-**Is it safe?**
-GOAT only changes setting values that Galaxy phones already have; it doesn't modify system files. You can undo changes with each feature's [Restore] button or Reset in the ⋮ menu.
+## ❓ FAQ
 
-**My screen size looks wrong. How do I undo it?**
-In Advanced display scale, open the ⋮ menu → Reset → restore the default DPI. If you can't open the app, run `adb shell wm density reset` on a PC.
+<details>
+<summary><b>Is it safe?</b></summary>
 
-**Does it collect my data?**
+GOAT only changes setting values Galaxy phones already have; it doesn't modify system files. Undo changes with each feature's **Restore** button or **Reset** in the ⋮ menu.
+</details>
+
+<details>
+<summary><b>My screen size looks wrong. How do I undo it?</b></summary>
+
+In Advanced display scale, open ⋮ → Reset → restore the default DPI. If you can't open the app, run `adb shell wm density reset` on a PC.
+</details>
+
+<details>
+<summary><b>Does it collect my data?</b></summary>
+
 No. Your usage data and settings stay on your phone. Only when you report a problem is a diagnostic file you chose attached to the email.
+</details>
 
-**Something isn't working.**
-Open the ⋮ menu → Report a Problem. An email with a diagnostic file attached is created for you.
+<details>
+<summary><b>Something isn't working.</b></summary>
 
-## What's new
+Open ⋮ → **Report a Problem**. An email with a diagnostic file attached is created for you. You can also open an [issue](../../issues) or ask in [Discussions](../../discussions).
+</details>
 
-See the [changelog (CHANGELOG.md)](CHANGELOG.md) for what changed in each version (in Korean and English from 1.57.1; earlier versions in Korean only).
+## 📰 What's new
 
-## For developers
+Every version's changes are in the [changelog](CHANGELOG.md) (Korean and English from 1.57.1). Versions ending in `.0` are stable; others are test builds marked as pre-releases.
 
-- Structure: a shared `:core` module, 17 feature modules `:feature:*` (display size, per-app scale, rotation, flex, …), and `:app`, which puts them together. Feature modules depend only on `:core`; a build-time check (WiringTest) enforces this.
-- Build: `./build-apk.sh --release` (runs unit tests). Strings live in `core/src/main/res/values` (English, default) and `values-ko` (Korean); TranslationTest checks that every string has both languages with matching placeholders.
-- Real-device testing is done on a Galaxy Z Fold8 (Android 17).
+<details>
+<summary><b>🛠 For developers</b></summary>
 
-## License
+- **Structure:** a shared `:core` module, 17 feature modules `:feature:*` (display size, per-app scale, rotation, flex, …) and `:app`, which puts them together. Feature modules depend only on `:core`; a build-time check (WiringTest) enforces this.
+- **Build:** `./build-apk.sh --release` (runs unit tests). Strings live in `core/src/main/res/values` (English, default) and `values-ko` (Korean); TranslationTest checks every string has both languages with matching placeholders.
+- **Testing:** real-device checks on a Galaxy Z Fold8 (Android 17).
+</details>
+
+## 📄 License
 
 Copyright (C) 2026 lala5bok
 
-Free software released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0). Anyone can use, modify and redistribute it for free. If you distribute a modified version or a program that includes this code, you must also publish that source code under GPL-3.0. A separate commercial license is available for companies or products that can't meet these terms. Contact: lala5bok@gmail.com
+Free software under the [GNU General Public License v3.0](LICENSE). Anyone can use, modify and redistribute it for free. If you distribute a modified version or a program that includes this code, you must publish that source under GPL-3.0 too. A separate commercial license is available for companies or products that can't meet these terms — contact lala5bok@gmail.com.
 
-Libraries used: AndroidX, Jetpack Compose, HiddenApiBypass and Haze (Apache License 2.0), Shizuku-API (MIT License), libadb-android (GPL-3.0-or-later or Apache License 2.0), spake2-java (LGPL-3.0) and Bouncy Castle (Bouncy Castle License, MIT-style) — all compatible with GPL-3.0.
+<sub>Libraries: AndroidX, Jetpack Compose, HiddenApiBypass and Haze (Apache-2.0), Shizuku-API (MIT), libadb-android (GPL-3.0-or-later or Apache-2.0), spake2-java (LGPL-3.0) and Bouncy Castle (MIT-style) — all compatible with GPL-3.0.</sub>
+
+<p align="center"><br/>If GOAT made your Galaxy nicer to use, a ⭐ helps others find it.</p>
