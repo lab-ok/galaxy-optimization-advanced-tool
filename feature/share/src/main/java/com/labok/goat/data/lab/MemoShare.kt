@@ -25,20 +25,38 @@ import java.util.Locale
 /**
  * 'TXT로 공유'(1.49.0 정식): 다른 앱의 공유 메뉴([com.labok.goat.ui.lab.MemoShareActivity])로 받은 긴 글을
  * 임시 txt 파일로 만들어 다시 공유한다. 메신저는 긴 글을 그대로 보내지 못하는 경우가 있어 파일로 첨부하게 하는 것이 목적이다.
- * 파일은 앱 캐시의 share 폴더에만 두고, 공유를 마치고 돌아오면 지운다.
+ * 파일은 앱 캐시의 share 폴더에만 두고, 만든 지 30분이 지난 파일은 다음 공유 때 지운다.
  */
 object MemoShare {
-    private const val PREFIX = "memo_"
 
-    /** [text]를 임시 txt 파일로 저장하고 공유용 주소를 돌려준다(작업 스레드). */
+    /** [text]를 임시 txt 파일로 저장하고 공유용 주소를 돌려준다(작업 스레드). 이름은 「날짜시간_내용요약.txt」. */
     fun save(context: Context, text: String): Uri {
         val app = context.applicationContext
+        clear(app)
         val dir = File(app.cacheDir, "share").apply { mkdirs() }
-        val stamp = SimpleDateFormat("yyMMdd_HHmmss", Locale.US).format(Date())
-        val file = File(dir, "$PREFIX$stamp.txt").apply { writeText(text) }
+        val name = fileName(text, Date())
+        var file = File(dir, "$name.txt")
+        var n = 2
+        while (file.exists()) file = File(dir, "${name}_${n++}.txt")
+        file.writeText(text)
         LogRepository.from(app).add("TXT로 공유: 임시 파일 저장 (${text.length}자)")
         return FileProvider.getUriForFile(app, "${app.packageName}.files", file)
     }
+
+    /**
+     * 공유 파일 이름(확장자 제외): 「yyMMdd_HHmm_내용요약」. 요약은 글의 첫 줄을 공백 하나로 줄이고 파일 이름에 쓸 수 없는
+     * 문자를 뺀 앞 [SUMMARY_MAX]자다. 받는 사람이 파일 이름만 보고 무슨 글인지 알 수 있게 한다. 쓸 글자가 없으면 날짜시간만.
+     */
+    fun fileName(text: String, at: Date): String {
+        val stamp = SimpleDateFormat("yyMMdd_HHmm", Locale.US).format(at)
+        val first = text.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() }.orEmpty()
+        val clean = first.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), " ").replace(Regex("\\s+"), " ").trim()
+        val cps = clean.codePoints().toArray()
+        val cut = String(cps, 0, minOf(cps.size, SUMMARY_MAX)).trim().trimEnd('.', ',', '·', '-', '_')
+        return if (cut.isEmpty()) stamp else "${stamp}_$cut"
+    }
+
+    private const val SUMMARY_MAX = 20
 
     /** 공유할 파일 하나: 주소와 종류(MIME). */
     data class Shared(val uri: Uri, val mime: String)
@@ -50,6 +68,7 @@ object MemoShare {
      */
     fun saveClip(context: Context, clip: ClipData): List<Shared> {
         val app = context.applicationContext
+        clear(app)
         val out = mutableListOf<Shared>()
         for (i in 0 until clip.itemCount) {
             val item = clip.getItemAt(i)
@@ -71,9 +90,9 @@ object MemoShare {
         val r = context.contentResolver
         val mime = r.getType(uri) ?: clipMimes.firstOrNull { it != ClipDescription.MIMETYPE_TEXT_URILIST && it != "*/*" } ?: "application/octet-stream"
         val ext = MimeTypeMap.getSingleton().getExtensionFromMimeType(mime) ?: "bin"
-        val stamp = SimpleDateFormat("yyMMdd_HHmmss", Locale.US).format(Date())
+        val stamp = SimpleDateFormat("yyMMdd_HHmm", Locale.US).format(Date())
         val shown = runCatching { r.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } }.getOrNull()
-        val base = (shown ?: "clip_$stamp.$ext").replace(Regex("[\\/:*?\"<>|]"), "_")
+        val base = (shown ?: "$stamp.$ext").replace(Regex("[\\/:*?\"<>|]"), "_")
         val dir = File(context.cacheDir, "share").apply { mkdirs() }
         var file = File(dir, base)
         var n = 1
@@ -110,12 +129,17 @@ object MemoShare {
         return Intent.createChooser(send, Copy.text(R.string.labdata_memo_share_txt)).withoutGoat(context)
     }
 
-    /** 공유가 끝나면 임시 파일을 모두 지운다. */
+    /**
+     * 오래된 공유용 임시 파일을 지운다. 공유 창이 닫히는 순간 지우면 받는 앱(메신저 등)이 아직 파일을 읽기 전이라
+     * 첫 전송이 실패했다. 그래서 만든 지 [KEEP_MS]가 지난 파일만 지우고, 새 파일을 만들 때마다 함께 정리한다.
+     */
     fun clear(context: Context) {
-        // share 폴더는 공유용 임시 파일만 두는 곳이라 남은 파일(예전 판이 남긴 것 포함)을 모두 지운다
-        val n = File(context.applicationContext.cacheDir, "share").listFiles()?.count { it.delete() } ?: 0
-        if (n > 0) LogRepository.from(context).add("TXT로 공유: 공유를 마쳐 임시 파일 ${n}개 지움")
+        val cutoff = System.currentTimeMillis() - KEEP_MS
+        val n = File(context.applicationContext.cacheDir, "share").listFiles()?.count { it.lastModified() < cutoff && it.delete() } ?: 0
+        if (n > 0) LogRepository.from(context).add("TXT로 공유: 지난 임시 파일 ${n}개 지움")
     }
+
+    private const val KEEP_MS = 30 * 60 * 1000L
 
     /**
      * 공유 입구를 맞춘다. '클립보드 공유'(빠른 설정 타일, GOAT 아이콘을 길게 누르면 나오는 바로가기)와 다른 앱 공유 메뉴의

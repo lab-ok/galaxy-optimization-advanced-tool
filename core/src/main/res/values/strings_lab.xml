@@ -162,7 +162,6 @@
     <string name="lab_note_char_count">%1$,d chars</string>
     <string name="lab_note_clear">Clear</string>
     <string name="lab_note_paste_direct">Paste Manually</string>
-    <string name="lab_note_temp_cleared">Deleted temporary sharing files</string>
     <string name="lab_note_tile_added">Tile added to Quick settings</string>
     <string name="lab_note_tile_already">Tile is already in Quick settings</string>
     <string name="lab_note_tile_failed">Couldn\'t add the tile. Add it manually in Quick settings edit mode</string>

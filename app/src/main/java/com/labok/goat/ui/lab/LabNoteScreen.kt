@@ -74,12 +74,10 @@ internal fun LabNoteScreen(contentPadding: PaddingValues) {
     val scope = rememberCoroutineScope()
     var text by remember { mutableStateOf("") }
     var sharing by remember { mutableStateOf(false) }
-    // 공유 창에서 돌아오면(보냈든 취소했든) 임시 파일과 글을 지운다
+    // 공유 창에서 돌아오면 글을 비운다. 임시 파일은 받는 앱이 아직 읽는 중일 수 있어 바로 지우지 않는다(30분 뒤 정리)
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        MemoShare.clear(context)
         text = ""
         sharing = false
-        Toast.makeText(context, Copy.text(R.string.lab_note_temp_cleared), Toast.LENGTH_SHORT).show()
     }
     // 화면을 열 때 지난번에 남은 임시 파일이 있으면 지운다
     LaunchedEffect(Unit) { withContext(Dispatchers.IO) { MemoShare.clear(context) } }

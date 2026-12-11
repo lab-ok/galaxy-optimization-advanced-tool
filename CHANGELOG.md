@@ -2,6 +2,18 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.60.9 · 2026-12-11 (시험 / test)
+
+<sub>클립보드 공유가 첫 시도에 실패하던 문제를 고치고, 파일 이름에 날짜·시간과 내용 요약을 넣었습니다(시험 버전). / Clipboard sharing no longer fails on the first try, and shared files are named with the date, time and a summary (test version).</sub>
+
+#### 고침 / Fixed
+
+- <sub>클립보드 공유·TXT로 공유에서 공유 창이 닫히자마자 임시 파일을 지워, 받는 앱이 파일을 읽기 전이면 전송이 실패하던 문제를 고쳤습니다. 임시 파일은 30분이 지난 뒤 다음 공유 때 정리합니다. / Clipboard Share and Share as TXT deleted the temporary file as soon as the share sheet closed, so sending failed if the receiving app had not read it yet. Temporary files are now cleaned up at the next share after 30 minutes.</sub>
+
+#### 변경 / Changed
+
+- <sub>TXT 파일 이름이 「날짜시간_첫 줄 요약.txt」(예: 261211_2105_회의 메모 다음 주 일정.txt)로 바뀌어, 받는 쪽에서 파일 이름만 보고 내용을 알 수 있습니다. / TXT files are now named "date time_summary of the first line.txt" (for example 261211_2105_Meeting notes for next week.txt), so the recipient can tell what the file contains from its name.</sub>
+
 ### GOAT 1.60.8 · 2026-12-11 (시험 / test)
 
 <sub>제스처바로 회전 고정 화면에 기여자를 표시하고, 영어 문구 하나를 고쳤습니다(시험 버전). / Contributor credit on the Gesture Bar Rotation Lock screen and an English wording fix (test version).</sub>

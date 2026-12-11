@@ -59,6 +59,24 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.60.9",
+        "2026-12-11",
+        "클립보드 공유가 첫 시도에 실패하던 문제를 고치고, 파일 이름에 날짜·시간과 내용 요약을 넣었습니다(시험 버전).",
+        listOf("고침" to listOf(
+            "클립보드 공유·TXT로 공유에서 공유 창이 닫히자마자 임시 파일을 지워, 받는 앱이 파일을 읽기 전이면 전송이 실패하던 문제를 고쳤습니다. 임시 파일은 30분이 지난 뒤 다음 공유 때 정리합니다."
+        ), "변경" to listOf(
+            "TXT 파일 이름이 「날짜시간_첫 줄 요약.txt」(예: 261211_2105_회의 메모 다음 주 일정.txt)로 바뀌어, 받는 쪽에서 파일 이름만 보고 내용을 알 수 있습니다."
+        )),
+        en = En(
+            "Clipboard sharing no longer fails on the first try, and shared files are named with the date, time and a summary (test version).",
+            listOf("Fixed" to listOf(
+            "Clipboard Share and Share as TXT deleted the temporary file as soon as the share sheet closed, so sending failed if the receiving app had not read it yet. Temporary files are now cleaned up at the next share after 30 minutes."
+        ), "Changed" to listOf(
+            "TXT files are now named \"date time_summary of the first line.txt\" (for example 261211_2105_Meeting notes for next week.txt), so the recipient can tell what the file contains from its name."
+        ))
+        )
+    ),
+    Release(
         "GOAT 1.60.8",
         "2026-12-11",
         "제스처바로 회전 고정 화면에 기여자를 표시하고, 영어 문구 하나를 고쳤습니다(시험 버전).",

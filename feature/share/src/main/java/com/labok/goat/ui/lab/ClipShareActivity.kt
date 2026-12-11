@@ -13,7 +13,7 @@ import com.labok.goat.ui.text.Copy
  * 클립보드 공유: 클립보드의 글은 TXT로, 이미지·파일은 원본 그대로 곧바로 공유하는 투명 화면. 공유 메뉴가 없는 앱에서 글을 복사만 한 경우에 쓴다.
  * 빠른 설정 타일([TxtShareTileService])이나 GOAT 아이콘을 길게 누른 바로가기에서 연다.
  * 안드로이드는 앞에 떠서 포커스를 받은 앱만 클립보드를 읽게 하므로, 창이 포커스를 받은 뒤에 읽는다.
- * 공유를 마치고 돌아오면 파일을 지우고 닫는다.
+ * 공유를 마치고 돌아오면 닫는다. 파일은 받는 앱이 아직 읽고 있을 수 있어 바로 지우지 않는다([MemoShare.clear]).
  */
 class ClipShareActivity : Activity() {
     private var started = false
@@ -51,10 +51,7 @@ class ClipShareActivity : Activity() {
     @Deprecated("Activity 결과 API")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQUEST) {
-            MemoShare.clear(this)
-            finish()
-        }
+        if (requestCode == REQUEST) finish()
     }
 
     private companion object {

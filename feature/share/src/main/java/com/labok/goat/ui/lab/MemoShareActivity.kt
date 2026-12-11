@@ -25,10 +25,8 @@ class MemoShareActivity : Activity() {
     @Deprecated("Activity 결과 API")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQUEST) {
-            MemoShare.clear(this)
-            finish()
-        }
+        // 받는 앱이 파일을 다 읽기 전일 수 있어 여기서 지우지 않는다(MemoShare.clear가 30분 지난 파일만 정리)
+        if (requestCode == REQUEST) finish()
     }
 
     private companion object {
