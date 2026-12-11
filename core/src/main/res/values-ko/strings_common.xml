@@ -444,4 +444,9 @@
     <string name="settings_language_title">언어</string>
     <string name="settings_language_body">앱에 표시할 언어를 고릅니다.</string>
     <string name="settings_language_system">시스템 언어 따르기</string>
+    <string name="connect_first_title">먼저 연결이 필요합니다</string>
+    <string name="connect_first_body">이 설정은 셸 권한으로 바꿉니다. 한 번 연결하면 다른 기능에서도 그대로 쓰입니다.</string>
+    <string name="connect_tap_hint">아직 연결되지 않았습니다. 스위치를 누르면 연결 방법을 안내합니다.</string>
+    <string name="later">나중에</string>
+    <string name="undo">실행 취소</string>
 </resources>

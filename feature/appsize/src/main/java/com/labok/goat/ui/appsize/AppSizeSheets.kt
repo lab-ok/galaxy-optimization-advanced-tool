@@ -151,16 +151,19 @@ fun AppSizeGuideSheet() {
     }
 }
 
-/** 초기화: 배율을 바꾼 앱을 모두 기본으로. 빨간 경고 뒤 한 번 더 확인한다. */
+/**
+ * 초기화: 배율을 바꾼 앱을 모두 기본으로. 두 번 확인하던 것을 바로 실행하고, 알림에 [실행 취소]를 붙여 되돌릴 수 있게 했다
+ * (확인창 대신 되돌리기, B묶음 261211: NN/g 확인창 남용). [onDone]의 두 번째 값이 실행 취소 동작이다.
+ */
 @Composable
-fun AppSizeResetSheet(onDone: (String) -> Unit) {
+fun AppSizeResetSheet(onDone: (String, (() -> Unit)?) -> Unit) {
     val c = LocalLiquid.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val shizuku by ShizukuAccess.status.collectAsStateWithLifecycle()
     val shell by DensityShell.connected.collectAsStateWithLifecycle()
     val ready = shizuku == ShizukuAccess.State.READY || shell != null
-    // 0 = 처음, 1 = 경고(재확인), 2 = 되돌리는 중
+    // 0 = 처음, 2 = 되돌리는 중(재확인 단계는 실행 취소로 바꿨다)
     var step by remember { mutableIntStateOf(0) }
     var count by remember { mutableStateOf<Int?>(null) }
     LaunchedEffect(ready) { if (ready) count = withContext(Dispatchers.IO) { runCatching { DensityShell.appliedApps(context).size }.getOrNull() } }
@@ -193,18 +196,16 @@ fun AppSizeResetSheet(onDone: (String) -> Unit) {
                         danger = true,
                         enabled = ready && (count ?: 0) > 0,
                         disabledHint = if (!ready) Copy.DISABLED_SHIZUKU else null,
-                        onClick = { step = 1 }
-                    )
-                    1 -> DangerConfirmBox(Copy.APP_SIZE_RESET_WARN) {
-                        LiquidButton(Copy.CANCEL, modifier = Modifier.weight(1f), primary = false, onClick = { step = 0 })
-                        LiquidButton(Copy.APP_SIZE_RESET_ACTION, modifier = Modifier.weight(1f), danger = true, burst = false, onClick = {
+                        onClick = {
                             step = 2
                             scope.launch {
+                                val saved = withContext(Dispatchers.IO) { DensityShell.snapshot(context) }
                                 val n = withContext(Dispatchers.IO) { DensityShell.resetAll(context) }
-                                onDone(Copy.text(R.string.appsize_reset_done_fmt, n))
+                                val app = context.applicationContext
+                                onDone(Copy.text(R.string.appsize_reset_done_fmt, n)) { Thread { DensityShell.restore(app, saved) }.start() }
                             }
-                        })
-                    }
+                        }
+                    )
                     else -> LiquidLoader(stringResource(R.string.appsize_reset_running), Modifier.padding(vertical = Gap.Item))
                 }
             }

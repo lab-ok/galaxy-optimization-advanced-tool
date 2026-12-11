@@ -443,4 +443,9 @@
     <string name="settings_language_title">Language</string>
     <string name="settings_language_body">Choose the language shown in the app.</string>
     <string name="settings_language_system">Use System Language</string>
+    <string name="connect_first_title">Connect first</string>
+    <string name="connect_first_body">This setting is changed with shell access. Once connected, other features can use it too.</string>
+    <string name="connect_tap_hint">Not connected yet. Tap the switch to see how to connect.</string>
+    <string name="later">Later</string>
+    <string name="undo">Undo</string>
 </resources>

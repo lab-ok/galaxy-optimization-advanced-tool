@@ -359,7 +359,6 @@ object Copy {
     val APP_SIZE_ROW_HINT: String get() = s(R.string.app_size_row_hint)
     val APP_SIZE_RESET_TITLE: String get() = s(R.string.app_size_reset_title)
     val APP_SIZE_RESET_BODY: String get() = s(R.string.app_size_reset_body)
-    val APP_SIZE_RESET_WARN: String get() = s(R.string.app_size_reset_warn)
     val APP_SIZE_RESET_ACTION: String get() = s(R.string.app_size_reset_action)
 
     // 표시 크기 적용

@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.components.rememberFirstVisit
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.AppBuild
 import android.database.ContentObserver
@@ -84,9 +85,13 @@ private fun PowerRotateCard() {
         onDispose { context.contentResolver.unregisterContentObserver(observer) }
     }
     val ready = permitted && overlay
+    val firstVisit = rememberFirstVisit("power_rotate")
     GlassCard {
-        PowerRotateArt()
-        Spacer(Modifier.height(Gap.Item))
+        // 소개 그림은 처음 방문에만(B묶음, 261211)
+        if (firstVisit) {
+            PowerRotateArt()
+            Spacer(Modifier.height(Gap.Item))
+        }
         Text(stringResource(R.string.power_rotate_detection_mode), color = c.muted, style = MaterialTheme.typography.labelMedium)
         Spacer(Modifier.height(Gap.Item))
         LiquidSwitchRow(

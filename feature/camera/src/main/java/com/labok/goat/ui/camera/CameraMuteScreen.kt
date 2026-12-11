@@ -1,7 +1,8 @@
 package com.labok.goat.ui.camera
 
+import com.labok.goat.ui.components.rememberFirstVisit
+import com.labok.goat.ui.components.ConnectFirstDialog
 import com.labok.goat.ui.components.CardTitle
-import com.labok.goat.ui.components.NeedShizukuContent
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import android.widget.Toast
@@ -65,6 +66,8 @@ fun CameraMuteScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     val state by CameraMute.status.collectAsStateWithLifecycle()
     var busy by remember { mutableStateOf(false) }
     val ready = shizuku == ShizukuAccess.State.READY
+    // 연결 전에도 스위치를 누를 수 있다. 누르면 그 자리에서 연결을 묻는다(B묶음, 261211)
+    var askConnect by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) { ShizukuAccess.watch(context) }
     // 돌아올 때마다(설정·카메라 앱을 다녀와도) 지금 값을 다시 읽는다
@@ -83,8 +86,11 @@ fun CameraMuteScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
             FeatureCard {
                 CardTitle(Copy.CAMERA_INTRO_TITLE)
                 Text(Copy.CAMERA_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(Gap.Item))
-                ShutterArt()
+                // 소개 그림은 처음 방문에만(B묶음, 261211)
+                if (rememberFirstVisit("camera_mute")) {
+                    Spacer(Modifier.height(Gap.Item))
+                    ShutterArt()
+                }
                 Spacer(Modifier.height(Gap.Item))
                 LiquidSwitchRow(
                     title = Copy.FEATURE_CAMERA_MUTE,
@@ -92,11 +98,12 @@ fun CameraMuteScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                                 CameraMute.State.MUTED -> Copy.CAMERA_STATE_MUTED
                                 CameraMute.State.FORCED -> Copy.CAMERA_STATE_FORCED
                                 CameraMute.State.NONE -> Copy.CAMERA_STATE_NONE
-                                CameraMute.State.UNKNOWN -> Copy.SHIZUKU_STATE_UNKNOWN
+                                CameraMute.State.UNKNOWN -> if (ready) Copy.SHIZUKU_STATE_UNKNOWN else stringResource(R.string.connect_tap_hint)
                             },
                     checked = state == CameraMute.State.MUTED,
-                    enabled = ready && !busy && state != CameraMute.State.NONE,
+                    enabled = !ready || (!busy && state != CameraMute.State.NONE),
                     onChange = { want ->
+                        if (!ready) { askConnect = true; return@LiquidSwitchRow }
                         busy = true
                         scope.launch {
                             val ok = withContext(Dispatchers.IO) { CameraMute.set(context, want, "스위치") }
@@ -115,10 +122,8 @@ fun CameraMuteScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         if (!ready) {
             item(key = "connect") {
                 FeatureCard {
-                    // 공용 연결 내용(「Shizuku 없이 연결」 포함, 261211 전체 검수) 뒤에 PC 명령을 붙인다
-                    NeedShizukuContent(onConnect)
-                    Spacer(Modifier.height(Gap.Section))
-                    Text(Copy.CAMERA_PC_TITLE, color = c.ink)
+                    // 연결은 스위치를 누를 때 묻는다(B묶음, 261211). 연결 없이 PC로 한 번 끄는 길만 여기 둔다
+                    CardTitle(Copy.CAMERA_PC_TITLE)
                     Text(Copy.CAMERA_PC_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(Gap.Item))
                     CommandBox(CameraMute.PC_COMMAND, onCopy = {
@@ -134,6 +139,7 @@ fun CameraMuteScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
             }
         }
     }
+    if (askConnect) ConnectFirstDialog(onConnect = onConnect, onDismiss = { askConnect = false })
 }
 
 /** 사용 방법: 무엇을 하는지, 왜 Shizuku가 필요한지, 재부팅·업데이트 뒤, 되돌리기, 주의. */

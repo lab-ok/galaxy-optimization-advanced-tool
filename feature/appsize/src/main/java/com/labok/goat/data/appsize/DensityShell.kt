@@ -154,6 +154,16 @@ object DensityShell {
     fun appliedApps(context: Context): List<String> = AppList.launcherApps(context).map { it.pkg }.filter { runCatching { get(context, it) > 0 }.getOrDefault(false) }
 
     /** 정해 둔 앱을 모두 기본 크기로 되돌린다. 되돌린 앱 수를 돌려준다. */
+    /** 지금 배율을 바꿔 둔 앱과 그 값(초기화를 실행 취소할 때 되돌릴 기준). */
+    fun snapshot(context: Context): Map<String, Int> =
+        AppList.launcherApps(context).mapNotNull { a -> runCatching { get(context, a.pkg) }.getOrNull()?.takeIf { it > 0 }?.let { a.pkg to it } }.toMap()
+
+    /** [snapshot]으로 받아 둔 배율을 다시 건다(초기화 실행 취소). 되돌린 앱 수. */
+    fun restore(context: Context, saved: Map<String, Int>): Int = saved.count { (pkg, dpi) -> runCatching { set(context, pkg, dpi) }.isSuccess }.also {
+        LogRepository.from(context).add("앱별 화면 배율 초기화 실행 취소: ${it}개 앱을 되돌림")
+        notifyChanged()
+    }
+
     fun resetAll(context: Context): Int = appliedApps(context).count { runCatching { set(context, it, 0) }.isSuccess }.also {
         LogRepository.from(context).add("앱별 화면 배율 초기화: ${it}개 앱을 기본으로")
         notifyChanged()

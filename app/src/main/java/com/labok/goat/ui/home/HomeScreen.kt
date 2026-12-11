@@ -1,5 +1,7 @@
 package com.labok.goat.ui.home
 
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SnackbarDuration
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.runtime.produceState
@@ -203,6 +205,7 @@ internal fun HomeScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val message by vm.messages.collectAsStateWithLifecycle()
     val toast = remember { SnackbarHostState() }
+    val undoLabel = stringResource(R.string.undo)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val c = LocalLiquid.current
@@ -578,7 +581,7 @@ internal fun HomeScreen(
                         )
                     }
                 },
-                snackbarHost = { SnackbarHost(toast) { LiquidToast(it.visuals.message) } }
+                snackbarHost = { SnackbarHost(toast) { d -> LiquidToast(d.visuals.message, d.visuals.actionLabel) { d.performAction() } } }
             ) { inner ->
                 // 기능을 바꾸면 새 화면이 왼쪽(사이드바 쪽)에서 물방울처럼 번지며 덮는다. 이전 화면은 다 덮인 뒤 사라진다.
                 AnimatedContent(
@@ -705,9 +708,13 @@ internal fun HomeScreen(
                     Sheet.ABOUT -> AboutSheet(onMail = { ReportMail.inquiry(context) })
                     Sheet.APP_HELP -> AppSizeHelpSheet(foldable = state.foldable, onConnect = { sheet = Sheet.APP_GUIDE })
                     Sheet.APP_GUIDE -> AppSizeGuideSheet()
-                    Sheet.APP_RESET -> AppSizeResetSheet(onDone = { msg ->
+                    Sheet.APP_RESET -> AppSizeResetSheet(onDone = { msg, undo ->
                         sheet = null
-                        vm.say(msg)
+                        // 실행 취소를 붙인 알림은 조금 더 오래 둔다. 누르면 초기화 전 배율로 되돌린다
+                        scope.launch {
+                            val r = toast.showSnackbar(msg, actionLabel = if (undo != null) undoLabel else null, duration = SnackbarDuration.Long)
+                            if (r == SnackbarResult.ActionPerformed) undo?.invoke()
+                        }
                     })
                     Sheet.POWER_HELP -> PowerRotateHelpSheet()
                     Sheet.SHAKE_HELP -> ShakeRotateHelpSheet()

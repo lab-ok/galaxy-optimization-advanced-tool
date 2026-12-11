@@ -1,10 +1,10 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.ConnectFirstDialog
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.components.LiquidConfirmDialog
-import com.labok.goat.ui.components.NeedShizukuCard
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -66,6 +66,8 @@ fun DozeScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     val shizuku by ShizukuAccess.status.collectAsStateWithLifecycle()
     val state by Doze.status.collectAsStateWithLifecycle()
     val ready = shizuku == ShizukuAccess.State.READY
+    // 연결 전에도 스위치를 누를 수 있다. 누르면 그 자리에서 연결을 묻는다(B묶음, 261211)
+    var askConnect by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     // 누른 쪽으로 스위치를 바로 옮겨 두는 값(셸 명령이 끝나고 상태를 다시 읽을 때까지). 끝나면 읽은 상태를 따른다
     var pending by remember { mutableStateOf<Boolean?>(null) }
@@ -105,11 +107,11 @@ fun DozeScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                     desc = when (state) {
                                 Doze.State.OFF -> Copy.DOZE_STATE_OFF
                                 Doze.State.ON -> Copy.DOZE_STATE_ON
-                                Doze.State.UNKNOWN -> Copy.SHIZUKU_STATE_UNKNOWN
+                                Doze.State.UNKNOWN -> if (ready) Copy.SHIZUKU_STATE_UNKNOWN else stringResource(R.string.connect_tap_hint)
                             },
                     checked = pending ?: (state == Doze.State.OFF),
-                    enabled = ready && !busy && state != Doze.State.UNKNOWN,
-                    onChange = { off -> if (off) confirm = true else apply(off = false) }
+                    enabled = !ready || (!busy && state != Doze.State.UNKNOWN),
+                    onChange = { off -> if (!ready) askConnect = true else if (off) confirm = true else apply(off = false) }
                 )
 
                 // 연결 전에는 아래 연결 카드가 같은 안내를 하므로 숨긴다(261211 전체 검수)
@@ -123,13 +125,6 @@ fun DozeScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                 }
             }
         }
-        if (!ready) {
-            item(key = "connect") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    NeedShizukuCard(onConnect)
-                }
-            }
-        }
         item(key = "caution") {
             FeatureCard {
                 CardTitle(Copy.CAUTION_TITLE)
@@ -139,6 +134,7 @@ fun DozeScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         }
     }
 
+    if (askConnect) ConnectFirstDialog(onConnect = onConnect, onDismiss = { askConnect = false })
     if (confirm) {
         LiquidConfirmDialog(
             title = Copy.FEATURE_DOZE,

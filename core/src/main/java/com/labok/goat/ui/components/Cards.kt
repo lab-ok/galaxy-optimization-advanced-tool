@@ -1,5 +1,6 @@
 package com.labok.goat.ui.components
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.labok.goat.data.shell.GoatConnect
@@ -68,13 +69,14 @@ fun NeedShizukuContent(onConnect: () -> Unit) {
  * 알림 권한이 있어야 페어링 코드를 받으므로 먼저 묻는다. Shizuku 연결 단추 아래 보조 단추로 둔다.
  */
 @Composable
-fun ConnectWithoutShizukuButton() {
+fun ConnectWithoutShizukuButton(onStart: () -> Unit = {}) {
     val context = LocalContext.current
-    val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { GoatConnect.begin(context) }
+    // 알림 권한 창이 닫힌 뒤에 시작하고 나서야 [onStart](대화창 닫기 등)를 부른다. 먼저 닫으면 결과 콜백을 받을 화면이 사라진다
+    val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { GoatConnect.begin(context); onStart() }
     LiquidButton(stringResource(R.string.goat_connect_without_shizuku), primary = false, modifier = Modifier.fillMaxWidth(), onClick = {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) notify.launch(Manifest.permission.POST_NOTIFICATIONS) else GoatConnect.begin(context)
+        ) notify.launch(Manifest.permission.POST_NOTIFICATIONS) else { GoatConnect.begin(context); onStart() }
     })
 }
 
@@ -128,4 +130,27 @@ fun EmptyLine(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun CardTitle(text: String) {
     Text(text, fontWeight = FontWeight.SemiBold, color = LocalLiquid.current.ink, modifier = Modifier.semantics { heading() })
+}
+
+/**
+ * 기능을 켜려는 순간 연결을 묻는 창. 화면에 들어오자마자 연결 카드를 들이밀지 않고,
+ * 스위치를 누를 때 이유와 함께 묻는다(Android 「맥락 속에서 권한 요청」·NN/g 권한 요청). [Shizuku로 연결]·[Shizuku 없이 연결]·[나중에].
+ */
+@Composable
+fun ConnectFirstDialog(onConnect: () -> Unit, onDismiss: () -> Unit) {
+    val c = LocalLiquid.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = SmoothShape(LiquidShape.card),
+        containerColor = c.surface,
+        title = { Text(stringResource(R.string.connect_first_title), color = c.ink, fontWeight = FontWeight.SemiBold) },
+        text = { Text(stringResource(R.string.connect_first_body), color = c.muted) },
+        confirmButton = {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Gap.Item)) {
+                LiquidButton(Copy.SHIZUKU_CONNECT, modifier = Modifier.fillMaxWidth(), onClick = { onDismiss(); onConnect() })
+                ConnectWithoutShizukuButton(onStart = onDismiss)
+                LiquidButton(stringResource(R.string.later), primary = false, modifier = Modifier.fillMaxWidth(), onClick = onDismiss)
+            }
+        }
+    )
 }

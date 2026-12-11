@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.components.rememberFirstVisit
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidAccordion
@@ -158,8 +159,11 @@ fun ShakeRotateScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onCali
             FeatureCard {
                 CardTitle(Copy.SHAKE_INTRO_TITLE)
                 Text(Copy.SHAKE_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(Gap.Item))
-                ShakeTurnArt()
+                // 소개 그림은 처음 방문에만(B묶음, 261211)
+                if (rememberFirstVisit("shake_rotate")) {
+                    Spacer(Modifier.height(Gap.Item))
+                    ShakeTurnArt()
+                }
                 Spacer(Modifier.height(Gap.Item))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {

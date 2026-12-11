@@ -1,10 +1,10 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.ConnectFirstDialog
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.components.LiquidConfirmDialog
-import com.labok.goat.ui.components.NeedShizukuCard
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -66,6 +66,8 @@ fun GosScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     val shizuku by ShizukuAccess.status.collectAsStateWithLifecycle()
     val state by Gos.status.collectAsStateWithLifecycle()
     val ready = shizuku == ShizukuAccess.State.READY
+    // 연결 전에도 스위치를 누를 수 있다. 누르면 그 자리에서 연결을 묻는다(B묶음, 261211)
+    var askConnect by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var confirm by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { ShizukuAccess.watch(context) }
@@ -103,24 +105,17 @@ fun GosScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                         desc = when (state) {
                                     Gos.State.OFF -> Copy.GOS_STATE_OFF
                                     Gos.State.ON -> Copy.GOS_STATE_ON
-                                    else -> Copy.SHIZUKU_STATE_UNKNOWN
+                                    else -> if (ready) Copy.SHIZUKU_STATE_UNKNOWN else stringResource(R.string.connect_tap_hint)
                                 },
                         checked = state == Gos.State.OFF,
-                        enabled = ready && !busy && state != Gos.State.UNKNOWN,
-                        onChange = { off -> if (off) confirm = true else apply(off = false) }
+                        enabled = !ready || (!busy && state != Gos.State.UNKNOWN),
+                        onChange = { off -> if (!ready) askConnect = true else if (off) confirm = true else apply(off = false) }
                     )
                     // 연결 전에는 아래 연결 카드가 같은 안내를 하므로 숨긴다(261211 전체 검수)
                     if (ready) {
                         Spacer(Modifier.height(Gap.Item))
                         Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
                     }
-                }
-            }
-        }
-        if (!ready) {
-            item(key = "connect") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    NeedShizukuCard(onConnect)
                 }
             }
         }
@@ -141,6 +136,7 @@ fun GosScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         }
     }
 
+    if (askConnect) ConnectFirstDialog(onConnect = onConnect, onDismiss = { askConnect = false })
     if (confirm) {
         LiquidConfirmDialog(
             title = Copy.FEATURE_GOS,

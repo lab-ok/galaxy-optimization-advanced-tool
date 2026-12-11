@@ -1,5 +1,6 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.components.rememberFirstVisit
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.ConnectWithoutShizukuButton
 import androidx.compose.ui.platform.LocalConfiguration
@@ -227,9 +228,11 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
                     // 다른 기능 화면과 같은 순서: 제목 → 설명 → 그림
                     CardTitle(Copy.APP_SIZE_INTRO_TITLE)
                     Text(Copy.APP_SIZE_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(Gap.Item))
-                    // 왼쪽 앱만 배율이 바뀌고 오른쪽 앱은 기본 그대로: 기능을 한눈에
-                    AppScaleArt()
+                    // 왼쪽 앱만 배율이 바뀌고 오른쪽 앱은 기본 그대로: 기능을 한눈에. 처음 방문에만(B묶음, 261211)
+                    if (rememberFirstVisit("app_size")) {
+                        Spacer(Modifier.height(Gap.Item))
+                        AppScaleArt()
+                    }
                 }
             }
         }

@@ -2,6 +2,16 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.60.7 · 2026-12-11 (시험 / test)
+
+<sub>연결은 기능을 켤 때 묻고, 자주 쓰는 화면은 더 짧아졌습니다(시험 버전). / Connection is asked when you turn a feature on, and screens you use often are shorter (test version).</sub>
+
+#### 변경 / Changed
+
+- <sub>잠자기·다크 모드·GOS·촬영음 화면에서 연결 카드를 없앴습니다. 연결 전에도 스위치를 누를 수 있고, 누르면 그 자리에서 Shizuku 연결 또는 Shizuku 없이 연결을 고르는 창이 뜹니다. / The connection card is gone from Doze, Dark mode, GOS and Shutter sound. You can tap the switch before connecting, and a dialog lets you connect with or without Shizuku right there.</sub>
+- <sub>기능 화면의 소개 그림은 처음 들어갈 때만 보이고, 다음부터는 접혀 주 스위치가 위로 올라옵니다. 사용 방법은 ⋮ 메뉴에 그대로 있습니다. / Intro illustrations on feature screens show only on your first visit, so the main switch sits higher afterwards. How to use is still in the ⋮ menu.</sub>
+- <sub>앱별 배율 「모두 기본으로」는 두 번 확인하는 대신 바로 실행하고, 알림의 「실행 취소」로 되돌릴 수 있습니다. / Reset all in Per-app Scale now runs right away instead of asking twice, and Undo in the message puts the scales back.</sub>
+
 ### GOAT 1.60.6 · 2026-12-11 (시험 / test)
 
 <sub>글자를 크게 키운 사람과 화면 읽기(TalkBack) 사용자를 위해 다듬었습니다(시험 버전). / Polished for large text and TalkBack users (test version).</sub>

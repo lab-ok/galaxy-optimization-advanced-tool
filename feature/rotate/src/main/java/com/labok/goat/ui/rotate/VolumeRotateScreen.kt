@@ -1,5 +1,6 @@
 package com.labok.goat.ui.rotate
 
+import com.labok.goat.ui.components.rememberFirstVisit
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.NeedSetupCard
@@ -99,8 +100,11 @@ fun VolumeRotateScreen(contentPadding: PaddingValues, permitted: Boolean, onGuid
             FeatureCard {
                 CardTitle(Copy.FEATURE_VOLUME_ROTATE)
                 Text(Copy.VOLUME_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(Gap.Item))
-                VolumeRotateArt()
+                // 소개 그림은 처음 방문에만(B묶음, 261211)
+                if (rememberFirstVisit("volume_rotate")) {
+                    Spacer(Modifier.height(Gap.Item))
+                    VolumeRotateArt()
+                }
                 Spacer(Modifier.height(Gap.Item))
                 LiquidSwitchRow(Copy.VOLUME_ON, Copy.VOLUME_ON_DESC, on, permitted) {
                     if (!VolumeRotate.setEnabled(context, it)) Toast.makeText(context, Copy.LAB_WRITE_FAILED, Toast.LENGTH_SHORT).show()

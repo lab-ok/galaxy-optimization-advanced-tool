@@ -1,5 +1,6 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.rememberFirstVisit
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.liquid.LiquidEmptyState
@@ -128,8 +129,11 @@ fun BloatScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
             FeatureCard {
                 CardTitle(Copy.BLOAT_INTRO_TITLE)
                 Text(Copy.BLOAT_INTRO_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(Gap.Item))
-                CleanupArt()
+                // 소개 그림은 처음 방문에만(B묶음, 261211)
+                if (rememberFirstVisit("bloat")) {
+                    Spacer(Modifier.height(Gap.Item))
+                    CleanupArt()
+                }
                 if (found != null) {
                     Spacer(Modifier.height(Gap.Item))
                     // 숫자 앞은 줄바꿈하지 않는 공백(좁은 폭에서 '0개'만 다음 줄로 떨어졌다)

@@ -1,8 +1,8 @@
 package com.labok.goat.ui.tweaks
 
+import com.labok.goat.ui.components.ConnectFirstDialog
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
-import com.labok.goat.ui.components.NeedShizukuCard
 import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -60,6 +60,8 @@ fun DarkScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     val shizuku by ShizukuAccess.status.collectAsStateWithLifecycle()
     val state by ForceDark.status.collectAsStateWithLifecycle()
     val ready = shizuku == ShizukuAccess.State.READY
+    // 연결 전에도 스위치를 누를 수 있다. 누르면 그 자리에서 연결을 묻는다(B묶음, 261211)
+    var askConnect by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { ShizukuAccess.watch(context) }
     LifecycleResumeEffect(ready) {
@@ -92,25 +94,18 @@ fun DarkScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                 LiquidSwitchRow(
                     Copy.DARK_FORCE_TITLE,
                     when {
-                        state.forced == null -> Copy.SHIZUKU_STATE_UNKNOWN
+                        state.forced == null -> if (ready) Copy.SHIZUKU_STATE_UNKNOWN else stringResource(R.string.connect_tap_hint)
                         state.forced == true && !state.night -> Copy.DARK_FORCE_WAITING
                         state.forced == true -> Copy.DARK_FORCE_ON
                         else -> Copy.DARK_FORCE_OFF
                     },
                     state.forced == true,
-                    ready && !busy && state.forced != null
-                ) { on -> change({ ForceDark.setForced(context, on, "스위치") }, if (on) Copy.DARK_TOAST_FORCE_ON else Copy.DARK_TOAST_FORCE_OFF) }
+                    !ready || (!busy && state.forced != null)
+                ) { on -> if (!ready) askConnect = true else change({ ForceDark.setForced(context, on, "스위치") }, if (on) Copy.DARK_TOAST_FORCE_ON else Copy.DARK_TOAST_FORCE_OFF) }
                 // 연결 전에는 아래 연결 카드가 같은 안내를 하므로 숨긴다(261211 전체 검수)
                 if (ready) {
                     Spacer(Modifier.height(Gap.Item))
                     Text(Copy.SWITCH_KEEP_NOTE, color = c.muted, style = MaterialTheme.typography.labelSmall)
-                }
-            }
-        }
-        if (!ready) {
-            item(key = "connect") {
-                Box(Modifier.widthIn(max = ContentMaxWidth)) {
-                    NeedShizukuCard(onConnect)
                 }
             }
         }
@@ -134,6 +129,7 @@ fun DarkScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
             }
         }
     }
+    if (askConnect) ConnectFirstDialog(onConnect = onConnect, onDismiss = { askConnect = false })
 }
 
 /** 사용 방법. */
