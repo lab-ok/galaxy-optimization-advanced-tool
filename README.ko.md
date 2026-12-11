@@ -9,7 +9,7 @@
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/lab-ok/galaxy-optimization-advanced-tool?label=%EC%B5%9C%EC%8B%A0&color=6E4E75&style=flat-square" alt="최신 버전" /></a>
   <img src="https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 12 이상" />
-  <img src="https://img.shields.io/badge/One%20UI-Galaxy-1428A0?style=flat-square&logo=samsung&logoColor=white" alt="Samsung One UI" />
+  <img src="https://img.shields.io/badge/One%20UI-Galaxy-1428A0?style=flat-square" alt="Samsung One UI" />
   <a href="LICENSE"><img src="https://img.shields.io/github/license/lab-ok/galaxy-optimization-advanced-tool?color=555&style=flat-square" alt="라이선스" /></a>
   <a href="../../stargazers"><img src="https://img.shields.io/github/stars/lab-ok/galaxy-optimization-advanced-tool?color=E3B341&style=flat-square" alt="별" /></a>
 </p>
