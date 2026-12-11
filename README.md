@@ -8,7 +8,6 @@
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/lab-ok/galaxy-optimization-advanced-tool?label=latest&color=6E4E75&style=flat-square" alt="Latest release" /></a>
-  <a href="../../releases"><img src="https://img.shields.io/github/downloads/lab-ok/galaxy-optimization-advanced-tool/total?color=6E4E75&style=flat-square" alt="Downloads" /></a>
   <img src="https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 12+" />
   <img src="https://img.shields.io/badge/One%20UI-Galaxy-1428A0?style=flat-square&logo=samsung&logoColor=white" alt="Samsung One UI" />
   <a href="LICENSE"><img src="https://img.shields.io/github/license/lab-ok/galaxy-optimization-advanced-tool?color=555&style=flat-square" alt="License" /></a>
@@ -35,7 +34,7 @@
 </p>
 
 <details>
-<summary><b>▶ See it in action</b></summary>
+<summary><b>See it in action</b></summary>
 <p align="center"><br/><img src="docs/screenshots/en/tour.gif" width="300" alt="A quick tour: home, display scale, animation speed, shake to rotate, Doze" /></p>
 </details>
 

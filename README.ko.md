@@ -8,7 +8,6 @@
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/lab-ok/galaxy-optimization-advanced-tool?label=%EC%B5%9C%EC%8B%A0&color=6E4E75&style=flat-square" alt="최신 버전" /></a>
-  <a href="../../releases"><img src="https://img.shields.io/github/downloads/lab-ok/galaxy-optimization-advanced-tool/total?label=%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C&color=6E4E75&style=flat-square" alt="다운로드" /></a>
   <img src="https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 12 이상" />
   <img src="https://img.shields.io/badge/One%20UI-Galaxy-1428A0?style=flat-square&logo=samsung&logoColor=white" alt="Samsung One UI" />
   <a href="LICENSE"><img src="https://img.shields.io/github/license/lab-ok/galaxy-optimization-advanced-tool?color=555&style=flat-square" alt="라이선스" /></a>
@@ -35,7 +34,7 @@
 </p>
 
 <details>
-<summary><b>▶ 움직이는 화면으로 보기</b></summary>
+<summary><b>움직이는 화면으로 보기</b></summary>
 <p align="center"><br/><img src="docs/screenshots/tour.gif" width="300" alt="홈·화면 배율·애니메이션 속도·흔들어 회전·잠자기 모드를 차례로 보여 주는 화면" /></p>
 </details>
 
