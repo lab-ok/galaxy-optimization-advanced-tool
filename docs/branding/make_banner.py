@@ -1,10 +1,11 @@
-"""README 배너(영·한) 생성: python3 docs/branding/make_banner.py → banner-en/ko.svg·png. 앱 아이콘은 goat/goat_01.svg."""
+"""README 배너(영·한) 생성: python3 docs/branding/make_banner.py → banner-en/ko.svg·png. 앱 아이콘은 기본 아이콘(톱니 + 염소 옆모습, goat/icon_gear_512.svg — gear_icon.py에서 뽑음)."""
 import re
 from pathlib import Path
 import cairosvg
 
 HERE = Path(__file__).parent
-LOGO = re.sub(r'^<svg[^>]*>', '', (HERE / 'goat/goat_01.svg').read_text()).rsplit('</svg>', 1)[0]
+# 기본 앱 아이콘(톱니 + 염소 옆모습). 그라데이션 id가 배너의 bg와 겹치지 않게 바꾼다
+LOGO = re.sub(r'^<svg[^>]*>', '', (HERE / 'goat/icon_gear_512.svg').read_text()).rsplit('</svg>', 1)[0].replace('id="bg"', 'id="iconbg"').replace('url(#bg)', 'url(#iconbg)')
 
 
 def width(text):
