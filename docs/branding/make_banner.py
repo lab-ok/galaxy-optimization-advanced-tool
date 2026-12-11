@@ -1,4 +1,4 @@
-"""README 배너(영·한) 생성: python3 docs/branding/make_banner.py → banner-en/ko.svg·png. 앱 아이콘은 기본 아이콘(톱니 + 염소 옆모습, goat/icon_gear_512.svg — gear_icon.py에서 뽑음)."""
+"""README 배너(영·한) 생성: python3 docs/branding/make_banner.py → readme-banner-en/ko.svg·png. 앱 아이콘은 기본 아이콘(톱니 + 염소 옆모습, goat/icon_gear_512.svg — gear_icon.py에서 뽑음)."""
 import re
 from pathlib import Path
 import cairosvg
@@ -35,8 +35,8 @@ def banner(lang, sub, tag, chips):
 <text x="434" y="250" font-size="24" fill="#B9A9C0">{tag}</text>
 {chip_svg}
 </svg>'''
-    (HERE / f'banner-{lang}.svg').write_text(svg)
-    cairosvg.svg2png(bytestring=svg.encode(), write_to=str(HERE / f'banner-{lang}.png'), output_width=2560)
+    (HERE / f'readme-banner-{lang}.svg').write_text(svg)
+    cairosvg.svg2png(bytestring=svg.encode(), write_to=str(HERE / f'readme-banner-{lang}.png'), output_width=2560)
 
 
 banner('en', 'Galaxy Optimization Advanced Tool', 'Samsung Galaxy settings One UI hides — with simple switches.',

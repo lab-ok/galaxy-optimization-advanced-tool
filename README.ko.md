@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/branding/banner-ko.png" alt="GOAT — Galaxy Optimization Advanced Tool" width="100%" />
+  <img src="docs/branding/readme-banner-ko.png" alt="GOAT — Galaxy Optimization Advanced Tool" width="100%" />
 </p>
 
 <p align="center">
