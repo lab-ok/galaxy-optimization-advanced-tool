@@ -2,6 +2,18 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.60.8 · 2026-12-11 (시험 / test)
+
+<sub>제스처바로 회전 고정 화면에 기여자를 표시하고, 영어 문구 하나를 고쳤습니다(시험 버전). / Contributor credit on the Gesture Bar Rotation Lock screen and an English wording fix (test version).</sub>
+
+#### 변경 / Changed
+
+- <sub>「제스처바로 회전 고정」 화면 맨 아래에 이 기능을 만든 Arc-Jung 님을 표시합니다. 누르면 GitHub 프로필이 열립니다. / The Gesture Bar Rotation Lock screen now credits its contributor, Arc-Jung, at the bottom. Tap it to open the GitHub profile.</sub>
+
+#### 고침 / Fixed
+
+- <sub>영어 홈 화면에서 켜진 기능이 하나일 때 「1 features on」으로 나오던 문구를 「1 feature on」으로 고쳤습니다. / The English Home screen showed "1 features on" when one feature was on. It now reads "1 feature on".</sub>
+
 ### GOAT 1.60.7 · 2026-12-11 (시험 / test)
 
 <sub>연결은 기능을 켤 때 묻고, 자주 쓰는 화면은 더 짧아졌습니다(시험 버전). / Connection is asked when you turn a feature on, and screens you use often are shorter (test version).</sub>
