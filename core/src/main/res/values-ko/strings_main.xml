@@ -260,6 +260,7 @@
     <string name="home_dash_unsupported">이 기기에서 사용 불가</string>
     <string name="home_external_body_fold_fmt">%1$s 화면 DPI가 %2$d → %3$d%4$s 바뀌었습니다. %5$s</string>
     <string name="home_external_body_single_fmt">DPI가 %1$d → %2$d%3$s 바뀌었습니다. %4$s</string>
+    <string name="home_headline_on_one">기능 1개가 켜져 있습니다</string>
     <string name="home_headline_on_count_fmt">기능 %1$d개가 켜져 있습니다</string>
     <string name="home_open_feature_menu">기능 메뉴 열기</string>
     <string name="home_pill_needed_fmt">%1$s 필요</string>

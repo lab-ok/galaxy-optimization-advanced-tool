@@ -260,6 +260,7 @@
     <string name="home_dash_unsupported">Not available on this device</string>
     <string name="home_external_body_fold_fmt">%1$s screen DPI changed from %2$d to %3$d%4$s. %5$s</string>
     <string name="home_external_body_single_fmt">DPI changed from %1$d to %2$d%3$s. %4$s</string>
+    <string name="home_headline_on_one">1 feature on</string>
     <string name="home_headline_on_count_fmt">%1$d features on</string>
     <string name="home_open_feature_menu">Open Feature Menu</string>
     <string name="home_pill_needed_fmt">%1$s needed</string>

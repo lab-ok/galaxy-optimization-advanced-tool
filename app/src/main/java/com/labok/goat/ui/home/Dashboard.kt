@@ -355,7 +355,12 @@ internal fun Dashboard(
             // 홈 머리: 카드 없이 바탕 위에 바로 놓는 요약(갤럭시 '디바이스 케어'식). 왼쪽 염소, 가운데 상태 한 문장, 오른쪽 켜진 비율 고리,
             // 아래 권한·Shizuku 상태 알약.
             val on = features.count(active)
-            val headline = if (on == 0) Copy.HOME_VIEW_EMPTY_TITLE else stringResource(R.string.home_headline_on_count_fmt, on)
+            val headline = when (on) {
+                0 -> Copy.HOME_VIEW_EMPTY_TITLE
+                // 영어는 하나일 때 단수(「1 features on」이던 것, 261211 README 스크린숏 점검)
+                1 -> stringResource(R.string.home_headline_on_one)
+                else -> stringResource(R.string.home_headline_on_count_fmt, on)
+            }
             val pills: @Composable () -> Unit = {
                 // 폭이 모자라면 다음 줄로 넘긴다
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Gap.Tight * 2), verticalArrangement = Arrangement.spacedBy(Gap.Tight * 2)) {
