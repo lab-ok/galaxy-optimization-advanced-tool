@@ -7,6 +7,15 @@
 GOAT lets you change settings that Galaxy phones either don't offer or normally only allow through PC commands — with simple buttons and switches inside the app. No root needed, and your changes stay after a restart. Free, with no ads.
 
 <p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/lab-ok/galaxy-optimization-advanced-tool?label=Download&style=for-the-badge" alt="Download latest release" height="40" /></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-optimization-advanced-tool"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="40" /></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/en/tour.gif" width="300" alt="A quick tour: home, Fold display scale, animation speed, shake to rotate" />
+</p>
+
+<p align="center">
   <img src="docs/screenshots/en/home.png" width="22%" alt="Home" />
   <img src="docs/screenshots/en/home-dark.png" width="22%" alt="Home (dark mode)" />
   <img src="docs/screenshots/en/shake.png" width="22%" alt="Shake to rotate" />
@@ -44,6 +53,7 @@ Experimental gesture-bar mode uses an ordinary app overlay and a user-granted sy
 ## Getting started
 
 1. Download the latest `GOAT-x.x.x.apk` from [Releases](../../releases/latest) and install it. The first time, you need to allow installing apps from unknown sources.
+   GOAT is only published here (and through Obtainium, which reads these Releases). Copies on other sites or GitHub mirrors are not from us — if you got the APK elsewhere, compare its SHA-256 with the one shown next to the file on the release page.
 2. When you open GOAT for the first time, a **permission setup guide** appears. Just follow the steps on screen.
    - **Without a PC (recommended):** install the free app [Shizuku](https://shizuku.rikka.app/) and connect it as the guide shows. Wi‑Fi is required. If the connection drops, GOAT tells you with a notification, and its [Reconnect] button gets you back quickly.
    - **With a PC:** run the command shown in the guide once on your PC.

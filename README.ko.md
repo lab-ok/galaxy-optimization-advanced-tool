@@ -7,6 +7,11 @@
 갤럭시 기본 설정에는 없거나, 원래는 PC에서 명령어를 입력해야 바꿀 수 있는 설정을 앱 안에서 버튼과 스위치로 바꿀 수 있습니다. 루팅은 필요 없고, 바꾼 설정은 다시 켜도 그대로 유지됩니다. 무료이며 광고가 없습니다.
 
 <p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/lab-ok/galaxy-optimization-advanced-tool?label=%EB%82%B4%EB%A0%A4%EB%B0%9B%EA%B8%B0&style=for-the-badge" alt="최신 버전 내려받기" height="40" /></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-optimization-advanced-tool"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Obtainium으로 받기" height="40" /></a>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/home.png" width="22%" alt="홈" />
   <img src="docs/screenshots/home-dark.png" width="22%" alt="홈(다크 모드)" />
   <img src="docs/screenshots/shake.png" width="22%" alt="흔들어서 화면 회전" />
@@ -44,6 +49,7 @@
 ## 시작하기
 
 1. [Releases](../../releases/latest)에서 최신 `GOAT-x.x.x.apk`를 내려받아 설치합니다. 처음이라면 '출처를 알 수 없는 앱 설치'를 허용해야 합니다.
+   GOAT는 이 저장소의 Releases(그리고 이것을 그대로 읽는 Obtainium)에서만 배포합니다. 다른 사이트나 GitHub 미러에 올라온 파일은 우리가 올린 것이 아니므로, 다른 곳에서 받았다면 릴리스 페이지의 파일 옆에 표시된 SHA-256과 맞는지 확인하세요.
 2. 앱을 처음 열면 **권한 설정 안내**가 나옵니다. 화면을 따라 하면 됩니다.
    - **PC 없이(추천):** 무료 앱 [Shizuku](https://shizuku.rikka.app/)를 깔고 안내대로 연결합니다. Wi-Fi가 필요합니다. 연결이 끊기면 GOAT가 알림으로 알려 주고, 알림의 [다시 연결]로 쉽게 다시 연결할 수 있습니다.
    - **PC로:** 안내에 나오는 명령을 PC에서 한 번만 실행합니다.
