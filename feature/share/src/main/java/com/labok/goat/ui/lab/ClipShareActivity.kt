@@ -23,6 +23,7 @@ class ClipShareActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         started = savedInstanceState?.getBoolean("started") ?: false
+        if (!started) LogRepository.from(applicationContext).add("ClipShare: screen opened")
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

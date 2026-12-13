@@ -59,6 +59,20 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.61.2",
+        "2026-12-14",
+        "클립보드 공유 타일을 처음 누를 때 아무 반응이 없던 문제를 보강했습니다(시험 버전).",
+        listOf("고침" to listOf(
+            "빠른 설정의 클립보드 공유 타일을 처음 누르면 공유 창이 뜨지 않는 경우가 있었습니다. GOAT가 백그라운드에 있을 때도 타일에서 화면을 열 수 있도록 허용했습니다. 진단 기록에는 타일 누름을 받았는지와 화면이 열렸는지를 남깁니다."
+        )),
+        en = En(
+            "Tapping the Clipboard Share tile for the first time no longer does nothing (test version).",
+            listOf("Fixed" to listOf(
+            "The first tap on the Clipboard Share Quick Settings tile sometimes did not open the share sheet. GOAT now allows the tile to open its screen while GOAT is in the background. The diagnostic log records whether the tap was received and whether the screen opened."
+        ))
+        )
+    ),
+    Release(
         "GOAT 1.61.1",
         "2026-12-13",
         "클립보드 공유가 첫 시도에 예전 클립보드 내용을 공유하던 문제를 고쳤습니다(시험 버전).",
