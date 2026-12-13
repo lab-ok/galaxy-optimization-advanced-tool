@@ -2,7 +2,7 @@ package com.labok.goat.ui.appsize
 
 import com.labok.goat.ui.components.rememberFirstVisit
 import com.labok.goat.ui.components.CardTitle
-import com.labok.goat.ui.components.ConnectWithoutShizukuButton
+import com.labok.goat.ui.components.ConnectButtons
 import androidx.compose.ui.platform.LocalConfiguration
 import com.labok.goat.ui.components.EmptyLine
 import com.labok.goat.ui.liquid.LiquidExpand
@@ -246,9 +246,7 @@ fun AppSizeScreen(contentPadding: PaddingValues, onGuide: () -> Unit, onReset: (
                         Spacer(Modifier.height(Gap.Item))
                         Text(Copy.APP_SIZE_CONNECT_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
                         Spacer(Modifier.height(Gap.Item))
-                        LiquidButton(Copy.SHIZUKU_CONNECT, modifier = Modifier.fillMaxWidth(), onClick = onGuide)
-                        Spacer(Modifier.height(Gap.Item))
-                        ConnectWithoutShizukuButton()
+                        ConnectButtons(onShizuku = onGuide)
                     }
                 }
             }

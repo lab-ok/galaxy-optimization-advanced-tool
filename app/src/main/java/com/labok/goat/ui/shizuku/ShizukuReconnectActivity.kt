@@ -1,5 +1,8 @@
 package com.labok.goat.ui.shizuku
 
+import com.labok.goat.data.shell.GoatAdb
+import com.labok.goat.data.shell.GoatConnect
+
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -28,6 +31,12 @@ class ShizukuReconnectActivity : Activity() {
         val canWrite = checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
         val shizuku = packageManager.getLaunchIntentForPackage(ShizukuAccess.PACKAGE)
         when {
+            // GOAT 자체 연결로 페어링한 폰: 무선 디버깅을 켜고 저장한 키로 다시 붙는다. 안 되면 단계 안내가 이어받는다
+            GoatAdb.paired(this) -> {
+                log.add("Reconnect: GOAT pairing found, reconnecting without Shizuku")
+                Toast.makeText(this, Copy.text(R.string.goat_reconnecting), Toast.LENGTH_SHORT).show()
+                GoatConnect.begin(this)
+            }
             !canWrite || shizuku == null -> {
                 log.add("Shizuku 다시 연결: " + (if (!canWrite) "보안 설정 권한 없음" else "Shizuku 없음") + ", 안내 열기")
                 open(Intent(this, MainActivity::class.java))

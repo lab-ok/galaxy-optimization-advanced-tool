@@ -14,7 +14,7 @@
     <string name="lab_ambient_direction_title">빛 방향</string>
     <string name="lab_ambient_mirror_desc">초록과 노랑의 위치가 반대로 보이면 켭니다.</string>
     <string name="lab_ambient_mirror_title">좌우 뒤집기</string>
-    <string name="lab_ambient_mode_body">빛은 펼치기 시작할 때 가장 밝고 90°에서 사라집니다. 펼치는 도중 1.5초간 멈춰 세워 두면 빛이 계속 켜져 있으며, 앱을 열어도 바깥 화면의 색을 따릅니다. 완전히 펼치거나 닫으면 꺼집니다. Shizuku 연결이 필요합니다.</string>
+    <string name="lab_ambient_mode_body">빛은 펼치기 시작할 때 가장 밝고 90°에서 사라집니다. 펼치는 도중 1.5초간 멈춰 세워 두면 빛이 계속 켜져 있으며, 앱을 열어도 바깥 화면의 색을 따릅니다. 완전히 펼치거나 닫으면 꺼집니다. Shizuku나 GOAT 연결이 필요합니다.</string>
     <string name="lab_ambient_mode_desc">펼치기 시작하면 안쪽 화면이 간접등처럼 빛납니다.</string>
     <string name="lab_ambient_mode_title">앰비언트 모드</string>
     <string name="lab_ambient_start_now">지금 켜기</string>
@@ -63,7 +63,7 @@
     <string name="lab_battery_metric_temp">온도</string>
     <string name="lab_battery_metric_unknown">알 수 없음</string>
     <string name="lab_battery_metric_voltage">전압</string>
-    <string name="lab_battery_need_shizuku">Shizuku를 연결하면 사용량과 앱별 순위를 확인할 수 있습니다.</string>
+    <string name="lab_battery_need_shizuku">Shizuku나 GOAT 연결이 되면 사용량과 앱별 순위를 확인할 수 있습니다.</string>
     <string name="lab_battery_parts_hint">기기 전체 사용량을 항목별로 나눈 값이며, 앱 사용량도 포함됩니다.</string>
     <string name="lab_battery_pct_under_one" formatted="false">1% 미만</string>
     <string name="lab_battery_rank_tab_apps">앱별</string>
@@ -125,8 +125,8 @@
     <string name="lab_flex_help_off_title">7. 끄기·되돌리기</string>
     <string name="lab_flex_help_range_body">게이지의 두 핸들을 끌어 범위를 정합니다. 핸들을 길게 누르면 1°씩 조정할 수 있습니다. [%1$s]를 눌러 바로 확인하세요.</string>
     <string name="lab_flex_help_range_title">4. 각도 범위 설정</string>
-    <string name="lab_flex_help_shizuku_body">플렉스 모드로 전환하려면 Shizuku 연결이 필요합니다. 연결 방법은 점 세 개 메뉴의 \'권한 설정\'에서 확인할 수 있습니다. 연결한 뒤에는 맨 위 스위치를 켤 수 있습니다.</string>
-    <string name="lab_flex_help_shizuku_title">2. 먼저 Shizuku 연결</string>
+    <string name="lab_flex_help_shizuku_body">플렉스 모드로 전환하려면 Shizuku나 GOAT 연결이 필요합니다. 연결 방법은 점 세 개 메뉴의 \'권한 설정\'에서 확인할 수 있습니다. 연결한 뒤에는 맨 위 스위치를 켤 수 있습니다.</string>
+    <string name="lab_flex_help_shizuku_title">2. 먼저 Shizuku나 GOAT 연결</string>
     <string name="lab_flex_help_use_body">맨 위 스위치를 켠 뒤 세로 화면 상태에서 펼친 기기를 천천히 접습니다. 각도가 설정 범위에 들어오면 진동과 함께 플렉스 모드가 켜지고, 범위를 벗어나면 원래 화면으로 돌아갑니다. 플렉스 모드가 켜진 뒤에는 기기를 기울이거나 돌려도 해제되지 않습니다. 가로 화면에서 접으면 켜지지 않습니다.</string>
     <string name="lab_flex_help_use_title">3. 켜기와 사용</string>
     <string name="lab_flex_help_what_body">폴드8은 반쯤 접어 세워도 플렉스 모드로 전환되지 않습니다. 이 기능을 켜면 세로 화면에서 기기를 접어 설정한 각도 범위에 들어올 때 GOAT가 플렉스 모드로 전환합니다. 위쪽 화면에는 사용하던 앱이, 아래쪽 화면에는 조작 패널이 표시됩니다.</string>
@@ -248,9 +248,9 @@
     <string name="lab_stats_year_month">%1$d년 %2$d월</string>
     <string name="lab_status_icons_help_limits_body">Android 11부터 시스템 전체를 전체 화면으로 전환하는 설정이 제거되었습니다. GOAT는 보이지 않는 작은 창을 화면 앞에 띄워 상태 표시줄을 숨기며, 이 방식의 특성상 다음 경우에는 상태 표시줄이 표시됩니다.\n• 키보드를 사용하는 동안: 키보드를 닫으면 다시 숨겨집니다.\n• 설정 앱, 권한 요청 창처럼 다른 앱 위에 표시를 허용하지 않는 화면: 해당 화면을 벗어나면 다시 숨겨집니다.\n그래도 표시되면 알림의 [다시 숨기기]를 누르세요.</string>
     <string name="lab_status_icons_help_limits_title">6. Android 11 이상의 제한</string>
-    <string name="lab_status_icons_help_permission_body">고급 화면 배율과 같은 시스템 설정 권한이 필요합니다. 권한을 받는 방법은 점 세 개 메뉴의 \'권한 설정\'에서 확인할 수 있습니다. 마이크·카메라 사용 표시를 변경할 때는 Shizuku 연결도 필요합니다.</string>
+    <string name="lab_status_icons_help_permission_body">고급 화면 배율과 같은 시스템 설정 권한이 필요합니다. 권한을 받는 방법은 점 세 개 메뉴의 \'권한 설정\'에서 확인할 수 있습니다. 마이크·카메라 사용 표시를 변경할 때는 Shizuku나 GOAT 연결도 필요합니다.</string>
     <string name="lab_status_icons_help_permission_title">2. 필요한 권한</string>
-    <string name="lab_status_icons_help_statusbar_body">상태 표시줄 전체를 숨겨 앱이 그 영역까지 사용하게 합니다. 화면 위쪽 가장자리를 아래로 쓸어내리거나 뒤로 가기를 사용하면 잠시 표시되었다가 다시 숨겨집니다. \'다른 앱 위에 표시\' 권한이 필요하며, Shizuku가 연결되어 있으면 GOAT가 이 권한을 직접 허용합니다.</string>
+    <string name="lab_status_icons_help_statusbar_body">상태 표시줄 전체를 숨겨 앱이 그 영역까지 사용하게 합니다. 화면 위쪽 가장자리를 아래로 쓸어내리거나 뒤로 가기를 사용하면 잠시 표시되었다가 다시 숨겨집니다. \'다른 앱 위에 표시\' 권한이 필요하며, Shizuku나 GOAT 연결이 되어 있으면 GOAT가 이 권한을 직접 허용합니다.</string>
     <string name="lab_status_icons_help_statusbar_title">5. 상태 표시줄 숨기기</string>
     <string name="lab_status_icons_help_unhidable_body">One UI 버전에 따라 일부 아이콘은 내부 이름이 달라 숨겨지지 않습니다. 마이크·카메라 사용 표시(초록색 점)는 Android 13 이하에서만 변경할 수 있습니다. Android 14 이상에서는 시스템이 변경을 차단하므로 스위치가 잠깁니다.</string>
     <string name="lab_status_icons_help_unhidable_title">3. 숨겨지지 않는 아이콘</string>

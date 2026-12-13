@@ -129,6 +129,7 @@ The app is available in English and Korean. Change the language in **App Setting
 1. Download `GOAT-x.x.x.apk` from [Releases](../../releases/latest), or add this repository to [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-optimization-advanced-tool), and install it. Android asks you to allow installs from unknown sources the first time.
 2. Open GOAT. If the required permission has not been granted, the setup guide opens automatically. You can also open it by tapping **Get Started** on the **One-time setup needed** card on Home.
 3. Grant the permission with one of the following methods:
+   - **Connect without Shizuku** (step-by-step guidance from 1.61.3): in Permission setup, choose **No Shizuku** and tap **Connect without Shizuku**. GOAT walks through Wi-Fi, Developer options, Wireless debugging and the pairing code, showing the current step in a notification and opening the matching Settings screen. Enter the 6-digit code shown on screen in the notification to finish. No other app or PC is needed. Once connected, GOAT grants `WRITE_SECURE_SETTINGS` and usage access to itself.
    - **PC with USB debugging** (the most reliable method):
      ```bash
      adb shell pm grant com.labok.goat android.permission.WRITE_SECURE_SETTINGS

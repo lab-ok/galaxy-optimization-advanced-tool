@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="labdata_statusbar_no_overlay">No \'Display over other apps\' permission. Connect Shizuku and GOAT will grant it.</string>
-    <string name="labdata_statusbar_need_shizuku">Hiding the status bar requires Shizuku. Without it, the keyboard won\'t appear in other apps while hidden.</string>
+    <string name="labdata_statusbar_no_overlay">No \'Display over other apps\' permission. With Shizuku or the GOAT connection, GOAT grants it.</string>
+    <string name="labdata_statusbar_need_shizuku">Hiding the status bar requires Shizuku or the GOAT connection. Without it, the keyboard won\'t appear in other apps while hidden.</string>
     <string name="labdata_statusbar_channel">Hide status bar</string>
     <string name="labdata_statusbar_notif_title">Hiding the status bar</string>
     <string name="labdata_statusbar_notif_text">Stays hidden even after you go back. Shown while the keyboard is open</string>

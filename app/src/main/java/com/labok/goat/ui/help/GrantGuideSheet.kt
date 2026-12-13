@@ -1,5 +1,6 @@
 package com.labok.goat.ui.help
 
+import com.labok.goat.ui.components.ConnectWithoutShizukuButton
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.liquid.SmoothShape
 import android.content.ActivityNotFoundException
@@ -92,9 +93,10 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun GrantGuideSheet(hasPermission: Boolean, onCopied: () -> Unit) {
     val context = LocalContext.current
-    // 권한 받는 방법: Shizuku(PC 없이, 기본) 또는 PC의 adb
-    var viaShizuku by rememberSaveable { mutableStateOf(true) }
+    // 권한 받는 방법: GOAT 자체 연결(다른 앱 없이, 기본) · Shizuku · PC의 adb
     val shizuku by ShizukuAccess.status.collectAsStateWithLifecycle()
+    var viaGoat by rememberSaveable { mutableStateOf(shizuku == ShizukuAccess.State.NOT_INSTALLED) }
+    var viaShizuku by rememberSaveable { mutableStateOf(shizuku != ShizukuAccess.State.NOT_INSTALLED) }
     var grantError by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { ShizukuAccess.watch(context) }
     // Shizuku가 켜지고 GOAT를 허용하면 바로 권한을 스스로 부여한다(화면은 주기 확인으로 완료를 알아차린다)
@@ -120,7 +122,7 @@ internal fun GrantGuideSheet(hasPermission: Boolean, onCopied: () -> Unit) {
         )
         Spacer(Modifier.height(Gap.Card))
         // PC와 폰 그림은 PC로 할 때만 보인다(Shizuku는 PC 없이 폰만으로 하므로 PC 그림이 오히려 헷갈렸다)
-        if (!viaShizuku || hasPermission) ConnectionIllustration(wireless = connection == GrantGuideContent.Connection.WIRELESS, done = hasPermission)
+        if ((!viaShizuku && !viaGoat) || hasPermission) ConnectionIllustration(wireless = connection == GrantGuideContent.Connection.WIRELESS, done = hasPermission)
 
         AnimatedVisibility(visible = hasPermission, enter = fadeIn() + scaleIn(initialScale = 0.9f)) {
             Column {
@@ -147,23 +149,29 @@ internal fun GrantGuideSheet(hasPermission: Boolean, onCopied: () -> Unit) {
 
         if (!hasPermission) {
             Spacer(Modifier.height(Gap.Section))
-            // 세 가지 방법을 한 줄에서 고른다: Shizuku(PC 없이) · PC 무선 디버깅 · PC USB 케이블
+            // 네 가지 방법을 고른다: Shizuku 없이(GOAT 자체 연결) · Shizuku · PC 무선 디버깅 · PC USB 케이블
             Label(stringResource(R.string.help_guide_method))
-            val method = if (viaShizuku) {
+            val method = if (viaGoat) {
                 0
-            } else if (connection == GrantGuideContent.Connection.WIRELESS) {
+            } else if (viaShizuku) {
                 1
-            } else {
+            } else if (connection == GrantGuideContent.Connection.WIRELESS) {
                 2
+            } else {
+                3
             }
-            Choice(listOf(0, 1, 2), method, { listOf("Shizuku", Copy.text(R.string.help_guide_method_pc_wireless), Copy.text(R.string.help_guide_method_pc_usb))[it] }) {
-                viaShizuku = it == 0
-                if (it == 1) connection = GrantGuideContent.Connection.WIRELESS
-                if (it == 2) connection = GrantGuideContent.Connection.USB
+            Choice(listOf(0, 1, 2, 3), method, {
+                listOf(Copy.text(R.string.help_guide_method_goat), "Shizuku", Copy.text(R.string.help_guide_method_pc_wireless), Copy.text(R.string.help_guide_method_pc_usb))[it]
+            }) {
+                viaGoat = it == 0
+                viaShizuku = it == 1
+                if (it == 2) connection = GrantGuideContent.Connection.WIRELESS
+                if (it == 3) connection = GrantGuideContent.Connection.USB
             }
             Spacer(Modifier.height(Gap.Item))
             Text(
                 listOf(
+                    stringResource(R.string.help_guide_method_goat_body),
                     stringResource(R.string.help_guide_method_shizuku_body),
                     stringResource(R.string.help_guide_method_wireless_body),
                     stringResource(R.string.help_guide_method_usb_body)
@@ -171,6 +179,11 @@ internal fun GrantGuideSheet(hasPermission: Boolean, onCopied: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+        if (!hasPermission && viaGoat) {
+            Spacer(Modifier.height(Gap.Section))
+            // 단계 안내는 GOAT가 알림으로 한다. 연결되면 앱이 권한을 스스로 받고, 이 화면은 주기 확인으로 완료를 알아차린다
+            ConnectWithoutShizukuButton(primary = true)
         }
         if (!hasPermission && viaShizuku) {
             Spacer(Modifier.height(Gap.Section))
@@ -186,7 +199,7 @@ internal fun GrantGuideSheet(hasPermission: Boolean, onCopied: () -> Unit) {
                 )
             }
         }
-        if (!hasPermission && !viaShizuku) {
+        if (!hasPermission && !viaShizuku && !viaGoat) {
             Spacer(Modifier.height(Gap.Item))
             Label(stringResource(R.string.help_guide_pc_os))
             Choice(GrantGuideContent.PcOs.entries, os, { it.label }) { os = it }

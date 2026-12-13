@@ -12,6 +12,6 @@
     <string name="lab_stats_help_store_title">2. 기록 보관</string>
     <string name="lab_stats_help_store_body">Android는 사용 기록을 며칠만 보관하므로 GOAT가 매일 지난 기록을 기기 안 파일에 저장합니다. 저장한 기록은 기기 밖으로 전송하지 않으며, 1년·전체 보기는 저장을 시작한 날부터 집계합니다.</string>
     <string name="lab_stats_help_permission_title">3. 필요한 권한</string>
-    <string name="lab_stats_help_permission_body">사용 기록 접근 권한이 필요합니다. Shizuku가 연결되어 있으면 GOAT가 자동으로 허용하며, 그렇지 않으면 [사용 기록 접근 열기]에서 GOAT를 직접 허용하세요. 충전 횟수와 배터리 사용량은 Shizuku 연결이, 볼륨 버튼 횟수는 볼륨 버튼 회전이 켜져 있어야 집계됩니다.</string>
+    <string name="lab_stats_help_permission_body">사용 기록 접근 권한이 필요합니다. Shizuku나 GOAT 연결이 되어 있으면 GOAT가 자동으로 허용하며, 그렇지 않으면 [사용 기록 접근 열기]에서 GOAT를 직접 허용하세요. 충전 횟수와 배터리 사용량은 Shizuku나 GOAT 연결이, 볼륨 버튼 횟수는 볼륨 버튼 회전이 켜져 있어야 집계됩니다.</string>
     <string name="home_dash_stats_need_access">사용 기록 접근 필요</string>
 </resources>

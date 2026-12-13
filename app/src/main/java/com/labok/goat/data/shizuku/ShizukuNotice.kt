@@ -11,6 +11,7 @@ import android.os.Handler
 import android.os.Looper
 import androidx.core.app.NotificationCompat
 import com.labok.goat.R
+import com.labok.goat.data.shell.GoatAdb
 import com.labok.goat.data.appsize.AppDensityNotifier
 import com.labok.goat.data.camera.CameraMute
 import com.labok.goat.data.lab.AmbientOpen
@@ -55,17 +56,19 @@ object ShizukuNotice {
         }
         if (context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         nm.createNotificationChannel(NotificationChannel(CHANNEL_ID, Copy.text(R.string.shizuku_lost_channel), NotificationManager.IMPORTANCE_DEFAULT))
+        // GOAT 자체 연결로 페어링한 폰이면 Shizuku가 아니라 GOAT가 다시 연결한다는 안내로 바꾼다
+        val goat = GoatAdb.paired(context)
         val open = PendingIntent.getActivity(
             context,
             ID,
             Intent(context, ShizukuReconnectActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val body = Copy.text(R.string.shizuku_lost_text_fmt, names.joinToString(", "))
+        val body = Copy.text(if (goat) R.string.goat_lost_text_fmt else R.string.shizuku_lost_text_fmt, names.joinToString(", "))
         val n = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_goat)
             .setLargeIcon(UiGoat.notificationIcon(context))
-            .setContentTitle(Copy.text(R.string.shizuku_lost_title))
+            .setContentTitle(Copy.text(if (goat) R.string.goat_lost_title else R.string.shizuku_lost_title))
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setContentIntent(open)

@@ -14,7 +14,7 @@
     <string name="lab_ambient_direction_title">Light direction</string>
     <string name="lab_ambient_mirror_desc">Turn on if green and yellow appear swapped.</string>
     <string name="lab_ambient_mirror_title">Flip horizontally</string>
-    <string name="lab_ambient_mode_body">The light is brightest as you start unfolding and fades out at 90°. Hold the phone still for 1.5 s while unfolding and the light stays on, following the cover screen\'s colors even when you open an app. It turns off when fully unfolded or closed. Requires Shizuku.</string>
+    <string name="lab_ambient_mode_body">The light is brightest as you start unfolding and fades out at 90°. Hold the phone still for 1.5 s while unfolding and the light stays on, following the cover screen\'s colors even when you open an app. It turns off when fully unfolded or closed. Requires Shizuku or the GOAT connection.</string>
     <string name="lab_ambient_mode_desc">The main screen glows like ambient lighting as you start to unfold.</string>
     <string name="lab_ambient_mode_title">Ambient mode</string>
     <string name="lab_ambient_start_now">Turn On Now</string>
@@ -63,7 +63,7 @@
     <string name="lab_battery_metric_temp">Temp</string>
     <string name="lab_battery_metric_unknown">Unknown</string>
     <string name="lab_battery_metric_voltage">Voltage</string>
-    <string name="lab_battery_need_shizuku">Connect Shizuku to see usage and the app ranking.</string>
+    <string name="lab_battery_need_shizuku">Connect Shizuku or GOAT to see usage and the app ranking.</string>
     <string name="lab_battery_parts_hint">Total device usage split by component. App usage is included.</string>
     <string name="lab_battery_pct_under_one" formatted="false">Under 1%</string>
     <string name="lab_battery_rank_tab_apps">By App</string>
@@ -125,8 +125,8 @@
     <string name="lab_flex_help_off_title">7. Turn off and restore</string>
     <string name="lab_flex_help_range_body">Drag the gauge\'s two handles to set the range. Long-press a handle to adjust by 1°. Tap [%1$s] to try it right away.</string>
     <string name="lab_flex_help_range_title">4. Set the angle range</string>
-    <string name="lab_flex_help_shizuku_body">Switching to Flex mode requires Shizuku. See \'Permission setup\' in the three-dot menu for how to connect. Once connected, you can turn on the top switch.</string>
-    <string name="lab_flex_help_shizuku_title">2. Connect Shizuku first</string>
+    <string name="lab_flex_help_shizuku_body">Switching to Flex mode requires Shizuku or the GOAT connection. See \'Permission setup\' in the three-dot menu for how to connect. Once connected, you can turn on the top switch.</string>
+    <string name="lab_flex_help_shizuku_title">2. Connect Shizuku or GOAT first</string>
     <string name="lab_flex_help_use_body">Turn on the top switch, then slowly fold the unfolded phone in portrait. When the angle enters the set range, Flex mode turns on with a vibration, and the normal screen returns when it leaves the range. Once Flex mode is on, tilting or rotating the phone won\'t turn it off. It doesn\'t turn on if you fold in landscape.</string>
     <string name="lab_flex_help_use_title">3. Turn on and use</string>
     <string name="lab_flex_help_what_body">The Fold8 doesn\'t switch to Flex mode even when half-folded and standing. With this on, GOAT switches to Flex mode when you fold the phone in portrait into the angle range you set. The app you were using shows on the top half, and a control panel on the bottom half.</string>
@@ -248,9 +248,9 @@
     <string name="lab_stats_year_month">%2$d/%1$d</string>
     <string name="lab_status_icons_help_limits_body">Android 11 removed the setting that made the whole system full screen. GOAT hides the status bar by placing a small invisible window in front of the screen, so by design the status bar still shows in these cases:\n• While using the keyboard: hidden again when you close the keyboard.\n• Screens that don\'t allow display over other apps, like Settings or permission dialogs: hidden again when you leave that screen.\nIf it still shows, tap [Hide Again] in the notification.</string>
     <string name="lab_status_icons_help_limits_title">6. Limits on Android 11 and later</string>
-    <string name="lab_status_icons_help_permission_body">Needs the Modify system settings permission, same as Advanced screen scaling. See \'Permission setup\' in the three-dot menu for how to grant it. Changing the mic and camera use indicator also requires Shizuku.</string>
+    <string name="lab_status_icons_help_permission_body">Needs the Modify system settings permission, same as Advanced screen scaling. See \'Permission setup\' in the three-dot menu for how to grant it. Changing the mic and camera use indicator also requires Shizuku or the GOAT connection.</string>
     <string name="lab_status_icons_help_permission_title">2. Required permission</string>
-    <string name="lab_status_icons_help_statusbar_body">Hides the entire status bar so apps can use that area. Swiping down from the top edge or going back shows it briefly, then it hides again. Needs the \'Display over other apps\' permission. If Shizuku is connected, GOAT grants it for you.</string>
+    <string name="lab_status_icons_help_statusbar_body">Hides the entire status bar so apps can use that area. Swiping down from the top edge or going back shows it briefly, then it hides again. Needs the \'Display over other apps\' permission. With Shizuku or the GOAT connection, GOAT grants it for you.</string>
     <string name="lab_status_icons_help_statusbar_title">5. Hide status bar</string>
     <string name="lab_status_icons_help_unhidable_body">Some icons can\'t be hidden because their internal names differ across One UI versions. The mic and camera use indicator (green dot) can only be changed on Android 13 and earlier. On Android 14 and later the system blocks the change, so the switch is locked.</string>
     <string name="lab_status_icons_help_unhidable_title">3. Icons that can\'t be hidden</string>

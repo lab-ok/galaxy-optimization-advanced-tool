@@ -5,7 +5,7 @@
     <string name="labdata_name_bluetooth">Bluetooth</string>
     <string name="labdata_name_wifi">Wi-Fi</string>
     <string name="labdata_name_nfc">NFC</string>
-    <string name="labdata_need_shizuku">Requires Shizuku.</string>
+    <string name="labdata_need_shizuku">Requires Shizuku or the GOAT connection.</string>
 
     <!-- AmbientOpen: Ambient mode notification -->
     <string name="labdata_ambient_channel">Ambient mode</string>

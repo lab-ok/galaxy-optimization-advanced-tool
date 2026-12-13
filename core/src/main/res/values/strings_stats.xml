@@ -11,6 +11,6 @@
     <string name="lab_stats_help_store_title">2. Data storage</string>
     <string name="lab_stats_help_store_body">Android keeps usage data for only a few days, so GOAT saves past data to a file on your device every day. Saved data never leaves your device. The 1-year and All views count from the day saving started.</string>
     <string name="lab_stats_help_permission_title">3. Required permissions</string>
-    <string name="lab_stats_help_permission_body">Usage access is required. If Shizuku is connected, GOAT grants it automatically; otherwise, allow GOAT in [Open Usage Access]. Charge count and battery usage require Shizuku, and volume button count requires Volume Button Rotation to be on.</string>
+    <string name="lab_stats_help_permission_body">Usage access is required. With Shizuku or the GOAT connection, GOAT grants it automatically; otherwise, allow GOAT in [Open Usage Access]. Charge count and battery usage require Shizuku or the GOAT connection, and volume button count requires Volume Button Rotation to be on.</string>
     <string name="home_dash_stats_need_access">Usage access needed</string>
 </resources>

@@ -21,6 +21,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import com.labok.goat.data.shizuku.ShizukuAccess
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -59,9 +61,30 @@ fun NeedShizukuCard(onConnect: () -> Unit, modifier: Modifier = Modifier) = Glas
 /** [NeedShizukuCard]의 내용. 카드 안에 다른 안내를 더 붙이는 화면(촬영음의 PC 명령 등)이 쓴다. */
 @Composable
 fun NeedShizukuContent(onConnect: () -> Unit) {
-    ActionContent(Copy.NEED_SHIZUKU_TITLE, Copy.NEED_SHIZUKU_BODY, Copy.SHIZUKU_CONNECT, onConnect)
+    val c = LocalLiquid.current
+    CardTitle(Copy.NEED_SHIZUKU_TITLE)
+    Text(Copy.NEED_SHIZUKU_BODY, color = c.muted, style = MaterialTheme.typography.bodySmall)
     Spacer(Modifier.height(Gap.Item))
-    ConnectWithoutShizukuButton()
+    ConnectButtons(onShizuku = onConnect)
+}
+
+/**
+ * 연결 단추 한 쌍: 「Shizuku 없이 연결」(GOAT 자체 연결)과 「Shizuku 연결하기」. Shizuku를 설치하지 않은 사람에게는
+ * 다른 앱 없이 되는 GOAT 연결을 주 단추로, 이미 Shizuku를 쓰는 사람에게는 Shizuku를 주 단추로 둔다.
+ */
+@Composable
+fun ConnectButtons(onShizuku: () -> Unit, onStart: () -> Unit = {}) {
+    val shizuku by ShizukuAccess.status.collectAsState()
+    val hasShizuku = shizuku != ShizukuAccess.State.NOT_INSTALLED
+    Column(verticalArrangement = Arrangement.spacedBy(Gap.Item)) {
+        if (hasShizuku) {
+            LiquidButton(Copy.SHIZUKU_CONNECT, modifier = Modifier.fillMaxWidth(), onClick = { onStart(); onShizuku() })
+            ConnectWithoutShizukuButton(onStart = onStart)
+        } else {
+            ConnectWithoutShizukuButton(onStart = onStart, primary = true)
+            LiquidButton(Copy.SHIZUKU_CONNECT, modifier = Modifier.fillMaxWidth(), primary = false, onClick = { onStart(); onShizuku() })
+        }
+    }
 }
 
 /**
@@ -69,11 +92,11 @@ fun NeedShizukuContent(onConnect: () -> Unit) {
  * 알림 권한이 있어야 페어링 코드를 받으므로 먼저 묻는다. Shizuku 연결 단추 아래 보조 단추로 둔다.
  */
 @Composable
-fun ConnectWithoutShizukuButton(onStart: () -> Unit = {}) {
+fun ConnectWithoutShizukuButton(onStart: () -> Unit = {}, primary: Boolean = false) {
     val context = LocalContext.current
     // 알림 권한 창이 닫힌 뒤에 시작하고 나서야 [onStart](대화창 닫기 등)를 부른다. 먼저 닫으면 결과 콜백을 받을 화면이 사라진다
     val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { GoatConnect.begin(context); onStart() }
-    LiquidButton(stringResource(R.string.goat_connect_without_shizuku), primary = false, modifier = Modifier.fillMaxWidth(), onClick = {
+    LiquidButton(stringResource(R.string.goat_connect_without_shizuku), primary = primary, modifier = Modifier.fillMaxWidth(), onClick = {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) notify.launch(Manifest.permission.POST_NOTIFICATIONS) else { GoatConnect.begin(context); onStart() }
@@ -147,8 +170,7 @@ fun ConnectFirstDialog(onConnect: () -> Unit, onDismiss: () -> Unit) {
         text = { Text(stringResource(R.string.connect_first_body), color = c.muted) },
         confirmButton = {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Gap.Item)) {
-                LiquidButton(Copy.SHIZUKU_CONNECT, modifier = Modifier.fillMaxWidth(), onClick = { onDismiss(); onConnect() })
-                ConnectWithoutShizukuButton(onStart = onDismiss)
+                ConnectButtons(onShizuku = onConnect, onStart = onDismiss)
                 LiquidButton(stringResource(R.string.later), primary = false, modifier = Modifier.fillMaxWidth(), onClick = onDismiss)
             }
         }

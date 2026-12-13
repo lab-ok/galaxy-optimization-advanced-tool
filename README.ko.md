@@ -129,6 +129,7 @@ GOAT(Galaxy Optimization Advanced Tool)는 삼성 갤럭시 기기용 오픈소�
 1. [Releases](../../releases/latest)에서 `GOAT-x.x.x.apk`를 다운로드해 설치하거나, 이 저장소를 [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-optimization-advanced-tool)에 추가해 설치합니다. 처음 설치할 때는 출처를 알 수 없는 앱 설치를 허용해야 합니다.
 2. GOAT를 실행합니다. 필요한 권한이 없으면 권한 설정 안내가 자동으로 열립니다. 홈의 **처음 한 번 설정이 필요합니다** 카드에서 **시작하기**를 눌러 열 수도 있습니다.
 3. 다음 중 한 가지 방법으로 권한을 부여합니다.
+   - **Shizuku 없이 연결**(1.61.3부터 단계 안내): 권한 설정 안내에서 **Shizuku 없이**를 고르고 **Shizuku 없이 연결**을 누릅니다. Wi-Fi 연결, 개발자 옵션, 무선 디버깅, 페어링 코드 순서로 GOAT가 지금 할 일을 알림으로 알리고 해당 설정 화면을 엽니다. 마지막에 화면에 표시된 6자리 코드를 알림에 입력하면 연결됩니다. 다른 앱이나 PC가 필요 없으며, 연결되면 GOAT가 `WRITE_SECURE_SETTINGS`와 사용 기록 접근 권한을 직접 부여합니다.
    - **PC에서 USB 디버깅으로**(가장 안정적인 방법):
      ```bash
      adb shell pm grant com.labok.goat android.permission.WRITE_SECURE_SETTINGS

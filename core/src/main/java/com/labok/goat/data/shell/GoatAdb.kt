@@ -97,6 +97,13 @@ object GoatAdb {
         Settings.Global.putInt(r, "adb_wifi_enabled", 1)
     }.getOrDefault(false)
 
+    /** 「페어링 코드로 기기 페어링」 창이 지금 떠 있는지(그 창이 떠 있는 동안만 페어링 포트가 mDNS에 보인다). */
+    fun pairingDialogOpen(context: Context, timeoutMs: Long = 1_500): Boolean =
+        runCatching { discover(context, AdbMdns.SERVICE_TYPE_TLS_PAIRING, timeoutMs) != null }.getOrDefault(false)
+
+    /** 개발자 옵션이 켜져 있는지(권한 없이 읽을 수 있다). */
+    fun developerOn(context: Context) = Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
+
     /** mDNS로 [type] 서비스 포트를 찾는다. 이 폰 주소에서 열린 것만 받는다(libadb AdbMdns가 거른다). */
     private fun discover(context: Context, type: String, timeoutMs: Long): Int? {
         val port = AtomicInteger(-1)

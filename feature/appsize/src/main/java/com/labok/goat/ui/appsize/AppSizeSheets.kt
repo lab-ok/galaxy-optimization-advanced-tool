@@ -1,5 +1,7 @@
 package com.labok.goat.ui.appsize
 
+import com.labok.goat.ui.components.ConnectButtons
+import com.labok.goat.ui.components.ConnectWithoutShizukuButton
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.liquid.SmoothShape
 import android.widget.Toast
@@ -94,7 +96,7 @@ fun AppSizeHelpSheet(foldable: Boolean = true, onConnect: () -> Unit) {
             stringResource(R.string.appsize_help_reset_body),
             art = { ResetArt() }
         )
-        LiquidButton(Copy.SHIZUKU_CONNECT, modifier = Modifier.fillMaxWidth(), primary = false, onClick = onConnect)
+        ConnectButtons(onShizuku = onConnect)
     }
 }
 
@@ -123,6 +125,9 @@ fun AppSizeGuideSheet() {
             }
             return@SheetColumn
         }
+        // 다른 앱 없이 되는 GOAT 연결을 먼저 둔다. Shizuku 단계 안내는 그 아래에.
+        ConnectWithoutShizukuButton(primary = shizuku == ShizukuAccess.State.NOT_INSTALLED)
+        Spacer(Modifier.height(Gap.Card))
         GlassCard {
             ShizukuGuide(
                 shizuku,

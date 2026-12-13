@@ -2,6 +2,16 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.61.3 · 2026-12-14 (시험 / test)
+
+<sub>Shizuku 없이 연결을 단계 안내 방식으로 바꾸고, 앱 전체의 연결 안내에 GOAT 연결을 넣었습니다(시험 버전). / Connect without Shizuku now guides you step by step, and connection guidance across the app includes the GOAT connection (test version).</sub>
+
+#### 변경 / Changed
+
+- <sub>Shizuku 없이 연결: GOAT가 Wi-Fi, 개발자 옵션, 무선 디버깅, 페어링 코드 순서로 지금 할 일 한 가지만 알림으로 알리고, 알림을 누르면 그 설정 화면을 곧바로 엽니다. 단계를 마치면 GOAT가 알아차리고 다음 단계로 넘어갑니다. 시스템 설정 권한이 이미 있으면 무선 디버깅은 GOAT가 직접 켭니다. / Connect without Shizuku: GOAT walks through Wi-Fi, Developer options, Wireless debugging and the pairing code, showing only the current step in a notification. Tapping the notification opens the matching Settings screen, and GOAT moves on by itself when a step is done. If GOAT already has the system settings permission, it turns on Wireless debugging itself.</sub>
+- <sub>권한 설정 안내에 「Shizuku 없이」 방법을 추가했습니다. Shizuku를 설치하지 않은 기기에서는 이 방법이 기본으로 선택되고, 기능 화면의 연결 단추도 「Shizuku 없이 연결」이 먼저 나옵니다. / Permission setup has a new No Shizuku method. It is selected by default when Shizuku isn't installed, and feature screens show Connect without Shizuku first.</sub>
+- <sub>홈, 기능 화면, 도움말, 권한 설명, 연결 끊김 알림의 안내를 Shizuku나 GOAT 연결 모두에 맞게 고쳤습니다. GOAT 연결로 쓰는 기기에서 연결이 끊기면 알림을 눌러 GOAT가 다시 연결합니다. / Guidance on Home, feature screens, help, permission descriptions and the disconnection notification now covers both Shizuku and the GOAT connection. On devices using the GOAT connection, tapping the disconnection notification makes GOAT reconnect.</sub>
+
 ### GOAT 1.61.2 · 2026-12-14 (시험 / test)
 
 <sub>클립보드 공유 타일을 처음 누를 때 아무 반응이 없던 문제를 보강했습니다(시험 버전). / Tapping the Clipboard Share tile for the first time no longer does nothing (test version).</sub>

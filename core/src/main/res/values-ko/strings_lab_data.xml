@@ -5,7 +5,7 @@
     <string name="labdata_name_bluetooth">블루투스</string>
     <string name="labdata_name_wifi">Wi-Fi</string>
     <string name="labdata_name_nfc">NFC</string>
-    <string name="labdata_need_shizuku">Shizuku 연결이 필요합니다.</string>
+    <string name="labdata_need_shizuku">Shizuku나 GOAT 연결이 필요합니다.</string>
 
     <!-- AmbientOpen: 앰비언트 모드 알림 -->
     <string name="labdata_ambient_channel">앰비언트 모드</string>
