@@ -2,6 +2,14 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.61.1 · 2026-12-13 (시험 / test)
+
+<sub>클립보드 공유가 첫 시도에 예전 클립보드 내용을 공유하던 문제를 고쳤습니다(시험 버전). / Clipboard Share no longer shares older clipboard content on the first try (test version).</sub>
+
+#### 고침 / Fixed
+
+- <sub>클립보드 공유를 열자마자 클립보드를 읽으면, 일부 기기에서 방금 복사한 글 대신 그 전 내용을 공유했습니다. 이제 화면이 뜬 뒤 잠깐 기다렸다가 가장 최근 내용을 읽습니다. 진단 기록에는 읽은 글자 수와 복사된 지 몇 초인지만 남깁니다. / Reading the clipboard the moment Clipboard Share opened could return the previous item instead of the text just copied on some devices. GOAT now waits briefly and reads the latest content. The diagnostic log records only the character count and how long ago it was copied.</sub>
+
 ### GOAT 1.61.0 · 2026-12-11
 
 <sub>Shizuku 없이 연결, 태블릿 화면으로 보기, 절전 중 120Hz 유지를 추가하고, 연결과 화면 사용 흐름을 간결하게 바꿨습니다. / Adds connecting without Shizuku, View as tablet and keeping 120 Hz in power saving, and simplifies connection and screen flows.</sub>
