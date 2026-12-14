@@ -9,16 +9,11 @@ import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.data.appsize.DensityShell
 import android.content.Context
 import android.os.SystemClock
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -47,9 +42,6 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -661,19 +653,7 @@ private fun BlobCard(item: NavItem, status: String, on: Boolean, order: Int, int
     val animateIn = intro && !reduce
     val text = remember { Animatable(if (animateIn) 0f else 1f) }
     val corner = with(d) { LiquidShape.card.toPx() }
-    // 눌러서 다음 화면이 누른 자리에서 물방울로 번지기 시작하면, 처음 몇 프레임 작은 방울이 글자 일부만 덮어 글자가 깨져 보인다.
-    // 번지기 시작하는 순간 카드 글자를 먼저 거둬 방울이 빈 카드 위로 번지게 한다. 곧바로 홈으로 돌아와도 글자가 남게 잠시 뒤 되살린다.
-    var leaving by remember { mutableStateOf(false) }
-    LaunchedEffect(leaving) {
-        if (leaving) {
-            delay(LEAVE_RESET_MS)
-            leaving = false
-        }
-    }
-    val openAt: (Offset) -> Unit = { at ->
-        if (!reduce) leaving = true
-        onClick(at)
-    }
+    val openAt: (Offset) -> Unit = { at -> onClick(at) }
 
     // 등장: 작은 방울 → 카드 모양(차례로)
     LaunchedEffect(box) {
@@ -737,7 +717,7 @@ private fun BlobCard(item: NavItem, status: String, on: Boolean, order: Int, int
             Modifier
                 .padding(Gap.CardPadding)
                 .graphicsLayer {
-                    alpha = if (leaving) 0f else text.value
+                    alpha = text.value
                     translationY = (1f - text.value) * 8.dp.toPx()
                 },
             verticalAlignment = Alignment.CenterVertically
@@ -763,7 +743,6 @@ private fun BlobCard(item: NavItem, status: String, on: Boolean, order: Int, int
 private val MAX_TILE = 240.dp
 
 /** 카드를 눌러 글자를 거둔 뒤 되살리기까지(ms). 번짐 전환(약 0.64초)이 홈을 다 덮은 뒤다. */
-private const val LEAVE_RESET_MS = 1000L
 
 /** 홈이 처음 보인 뒤 이 시간 안에 나타난 카드만 등장 애니메이션을 한다(ms). */
 private const val INTRO_MS = 1200L

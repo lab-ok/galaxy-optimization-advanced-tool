@@ -198,15 +198,23 @@ fun DrawScope.drawGoatRing(clip: Path, color: Color, logoS: Float, phase: Float,
     drawPath(outer, color)
 }
 
-/** 염소 테두리의 움직임: 늘 도는 위상([phase], 7초에 한 바퀴)과 눌렀을 때의 꿀렁임([kick], 스프링으로 출렁이며 0으로 돌아옴). */
+/**
+ * 염소 테두리의 움직임: 도는 위상([phase], 7초에 한 바퀴)과 눌렀을 때의 꿀렁임([kick], 스프링으로 출렁이며 0으로 돌아옴).
+ * 위상은 화면에 들어온 뒤(또는 누른 뒤) [RING_SPIN_MS] 동안만 돌고 천천히 멈춘다. 늘 보이는 장식이 계속 돌면 쉬는 동안에도
+ * 매 프레임 다시 그려 저사양 폰에서 다른 움직임이 버벅인다(1.61.3 실측: 홈이 쉬는 동안 모든 프레임을 그림).
+ */
 class GoatRingState(private val scope: CoroutineScope) {
     val kickAnim = Animatable(0f)
     var phase by mutableFloatStateOf(0f)
         internal set
     val kick: Float get() = kickAnim.value
 
+    /** 누를 때마다 늘어 위상을 다시 돌린다. */
+    internal var wake by mutableIntStateOf(0)
+
     /** 눌렀을 때: 크게 부풀었다가 덜 감쇠된 스프링으로 몇 번 출렁이며 잦아든다. */
     fun poke() {
+        wake++
         scope.launch {
             kickAnim.snapTo(1.4f)
             kickAnim.animateTo(0f, spring(dampingRatio = 0.22f, stiffness = 90f))
@@ -214,8 +222,14 @@ class GoatRingState(private val scope: CoroutineScope) {
     }
 }
 
+/** 테두리 위상이 도는 시간(들어오거나 누른 뒤). 그 뒤 [RING_STOP_MS] 동안 느려지며 멈춘다. */
+private const val RING_SPIN_MS = 6_000L
+private const val RING_STOP_MS = 1_200L
+private const val RING_PERIOD_MS = 7_000f
+
 /**
- * [GoatRingState]를 만든다. 위상은 프레임마다 끊김 없이 돈다. 동작 줄이기가 켜져 있거나 [active]가 아니면 멈춘다.
+ * [GoatRingState]를 만든다. 위상은 실제 시간으로 끊김 없이 돌다가 [RING_SPIN_MS] 뒤 느려지며 멈추고, 누르면 다시 돈다.
+ * 동작 줄이기가 켜져 있거나 [active]가 아니면 멈춘다.
  * 닫힌 사이드바의 머리글도 늘 구성돼 있어, 멈추지 않으면 어느 화면에서든 쉬는 동안 매 프레임 다시 그렸다(1.24.8 점검).
  */
 @Composable
@@ -223,17 +237,23 @@ fun rememberGoatRing(active: Boolean = true): GoatRingState {
     val reduce = LocalReduceMotion.current
     val scope = rememberCoroutineScope()
     val ring = remember { GoatRingState(scope) }
-    LaunchedEffect(reduce, active) {
+    LaunchedEffect(reduce, active, ring.wake) {
         if (reduce) {
             ring.phase = 0f
             return@LaunchedEffect
         }
         if (!active) return@LaunchedEffect
-        val start = withFrameNanos { it }
-        while (true) {
+        val full = (2 * PI).toFloat()
+        var last = withFrameNanos { it }
+        var elapsed = 0L
+        while (elapsed < RING_SPIN_MS + RING_STOP_MS) {
             val now = withFrameNanos { it }
-            // 실제 시간으로 돌린다(7초에 한 바퀴): 시작으로 다시 감아도 위상 배수가 정수라 이어진다
-            ring.phase = (((now - start) / 1_000_000L) % 7000L) / 7000f * (2 * PI).toFloat()
+            val dtMs = (now - last) / 1_000_000L
+            last = now
+            elapsed += dtMs
+            // 도는 동안은 같은 속도, 멈출 때는 속도를 1 → 0으로 부드럽게 줄인다(위상이 튀지 않게 속도를 적분)
+            val speed = if (elapsed <= RING_SPIN_MS) 1f else (1f - (elapsed - RING_SPIN_MS) / RING_STOP_MS.toFloat()).coerceIn(0f, 1f).let { it * it }
+            ring.phase = (ring.phase + dtMs / RING_PERIOD_MS * full * speed) % full
         }
     }
     return ring

@@ -1,11 +1,5 @@
 package com.labok.goat.ui.art
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -55,14 +49,8 @@ enum class GuideScene { DEV_OPTIONS, INSTALL, USB_CONNECT, PAIR, WIRELESS_CONNEC
 fun GuideSceneArt(scene: GuideScene, modifier: Modifier = Modifier) {
     val c = LocalLiquid.current
     val reduce = LocalReduceMotion.current
-    val t0 by rememberInfiniteTransition(label = "scene").animateFloat(
-        0f,
-        1f,
-        infiniteRepeatable(tween(4200, easing = LinearEasing), RepeatMode.Restart),
-        label = "t"
-    )
-    // 애니메이션 제거 설정이면 '결과' 장면에서 멈춘다.
-    val t = if (reduce) 0.92f else t0
+    // 두 번 돈 뒤(애니메이션 제거 설정이면 처음부터) '결과' 장면에서 멈춘다.
+    val t = artLoop(4200, rest = 0.92f)
     val measurer = rememberTextMeasurer()
     val mono = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace, color = c.ink, fontSize = 9.sp)
     val ui = MaterialTheme.typography.labelSmall.copy(color = c.ink)

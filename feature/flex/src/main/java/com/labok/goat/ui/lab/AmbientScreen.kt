@@ -2,6 +2,7 @@ package com.labok.goat.ui.lab
 
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.components.FeatureCard
+import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.SmoothShape
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
@@ -23,12 +24,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -55,12 +54,10 @@ import androidx.compose.ui.unit.dp
 import com.labok.goat.core.R
 import com.labok.goat.data.lab.AmbientOpen
 import com.labok.goat.data.lab.TentDuo
-import com.labok.goat.ui.components.ContentMaxWidth
 import com.labok.goat.ui.components.Gap
 import com.labok.goat.ui.components.Radius
 import com.labok.goat.ui.components.Space
 import com.labok.goat.ui.components.featurePadding
-import com.labok.goat.ui.liquid.GlassCard
 import com.labok.goat.ui.liquid.LiquidButton
 import com.labok.goat.ui.liquid.LiquidSwitchRow
 import com.labok.goat.ui.liquid.LocalLiquid
@@ -109,7 +106,7 @@ fun AmbientScreen(contentPadding: PaddingValues) {
             }
         }
         item(key = "clock") {
-            FeatureCard(Modifier.animateContentSize()) {
+            FeatureCard(Modifier.animateContentSize(tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft))) {
                 LiquidSwitchRow(stringResource(R.string.lab_ambient_clock_title), stringResource(R.string.lab_ambient_clock_desc), clock, enabled = true, onChange = {
                     clock = it
                     AmbientOpen.setClock(context, it)

@@ -256,12 +256,13 @@ internal fun LiquidGoatLogo(size: Dp, modifier: Modifier = Modifier, idle: Boole
 internal const val LOGO_CORNER = 0.5f
 
 /**
- * 쉬는 동안의 출렁임: 3~6초마다 상자 가장자리 한 곳을 안쪽으로 살짝 밀면, 표면장력이 펴고 압력이 되밀며 물결처럼 잦아든다.
- * 염소 물방울도 반대쪽으로 조금 흔들린다. 부른 쪽의 LaunchedEffect가 끝나면(화면을 떠나면) 멈춘다.
+ * 쉬는 동안의 출렁임: 들어온 뒤 3~6초에 상자 가장자리 한 곳을 안쪽으로 살짝 밀면, 표면장력이 펴고 압력이 되밀며 물결처럼 잦아든다.
+ * 염소 물방울도 반대쪽으로 조금 흔들린다. 늘 보이는 장식이라 들어온 뒤 한 번만 출렁인다(계속 출렁이면 쉬는 동안에도 다시 그린다,
+ * 테두리 위상의 RING_SPIN_MS와 같은 까닭). 부른 쪽의 LaunchedEffect가 끝나면(화면을 떠나면) 멈춘다.
  */
 internal suspend fun idleRipple(logo: SoftBlobState, drop: SoftBlobState, cx: () -> Float, cy: () -> Float, logoS: Float) {
     val rnd = Random(System.nanoTime())
-    while (true) {
+    repeat(1) {
         delay(3000L + rnd.nextLong(3000L))
         val a = rnd.nextFloat() * 2f * PI.toFloat()
         val ex = cx() + cos(a) * logoS / 2

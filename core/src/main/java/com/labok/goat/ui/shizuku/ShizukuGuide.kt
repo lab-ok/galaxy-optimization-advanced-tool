@@ -150,7 +150,8 @@ fun ShizukuGuide(
 @Composable
 private fun Step(no: Int, title: String, done: Boolean, active: Boolean, body: @Composable () -> Unit) {
     val c = LocalLiquid.current
-    Row(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
+    // 단계와 단계 사이는 목록 항목 간격(Gap.Card)
+    Row(Modifier.fillMaxWidth().padding(bottom = Gap.Card)) {
         Box(
             Modifier
                 .size(26.dp)
@@ -189,7 +190,8 @@ private fun Step(no: Int, title: String, done: Boolean, active: Boolean, body: @
 private fun SettingsPath(vararg steps: String) {
     val c = LocalLiquid.current
     FlowRow(
-        Modifier.fillMaxWidth().padding(bottom = 6.dp),
+        // 메뉴 길(칩)과 그 아래 글·다음 길 사이는 글 ↔ 조작 간격(Gap.Item)
+        Modifier.fillMaxWidth().padding(bottom = Gap.Item),
         horizontalArrangement = Arrangement.spacedBy(Gap.Tight),
         verticalArrangement = Arrangement.spacedBy(Gap.Tight)
     ) {
@@ -214,7 +216,7 @@ private fun SettingsPath(vararg steps: String) {
 private fun Hint(text: String, warn: Boolean = false) {
     val c = LocalLiquid.current
     // ①②③처럼 여러 줄로 된 순서 설명은 줄마다 살짝 띄워 한 줄씩 읽히게 한다
-    Column(Modifier.padding(bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(Gap.Tight)) {
+    Column(Modifier.padding(bottom = Gap.Tight), verticalArrangement = Arrangement.spacedBy(Gap.Tight)) {
         text.split('\n').forEach { line ->
             Text(line, color = if (warn) c.danger else c.muted, style = MaterialTheme.typography.bodySmall)
         }

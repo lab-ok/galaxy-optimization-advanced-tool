@@ -14,7 +14,6 @@ import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.AppHooks
 import com.labok.goat.ui.components.Section
 import android.Manifest
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -25,12 +24,9 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
@@ -52,7 +48,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
@@ -69,8 +64,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -78,13 +71,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.labok.goat.core.R
 import com.labok.goat.data.notify.Notify
 import com.labok.goat.data.appsize.AppDensityNotifier
-import com.labok.goat.data.appsize.AppList
 import com.labok.goat.data.appsize.AppUsage
 import com.labok.goat.data.appsize.DensityShell
 import com.labok.goat.data.log.LogRepository
@@ -102,7 +93,6 @@ import com.labok.goat.ui.liquid.GlassCard
 import com.labok.goat.ui.liquid.LiquidButton
 import com.labok.goat.ui.liquid.LiquidChips
 import com.labok.goat.ui.liquid.LiquidLoader
-import com.labok.goat.ui.liquid.LiquidSwitch
 import com.labok.goat.ui.liquid.LiquidTextField
 import com.labok.goat.ui.liquid.LocalLiquid
 import com.labok.goat.ui.liquid.LocalReduceMotion
@@ -453,7 +443,7 @@ private fun AppRow(
             Box(Modifier.clip(PillShape).background(fill).padding(Inset.Pill)) {
                 AnimatedContent(
                     value,
-                    transitionSpec = { (slideInVertically { it } + fadeIn()) togetherWith (slideOutVertically { -it } + fadeOut()) },
+                    transitionSpec = { (slideInVertically(tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft)) { it } + fadeIn(tween(LiquidMotion.FADE_IN_MS, easing = LiquidMotion.Ease))) togetherWith (slideOutVertically(tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft)) { -it } + fadeOut(tween(LiquidMotion.FADE_OUT_MS, easing = LiquidMotion.Ease))) },
                     label = "value"
                 ) { v ->
                     Text(

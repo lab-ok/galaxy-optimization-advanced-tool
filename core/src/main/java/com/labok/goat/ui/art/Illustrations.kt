@@ -1,15 +1,9 @@
 package com.labok.goat.ui.art
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -33,13 +27,7 @@ import com.labok.goat.ui.liquid.LocalReduceMotion
 fun ConnectionIllustration(wireless: Boolean, done: Boolean) {
     val c = LocalLiquid.current
     val reduce = LocalReduceMotion.current
-    val t0 by rememberInfiniteTransition(label = "conn").animateFloat(
-        0f,
-        1f,
-        infiniteRepeatable(tween(1800, easing = LinearEasing)),
-        label = "t"
-    )
-    val t = if (reduce) 0.5f else t0
+    val t = artLoop(1800, rest = 0.5f)
     val shape = LocalDeviceShape.current
     Canvas(
         Modifier

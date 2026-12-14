@@ -1,7 +1,12 @@
 package com.labok.goat.ui.help
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
+import androidx.compose.ui.platform.LocalDensity
 import com.labok.goat.ui.components.ConnectWithoutShizukuButton
 import com.labok.goat.ui.components.CardTitle
+import com.labok.goat.ui.liquid.LiquidExpand
+import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.SmoothShape
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -12,13 +17,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -33,7 +34,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
@@ -113,7 +113,7 @@ internal fun GrantGuideSheet(hasPermission: Boolean, onCopied: () -> Unit) {
         if (copyText(context, it, "adb")) onCopied()
     }
 
-    SheetColumn(modifier = Modifier.animateContentSize()) {
+    SheetColumn(modifier = Modifier.animateContentSize(tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft))) {
         Text(Copy.MENU_GUIDE, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = LocalLiquid.current.ink)
         Text(
             stringResource(R.string.help_guide_persist),
@@ -124,7 +124,7 @@ internal fun GrantGuideSheet(hasPermission: Boolean, onCopied: () -> Unit) {
         // PC와 폰 그림은 PC로 할 때만 보인다(Shizuku는 PC 없이 폰만으로 하므로 PC 그림이 오히려 헷갈렸다)
         if ((!viaShizuku && !viaGoat) || hasPermission) ConnectionIllustration(wireless = connection == GrantGuideContent.Connection.WIRELESS, done = hasPermission)
 
-        AnimatedVisibility(visible = hasPermission, enter = fadeIn() + scaleIn(initialScale = 0.9f)) {
+        AnimatedVisibility(visible = hasPermission, enter = fadeIn(tween(LiquidMotion.FADE_IN_MS, easing = LiquidMotion.Ease)) + scaleIn(tween(LiquidMotion.APPEAR_MS, easing = LiquidMotion.Appear), initialScale = 0.9f)) {
             Column {
                 Spacer(Modifier.height(Gap.Item))
                 Surface(
@@ -220,12 +220,13 @@ internal fun GrantGuideSheet(hasPermission: Boolean, onCopied: () -> Unit) {
             }
             Spacer(Modifier.height(Gap.Card))
 
+            // 단계를 넘기면 앞 카드는 흐려지고 새 카드가 아래에서 살짝 떠오른다(옆으로 미는 움직임은 쓰지 않는다, 나타남 규칙)
+            val rise = with(LocalDensity.current) { 8.dp.roundToPx() }
             AnimatedContent(
                 targetState = index.coerceIn(0, steps.lastIndex),
                 transitionSpec = {
-                    val dir = if (targetState > initialState) 1 else -1
-                    (slideInHorizontally { it * dir / 3 } + fadeIn()) togetherWith
-                        (slideOutHorizontally { -it * dir / 3 } + fadeOut())
+                    (slideInVertically(tween(LiquidMotion.APPEAR_MS, easing = LiquidMotion.Appear)) { rise } + fadeIn(tween(LiquidMotion.FADE_IN_MS, easing = LiquidMotion.Ease))) togetherWith
+                        fadeOut(tween(LiquidMotion.FADE_OUT_MS, easing = LiquidMotion.Ease))
                 },
                 label = "step"
             ) { i ->
@@ -282,8 +283,8 @@ private fun TroubleCard(items: List<GrantGuideContent.Trouble>, onCopy: (String)
                 }
                 Icon(Icons.Outlined.KeyboardArrowDown, null, tint = c.muted, modifier = Modifier.graphicsLayer { rotationZ = rot })
             }
-            AnimatedVisibility(expanded, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-                Column(Modifier.padding(bottom = 6.dp)) {
+            LiquidExpand(expanded) {
+                Column(Modifier.padding(bottom = Gap.Item)) {
                     Text(tr.body, color = c.ink, style = MaterialTheme.typography.bodySmall)
                     tr.commands.forEach { cmd ->
                         Spacer(Modifier.height(Gap.Item))

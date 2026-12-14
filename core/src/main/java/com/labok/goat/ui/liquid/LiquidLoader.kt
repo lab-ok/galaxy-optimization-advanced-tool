@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -29,7 +28,7 @@ import kotlin.math.cos
 fun LiquidLoader(label: String, modifier: Modifier = Modifier) {
     val c = LocalLiquid.current
     val reduce = LocalReduceMotion.current
-    val t = if (reduce) 0.5f else realTimeLoop(PERIOD_MS)
+    val t = if (reduce) 0.5f else realTimeLoop(PERIOD_MS, forever = true)
     Column(modifier.fillMaxWidth().semantics { contentDescription = label }, horizontalAlignment = Alignment.CenterHorizontally) {
         Canvas(Modifier.width(150.dp).height(56.dp).goo(c.ink, 6.dp)) {
             val u = size.width / 156f

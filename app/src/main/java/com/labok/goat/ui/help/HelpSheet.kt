@@ -1,18 +1,11 @@
 package com.labok.goat.ui.help
 
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -22,6 +15,7 @@ import com.labok.goat.R
 import com.labok.goat.ui.art.ConnectionIllustration
 import com.labok.goat.ui.art.DensityIllustration
 import com.labok.goat.ui.art.FoldDeviceArt
+import com.labok.goat.ui.art.artLoop
 import com.labok.goat.ui.components.HelpTopic
 import com.labok.goat.ui.components.SheetColumn
 import com.labok.goat.ui.home.UiState
@@ -36,13 +30,8 @@ import com.labok.goat.ui.text.Copy
 internal fun HelpSheet(state: UiState, onOpenGuide: () -> Unit) {
     val c = LocalLiquid.current
     val reduce = LocalReduceMotion.current
-    val t by rememberInfiniteTransition(label = "help").animateFloat(
-        0f,
-        1f,
-        infiniteRepeatable(tween(1600, delayMillis = 1100, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "t"
-    )
-    val anim = if (reduce) 1f else t
+    // 몇 번 오간 뒤 끝 장면(1)에서 멈춘다(쉬는 동안 다시 그리지 않게, ART_PLAY_MS)
+    val anim = artLoop(1600, reverse = true, delayMs = 1100)
     SheetColumn(title = Copy.MENU_HELP) {
         // 다른 사용 방법과 같은 꼴: 제목 → 그림 → 설명(HelpTopic). 폴드가 아니면 두 화면 이야기 대신 DPI 하나만 설명한다.
         if (!state.foldable) {

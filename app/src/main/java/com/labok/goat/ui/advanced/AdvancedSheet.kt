@@ -1,12 +1,8 @@
 package com.labok.goat.ui.advanced
 
 import com.labok.goat.ui.components.CardTitle
+import com.labok.goat.ui.liquid.LiquidExpand
 import com.labok.goat.ui.liquid.SmoothShape
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -20,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -162,7 +157,7 @@ private fun DisplayItem(d: DisplayDensity, state: UiState) {
             }
             Text(if (open) stringResource(R.string.advanced_collapse) else stringResource(R.string.advanced_details), color = c.muted, style = MaterialTheme.typography.labelMedium)
         }
-        AnimatedVisibility(open, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+        LiquidExpand(open) {
             Column {
                 Spacer(Modifier.height(Gap.Item))
                 InfoRow(stringResource(R.string.advanced_display_id), "${d.id}")

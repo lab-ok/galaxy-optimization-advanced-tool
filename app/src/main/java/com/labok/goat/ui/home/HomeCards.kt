@@ -1,7 +1,9 @@
 package com.labok.goat.ui.home
 
+import androidx.compose.animation.core.tween
 import com.labok.goat.ui.components.CardTitle
 import com.labok.goat.ui.liquid.LiquidExpand
+import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.text.Particle
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -181,8 +183,10 @@ internal fun TodoCard(todo: Todo, onAction: (TodoAction) -> Unit) {
     LaunchedEffect(Unit) { shown = true }
     AnimatedVisibility(
         visible = shown,
-        enter = fadeIn() + expandVertically() + scaleIn(initialScale = 0.92f),
-        exit = fadeOut() + shrinkVertically()
+        enter = fadeIn(tween(LiquidMotion.FADE_IN_MS, easing = LiquidMotion.Ease)) +
+            expandVertically(tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft), expandFrom = Alignment.Top) +
+            scaleIn(tween(LiquidMotion.APPEAR_MS, easing = LiquidMotion.Appear), initialScale = 0.92f),
+        exit = fadeOut(tween(LiquidMotion.FADE_OUT_MS, easing = LiquidMotion.Ease)) + shrinkVertically(tween(LiquidMotion.COLLAPSE_MS, easing = LiquidMotion.Soft))
     ) {
         GlassCard(accent = if (todo.blocking) c.ink else null, padding = 16.dp) {
             if (todo.second != null) {

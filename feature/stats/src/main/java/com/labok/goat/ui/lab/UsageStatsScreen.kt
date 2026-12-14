@@ -7,10 +7,8 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeOut
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -34,13 +32,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -57,7 +53,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -92,7 +87,7 @@ import com.labok.goat.ui.liquid.LiquidChips
 import com.labok.goat.ui.liquid.LiquidLoader
 import com.labok.goat.ui.liquid.LocalLiquid
 import com.labok.goat.ui.liquid.Text
-import com.labok.goat.ui.liquid.liquidReveal
+import com.labok.goat.ui.liquid.liquidNav
 import com.labok.goat.ui.nav.NavGlyph
 import com.labok.goat.ui.nav.NavIcon
 import com.labok.goat.ui.text.Copy
@@ -172,8 +167,6 @@ fun UsageStatsScreen(contentPadding: PaddingValues) {
     var page by remember { mutableStateOf<StatsPage?>(null) }
     // 배터리 사용 내역은 탭으로 분리: 사용·배터리 두 탭(배터리 숫자는 배터리 탭에만 둔다)
     var tab by remember { mutableIntStateOf(0) }
-    // 새 보기가 번져 나오는 가로 위치(0 왼쪽 ~ 1 오른쪽): 누른 칩 자리에서 번진다
-    var revealX by remember { mutableFloatStateOf(0.5f) }
     LaunchedEffect(range, back) {
         val v = withContext(Dispatchers.IO) { load(context, range, back) }
         page = StatsPage(range, back, v)
@@ -189,27 +182,21 @@ fun UsageStatsScreen(contentPadding: PaddingValues) {
     ) {
         Box(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().padding(bottom = Gap.Item)) {
             LiquidChips(options = listOf(0, 1), selected = tab, label = { if (it == 0) Copy.text(R.string.lab_stats_tab_usage) else Copy.text(R.string.lab_stats_tab_battery) }, onSelect = {
-                revealX = (it + 0.5f) / 2
                 tab = it
             })
         }
         if (tab == 0) {
             Box(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().padding(bottom = Gap.Item)) {
                 LiquidChips(options = StatsRange.entries, selected = range, label = { Copy.text(it.label) }, onSelect = {
-                    revealX = (it.ordinal + 0.5f) / StatsRange.entries.size
                     range = it
                     back = 0
                 })
             }
             if (range == StatsRange.MONTH || range == StatsRange.YEAR) {
                 PeriodPicker(periodLabel(range, back), canNext = back > 0, onPrev = {
-                    revealX = 0f
                     back++
                 }, onNext = {
-                    if (back > 0) {
-                        revealX = 1f
-                        back--
-                    }
+                    if (back > 0) back--
                 })
                 Spacer(Modifier.height(Gap.Item))
             }
@@ -220,21 +207,19 @@ fun UsageStatsScreen(contentPadding: PaddingValues) {
             LiquidLoader(Copy.LAB_STATS_LOADING)
             return@Column
         }
-        // 탭·기간을 바꾸면 새 보기가 누른 칩 자리에서 물방울로 번져 앞 보기를 덮는다(홈에서 기능 화면으로 갈 때와 같은 전환)
+        // 탭·기간을 바꾸면 앞 보기는 흐려지며 사라지고 새 보기가 떠오른다(홈에서 기능 화면으로 갈 때와 같은 나타남)
         AnimatedContent(
             targetState = if (tab == 1) null else p,
             contentKey = { it?.let { k -> k.range to k.back } },
             transitionSpec = {
-                (EnterTransition.None togetherWith fadeOut(tween(1, delayMillis = 700))).apply { targetContentZIndex = 1f }
+                (EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished).apply { targetContentZIndex = 1f }
             },
             label = "statsPage"
         ) { target ->
-            val entering = remember { transition.currentState == EnterExitState.PreEnter }
-            val reach = with(LocalDensity.current) { LocalConfiguration.current.screenHeightDp.dp.toPx() }
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .liquidReveal(entering, reach = reach) { size -> Offset(size.width * revealX, 0f) }
+                    .liquidNav(this)
                     .background(c.bg),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {

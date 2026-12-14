@@ -1,16 +1,5 @@
 package com.labok.goat.ui.home
 
-import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.SnackbarDuration
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import androidx.compose.runtime.produceState
-import com.labok.goat.ui.tweaks.CoverDpiCard
-import com.labok.goat.data.display.CoverScreen
-import com.labok.goat.ui.liquid.LiquidMotion
-import com.labok.goat.ui.liquid.SmoothShape
-import com.labok.goat.feature.statusbar.StatusBarHideCard
-import com.labok.goat.AppBuild
 import android.Manifest
 import android.content.Context
 import android.hardware.display.DisplayManager
@@ -20,8 +9,8 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -47,7 +36,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.outlined.MoreVert
@@ -59,8 +47,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
@@ -71,19 +61,19 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -99,10 +89,13 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.labok.goat.AppBuild
 import com.labok.goat.R
 import com.labok.goat.background.ExternalChangeNotifier
+import com.labok.goat.data.display.CoverScreen
 import com.labok.goat.data.lab.LabUnlock
 import com.labok.goat.domain.ScreenPolicy
+import com.labok.goat.feature.statusbar.StatusBarHideCard
 import com.labok.goat.ui.about.AboutSheet
 import com.labok.goat.ui.about.ChangelogSheet
 import com.labok.goat.ui.about.PermissionsSheet
@@ -141,24 +134,27 @@ import com.labok.goat.ui.lab.UsageStatsHelpSheet
 import com.labok.goat.ui.lab.UsageStatsScreen
 import com.labok.goat.ui.lab.VoiceScreen
 import com.labok.goat.ui.liquid.LiquidMenu
+import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.liquid.LiquidToast
 import com.labok.goat.ui.liquid.LocalLiquid
 import com.labok.goat.ui.liquid.LocalReduceMotion
+import com.labok.goat.ui.liquid.SmoothShape
 import com.labok.goat.ui.liquid.Text
-import com.labok.goat.ui.liquid.liquidReveal
+import com.labok.goat.ui.liquid.liquidLayerNav
+import com.labok.goat.ui.liquid.liquidNav
 import com.labok.goat.ui.liquid.rememberLiquidHaptics
 import com.labok.goat.ui.nav.FeatureSupport
 import com.labok.goat.ui.nav.GLASS_ALPHA
+import com.labok.goat.ui.nav.NEW_BADGE_NAV
 import com.labok.goat.ui.nav.NavGlyph
 import com.labok.goat.ui.nav.NavItem
 import com.labok.goat.ui.nav.NavSection
-import com.labok.goat.ui.nav.NEW_BADGE_NAV
 import com.labok.goat.ui.nav.NewBadge
 import com.labok.goat.ui.nav.SideDrawerContent
+import com.labok.goat.ui.rotate.PowerRotateHelpSheet
+import com.labok.goat.ui.rotate.PowerRotateScreen
 import com.labok.goat.ui.rotate.ShakeCalibrationSheet
 import com.labok.goat.ui.rotate.ShakeRotateHelpSheet
-import com.labok.goat.ui.rotate.PowerRotateScreen
-import com.labok.goat.ui.rotate.PowerRotateHelpSheet
 import com.labok.goat.ui.rotate.ShakeRotateScreen
 import com.labok.goat.ui.rotate.VolumeRotateHelpSheet
 import com.labok.goat.ui.rotate.VolumeRotateScreen
@@ -169,6 +165,7 @@ import com.labok.goat.ui.tweaks.AnimationHelpSheet
 import com.labok.goat.ui.tweaks.AnimationScreen
 import com.labok.goat.ui.tweaks.BloatHelpSheet
 import com.labok.goat.ui.tweaks.BloatScreen
+import com.labok.goat.ui.tweaks.CoverDpiCard
 import com.labok.goat.ui.tweaks.DarkHelpSheet
 import com.labok.goat.ui.tweaks.DarkScreen
 import com.labok.goat.ui.tweaks.DozeHelpSheet
@@ -184,8 +181,10 @@ import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.haze
 import dev.chrisbanes.haze.hazeChild
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** 이 너비(dp) 이상이면 사이드바를 늘 펼쳐 둔다(폴드 내부 화면·태블릿). */
 private const val WIDE_DP = 600
@@ -234,10 +233,6 @@ internal fun HomeScreen(
         openSheet?.let { n -> runCatching { Sheet.valueOf(n) }.getOrNull() }?.let { sheet = it }
     }
     var flying by remember { mutableStateOf<(() -> Unit)?>(null) }
-    // 다음 화면이 번지기 시작할 자리(홈 카드를 누른 곳, 화면 기준). 사이드바에서 고르면 null.
-    var revealFrom by remember { mutableStateOf<Offset?>(null) }
-    // 기능 화면 영역의 화면 위치(넓은 화면에서는 사이드바만큼 오른쪽). 번짐 시작점을 이 영역 기준으로 바꾼다.
-    var contentOrigin by remember { mutableStateOf(Offset.Zero) }
 
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     // 문의·문제 신고 공통: 진단 파일을 저장하고, 방울이 날아가는 장면 뒤 개발자에게 보내는 메일을 연다(로그 첨부).
@@ -495,7 +490,6 @@ internal fun HomeScreen(
             if (drawer.isOpen) {
                 scope.launch { drawer.close() }
             } else {
-                revealFrom = null
                 feature = NavItem.HOME
                 shown = NavItem.HOME
             }
@@ -503,15 +497,13 @@ internal fun HomeScreen(
         val drawerItems: @Composable () -> Unit = {
             SideDrawerContent(sections, current = feature, visible = wide || drawer.targetValue == DrawerValue.Open, glass = !wide, animateSelection = wide, onAbout = {
                 // 사이드바 맨 아래 '앱 설정': 앱 정보·업데이트·기록 파일·UI 탄성을 모은 화면으로 간다
-                revealFrom = null
                 feature = NavItem.SETTINGS
                 shown = NavItem.SETTINGS
                 scope.launch { drawer.close() }
-            }, onSelect = { item, at ->
-                // 방울이 고른 항목으로 옮겨 가는 동안, 새 화면이 누른 줄에서 번져 나오고 사이드바도 함께 닫힌다(한 동작으로 이어지게).
+            }, onSelect = { item, _ ->
+                // 방울이 고른 항목으로 옮겨 가는 동안 새 화면이 떠오르고 사이드바도 함께 닫힌다(한 동작으로 이어지게).
                 val moved = item != feature
                 if (moved) haptics.segment()
-                revealFrom = at
                 feature = item
                 shown = item
                 scope.launch { drawer.close() }
@@ -583,22 +575,33 @@ internal fun HomeScreen(
                 },
                 snackbarHost = { SnackbarHost(toast) { d -> LiquidToast(d.visuals.message, d.visuals.actionLabel) { d.performAction() } } }
             ) { inner ->
-                // 기능을 바꾸면 새 화면이 왼쪽(사이드바 쪽)에서 물방울처럼 번지며 덮는다. 이전 화면은 다 덮인 뒤 사라진다.
-                AnimatedContent(
-                    targetState = shown,
-                    modifier = Modifier.haze(haze).onGloballyPositioned { contentOrigin = it.positionInRoot() },
-                    transitionSpec = {
-                        (EnterTransition.None togetherWith fadeOut(tween(1, delayMillis = 600))).apply { targetContentZIndex = 1f }
-                    },
-                    label = "feature"
-                ) { f ->
-                    // 처음 그릴 때가 들어오는 중(PreEnter)이면 번짐 전환, 앱을 처음 열 때(Visible)는 그대로 그린다
-                    val entering = remember { transition.currentState == EnterExitState.PreEnter }
+                // 기능을 바꾸면 이전 화면은 0.3초 동안 흐려지며 사라지고, 새 화면은 시작 모습으로 그려진 뒤 프레임이 고르게 흐르면
+                // 아래에서 살짝 떠오른다(원본 웹 UI의 메뉴 이동 나타남). 화면 전체를 자르며 번지던 전환보다 프레임마다 할 일이 적다.
+                // 홈은 가장 자주 돌아오는 화면이라 늘 구성해 두고(기능 화면 아래 칸) 보일 때만 배치한다. 돌아올 때마다 카드 전체를
+                // 새로 구성하던 멈칫(에뮬레이터 UI 스레드 0.1~0.2초, CPU 4분의 1에서 0.5초 안팎)이 없고 스크롤 위치도 그대로 남는다.
+                Box(Modifier.haze(haze)) {
                     Box(
                         Modifier
                             .fillMaxSize()
-                            // 홈 카드를 눌러 왔으면 누른 자리에서, 사이드바에서 왔으면 왼쪽(사이드바 쪽)에서 번진다
-                            .liquidReveal(entering) { size -> revealFrom?.minus(contentOrigin) ?: Offset(0f, size.height * 0.3f) }
+                            .liquidLayerNav(shown == NavItem.HOME)
+                            .background(c.bg)
+                    ) {
+                        Dashboard(inner, state, sections, onOpen = { item, _ ->
+                            feature = item
+                            shown = item
+                        }, onSetup = { sheet = Sheet.GUIDE }, onConnect = { sheet = Sheet.APP_GUIDE })
+                    }
+                AnimatedContent(
+                    targetState = shown.takeIf { it != NavItem.HOME },
+                    transitionSpec = {
+                        (EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished).apply { targetContentZIndex = 1f }
+                    },
+                    label = "feature"
+                ) { f ->
+                    if (f != null) Box(
+                        Modifier
+                            .fillMaxSize()
+                            .liquidNav(this)
                             .background(c.bg)
                     ) {
                         when (f) {
@@ -607,11 +610,7 @@ internal fun HomeScreen(
                             NavItem.POWER_ROTATE -> PowerRotateScreen(inner, onGuide = { sheet = Sheet.GUIDE })
                             NavItem.SHAKE_ROTATE -> ShakeRotateScreen(inner, onGuide = { sheet = Sheet.GUIDE }, onCalibrate = { sheet = Sheet.SHAKE_CALIBRATE })
                             NavItem.CAMERA_MUTE -> CameraMuteScreen(inner, onConnect = { sheet = Sheet.APP_GUIDE })
-                            NavItem.HOME -> Dashboard(inner, state, sections, onOpen = { item, at ->
-                                revealFrom = at
-                                feature = item
-                                shown = item
-                            }, onSetup = { sheet = Sheet.GUIDE }, onConnect = { sheet = Sheet.APP_GUIDE })
+                            NavItem.HOME -> Unit
                             NavItem.ANIMATION -> AnimationScreen(inner, permitted = state.hasPermission, onGuide = { sheet = Sheet.GUIDE })
                             NavItem.APP_CLEANUP -> BloatScreen(inner, onConnect = { sheet = Sheet.APP_GUIDE })
                             NavItem.REFRESH -> RefreshScreen(inner, onConnect = { sheet = Sheet.APP_GUIDE })
@@ -632,16 +631,29 @@ internal fun HomeScreen(
                         }
                     }
                 }
+                }
             }
         }
         // 서랍·시트가 덮으면 뒤 화면을 흐린다(덮개는 반투명이라 흐려진 화면이 살짝 비친다). 동작 줄이기면 바로 바꾼다.
         val reduce = LocalReduceMotion.current
         val covered = sheet != null || (!wide && drawer.targetValue == DrawerValue.Open)
-        val behind by animateDpAsState(if (covered) BEHIND_BLUR else 0.dp, if (reduce) snap() else tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft), label = "behindBlur")
+        val behind = animateDpAsState(if (covered) BEHIND_BLUR else 0.dp, if (reduce) snap() else tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft), label = "behindBlur")
+        // 흐림 값은 그리기 단계(graphicsLayer)에서만 읽는다. Modifier.blur(값)처럼 구성 중에 읽으면 흐려지는 0.3초 동안 매 프레임
+        // 앱 화면 전체를 다시 구성해 시트·서랍이 열릴 때 멈칫했다(에뮬레이터 CPU 4분의 1에서 UI 스레드 1~2.5초).
+        val behindBlur = Modifier.graphicsLayer {
+            val r = behind.value.toPx()
+            if (r > 0f) {
+                renderEffect = BlurEffect(r, r, TileMode.Clamp)
+                clip = true
+            } else {
+                renderEffect = null
+                clip = false
+            }
+        }
         // 줄 세기 화면이 덮는 동안 가려진 홈 카드가 화면 읽기 초점에 잡히지 않게 한다(QA 1차)
         val hideBehind = if (counting) Modifier.clearAndSetSemantics { } else Modifier
         if (wide) {
-            Row(Modifier.fillMaxSize().background(c.bg).blur(behind).then(hideBehind)) {
+            Row(Modifier.fillMaxSize().background(c.bg).then(behindBlur).then(hideBehind)) {
                 drawerItems()
                 Box(Modifier.weight(1f)) { main() }
             }
@@ -650,7 +662,7 @@ internal fun HomeScreen(
                 drawerState = drawer,
                 scrimColor = c.ink.copy(alpha = 0.16f),
                 drawerContent = drawerItems
-            ) { Box(Modifier.blur(behind).then(hideBehind)) { main() } }
+            ) { Box(behindBlur.then(hideBehind)) { main() } }
         }
 
         if (counting) {

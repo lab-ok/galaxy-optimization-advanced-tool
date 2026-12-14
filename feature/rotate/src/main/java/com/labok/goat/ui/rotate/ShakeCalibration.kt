@@ -6,7 +6,6 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
@@ -16,10 +15,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -67,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import com.labok.goat.core.R
 import com.labok.goat.data.log.LogRepository
 import com.labok.goat.data.rotate.ShakeRotate
+import com.labok.goat.ui.liquid.LiquidMotion
 import com.labok.goat.ui.text.Particle
 import com.labok.goat.domain.ShakeRotatePolicy
 import com.labok.goat.ui.components.Gap
@@ -122,7 +120,7 @@ fun ShakeCalibrationSheet(onClose: () -> Unit) {
     }
     // 제목은 다른 시트처럼 왼쪽, 본문(물방울·결과)은 가운데
     // 시작하면 안내 줄이 빠져 시트가 짧아진다: 한 번에 튀지 않게 높이 변화를 부드럽게 잇는다
-    SheetColumn(modifier = Modifier.animateContentSize(), title = Copy.SHAKE_CALIBRATE) {
+    SheetColumn(modifier = Modifier.animateContentSize(tween(LiquidMotion.EXPAND_MS, easing = LiquidMotion.Soft)), title = Copy.SHAKE_CALIBRATE) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 when {
@@ -149,14 +147,14 @@ fun ShakeCalibrationSheet(onClose: () -> Unit) {
             }
             // 물방울 조절 중에는 시작 안내를 접어, 조절바를 움직이며 바로 위 물방울이 바뀌는 것을 함께 보게 한다(1.17.5 전수 점검:
             // 펼친 조절바를 보이려고 굴리면 물방울이 시트 위로 밀려났다). 맞추는 중이면 그대로 둔다
-            AnimatedVisibility(!tuning || running, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            LiquidExpand(!tuning || running) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(Modifier.height(Gap.Item))
                     // 높이 변화는 바깥 시트(animateContentSize) 한 곳에서만 잇는다. AnimatedContent도 기본으로 크기를 따로 움직여
                     // 두 애니메이션이 겹치면서 [시작]을 누를 때 내용이 위로 튀었다가 내려왔다(QA 1차). 여기서는 크기를 바로 맞추고 글자만 바꿔 보인다
                     AnimatedContent(
                         Triple(running, result, failed),
-                        transitionSpec = { (fadeIn() togetherWith fadeOut()).using(SizeTransform(clip = false) { _, _ -> snap() }) },
+                        transitionSpec = { (fadeIn(tween(LiquidMotion.FADE_IN_MS, easing = LiquidMotion.Ease)) togetherWith fadeOut(tween(LiquidMotion.FADE_OUT_MS, easing = LiquidMotion.Ease))).using(SizeTransform(clip = false) { _, _ -> snap() }) },
                         label = "calibrate"
                     ) { (run, level, fail) ->
                         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {

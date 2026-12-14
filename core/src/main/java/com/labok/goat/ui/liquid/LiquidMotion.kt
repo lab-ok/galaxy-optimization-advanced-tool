@@ -45,4 +45,6 @@ object LiquidMotion {
     const val APPEAR_MS = 600
     /** 화면 전환 번짐 0.7초 Reveal */
     const val REVEAL_MS = 700
+    /** 메뉴 이동에서 이전 화면이 사라지는 시간 0.3초 Ease(새 화면은 [APPEAR_MS] 나타남) */
+    const val NAV_OUT_MS = 300
 }

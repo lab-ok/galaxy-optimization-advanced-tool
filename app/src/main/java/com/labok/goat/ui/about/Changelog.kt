@@ -59,6 +59,28 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.61.4",
+        "2026-12-14",
+        "화면 전환과 움직임을 다듬어 저사양 폰에서도 덜 끊기게 했습니다(시험 버전).",
+        listOf("변경" to listOf(
+            "기능 화면으로 갈 때 이전 화면은 흐려지며 사라지고, 새 화면은 아래에서 살짝 떠오릅니다. 화면 전체를 물방울로 자르며 번지던 전환보다 프레임마다 할 일이 적습니다.",
+            "홈으로 돌아올 때 카드를 처음부터 다시 그리지 않아 멈칫하지 않고, 보던 스크롤 위치도 그대로 남습니다.",
+            "설명 그림과 염소 로고는 화면에 들어온 뒤 몇 초만 움직이고 멈춥니다. 가만히 보고 있을 때 화면을 계속 다시 그리지 않아 배터리를 덜 쓰고 스크롤과 누름이 덜 끊깁니다. 화면을 다시 열거나 염소를 누르면 다시 움직입니다.",
+            "시트와 메뉴를 열고 닫을 때 뒤 화면이 흐려지는 동안 앱 전체를 다시 그리던 것을 고쳐, 시트가 더 매끄럽게 열리고 닫힙니다.",
+            "펼침, 나타남, 단계 넘김의 움직임을 앱 전체에서 같은 시간과 곡선으로 맞추고, 권한 안내 단계 사이 간격을 다른 화면과 같게 맞췄습니다."
+        )),
+        en = En(
+            "Screen transitions and motion are smoother, including on low-end phones (test version).",
+            listOf("Changed" to listOf(
+            "Opening a feature screen now fades out the previous screen while the new one rises gently into place. This does less work per frame than the old full-screen blob reveal.",
+            "Going back to Home no longer rebuilds every card, so there is no hitch, and the scroll position is kept.",
+            "Illustrations and the goat logo move for a few seconds after they appear, then settle. The screen no longer redraws while you are just looking at it, which saves battery and keeps scrolling and taps smooth. Reopening the screen or tapping the goat starts them again.",
+            "Sheets and menus no longer redraw the whole app while the screen behind them blurs, so they open and close more smoothly.",
+            "Expand, appear and step-change animations now share the same timing and curves across the app, and the spacing between permission-guide steps matches other screens."
+        ))
+        )
+    ),
+    Release(
         "GOAT 1.61.3",
         "2026-12-14",
         "Shizuku 없이 연결을 단계 안내 방식으로 바꾸고, 앱 전체의 연결 안내에 GOAT 연결을 넣었습니다(시험 버전).",
