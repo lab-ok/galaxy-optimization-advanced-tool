@@ -24,6 +24,7 @@ object RefreshRate {
     const val MIN = "min_refresh_rate"
     const val MODE = "refresh_rate_mode"
     private const val PREF = "refresh_rate"
+    private const val TOP_SEEN = "top_seen"
     private val lock = Any()
 
     /** 고를 수 있는 방식. */
@@ -41,8 +42,20 @@ object RefreshRate {
         return d?.supportedModes?.map { it.refreshRate.roundToInt() }?.distinct()?.sorted().orEmpty()
     }
 
-    /** 최고 주사율(바꿀 수 있는 기기인지는 이 값이 60보다 큰지로 본다). */
-    fun max(context: Context) = rates(context).maxOrNull() ?: 60
+    /**
+     * 최고 주사율(바꿀 수 있는 기기인지는 이 값이 60보다 큰지로 본다). 삼성 절전 모드는 화면이 60Hz 모드만 알려 주므로,
+     * 60Hz보다 높은 값을 본 적이 있으면 기억해 두고 그 값을 쓴다(S23 진단: 절전 중 고르기가 「최고 60Hz」로 거절됨).
+     */
+    fun max(context: Context): Int {
+        val p = context.getSharedPreferences(PREF, Context.MODE_PRIVATE)
+        val seen = rates(context).maxOrNull() ?: 60
+        val kept = p.getInt(TOP_SEEN, 0)
+        if (seen > 60 && seen != kept) p.edit().putInt(TOP_SEEN, seen).apply()
+        return top(seen, kept)
+    }
+
+    /** [max]의 판정(시험할 수 있게 뗐다). [seen]은 지금 화면이 알려 준 최고값, [kept]는 예전에 본 60Hz 초과 최고값(없으면 0). */
+    fun top(seen: Int, kept: Int) = if (seen > 60) seen else maxOf(seen, kept)
 
     fun supported(context: Context) = max(context) > 60
 

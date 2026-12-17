@@ -32,4 +32,21 @@ class PowerSaveRefreshTest {
         assertEquals(true, PowerSaveRefresh.reapplyTarget(b, true, "1"))
         assertEquals(false, PowerSaveRefresh.reapplyTarget(b, true, "0"))
     }
+
+    @Test fun offSucceedsWhenUnlockValueIsGoneEvenIfSamsungRewroteIt() {
+        // S23 Android 17: 처음 값 1,0으로 되돌린 직후 다시 읽으면 다른 값이었다. 켠 값만 아니면 꺼진 것이다
+        assertEquals(true, PowerSaveRefresh.verified(u, false, "1"))
+        assertEquals(true, PowerSaveRefresh.verified(u, false, "1,0"))
+        assertEquals(true, PowerSaveRefresh.verified(u, false, null))
+        assertEquals(false, PowerSaveRefresh.verified(u, false, "1,1"))
+        assertEquals(true, PowerSaveRefresh.verified(u, true, "1,1"))
+        assertEquals(false, PowerSaveRefresh.verified(u, true, "1,0"))
+    }
+
+    @Test fun topRateRemembersHighRateDuringPowerSaving() {
+        assertEquals(120, RefreshRate.top(60, 120))
+        assertEquals(120, RefreshRate.top(120, 0))
+        assertEquals(60, RefreshRate.top(60, 0))
+        assertEquals(90, RefreshRate.top(90, 120))
+    }
 }

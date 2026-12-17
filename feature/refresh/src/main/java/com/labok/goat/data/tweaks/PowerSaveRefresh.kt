@@ -48,6 +48,8 @@ object PowerSaveRefresh {
         if (on && !p.getBoolean(savedFlag, false)) {
             p.edit().putBoolean(savedFlag, true).apply { get(context, item.key)?.let { putString(item.key, it) } }.apply()
         }
+        // 끄기는 자동 유지부터 푼다. 확인이 실패해도 유지 감지가 되돌린 값을 「삼성이 풀었다」로 보고 다시 걸지 않게 한다
+        if (!on) p.edit().putBoolean(wantKey(item), false).apply()
         val wasSaved = p.getBoolean(savedFlag, false)
         val original = p.getString(item.key, null)
         val cmds = plan(item, on, wasSaved, original)
@@ -58,10 +60,10 @@ object PowerSaveRefresh {
         }
         val r = ShizukuAccess.shell(cmds.joinToString(" && "))
         val now = get(context, item.key)
-        val ok = r?.ok == true && if (on) now == item.onValue else now == original
+        val ok = r?.ok == true && verified(item, on, now)
         if (!on && ok) p.edit().remove(savedFlag).remove(item.key).apply()
         // 사용자가 켜 둔 상태를 기억해, 삼성 쪽에서 풀리면 다시 건다([PowerSaveKeepWorker])
-        if (ok) p.edit().putBoolean(wantKey(item), on).apply()
+        if (on && ok) p.edit().putBoolean(wantKey(item), true).apply()
         PowerSaveKeepWorker.sync(context)
         log.add(
             "PowerSaveRefresh: ${item.name} ${if (on) "on" else "off"} -> $now" + when {
@@ -73,6 +75,12 @@ object PowerSaveRefresh {
         return ok
     }
 
+
+    /**
+     * 쓴 뒤 다시 읽은 값이 성공인지(시험할 수 있게 뗀 판단). 켜기는 켠 값과 같아야 하고, 끄기는 켠 값만 아니면 된다.
+     * 삼성 펌웨어가 되돌린 값을 곧바로 고쳐 쓰는 일이 있어(S23 Android 17 진단: 되돌린 직후 다른 값) 처음 값과 같은지는 보지 않는다.
+     */
+    fun verified(item: Item, on: Boolean, now: String?) = if (on) now == item.onValue else now != item.onValue
 
     private fun wantKey(item: Item) = "want_${item.key}"
 

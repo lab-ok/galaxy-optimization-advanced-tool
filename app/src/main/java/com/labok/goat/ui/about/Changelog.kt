@@ -59,6 +59,24 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.61.5",
+        "2026-12-17",
+        "절전 모드에서도 120Hz를 끄면 다시 켜지던 문제를 고쳤습니다(시험 버전).",
+        listOf("고침" to listOf(
+            "「절전 모드에서도 120Hz」를 끄면 「변경하지 못했습니다」가 뜨고 다시 켜지는 기기가 있었습니다. 끌 때 설정값 확인이 실패로 판정되면, 켜 둔 설정을 유지하는 기능이 그 항목을 다시 걸었습니다. 이제 끄면 유지 기능부터 해제하고, 120Hz 값이 아니면 꺼진 것으로 봅니다.",
+            "절전 모드 중에는 화면이 60Hz만 알려 주어 주사율 고정이 「최고 60Hz」로 거절됐습니다. 이제 평소에 본 최고 주사율을 기억해 씁니다.",
+            "「절전 모드에서도 120Hz」 설명에, 기기나 소프트웨어 버전에 따라 이 설정이 듣지 않아 60Hz로 남을 수 있다는 안내를 더했습니다."
+        )),
+        en = En(
+            "Turning off Keep 120 Hz in Power saving no longer turns it back on (test version).",
+            listOf("Fixed" to listOf(
+            "On some phones, turning off Keep 120 Hz in Power saving showed “Couldn't change” and the option turned itself back on. When the check after turning it off failed, the keep-on feature re-applied it. Turning it off now stops the keep-on feature first, and any value other than the 120 Hz one counts as off.",
+            "In Power saving the screen reports only 60 Hz, so Refresh rate lock refused to change anything. GOAT now remembers the highest rate it has seen and uses that.",
+            "The Keep 120 Hz in Power saving description now says that some phones and software versions ignore the setting and stay at 60 Hz."
+        ))
+        )
+    ),
+    Release(
         "GOAT 1.61.4",
         "2026-12-14",
         "화면 전환과 움직임을 다듬어 저사양 폰에서도 덜 끊기게 했습니다(시험 버전).",
