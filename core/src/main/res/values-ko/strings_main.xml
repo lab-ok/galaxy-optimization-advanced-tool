@@ -168,7 +168,7 @@
     <string name="domain_role_outer">외부</string>
     <string name="help_fold_after">보정 후: 두 화면 크기가 같음</string>
     <string name="help_fold_before">보정 전: 내부 화면이 더 큼</string>
-    <string name="help_fold_outer_body">내부 화면 DPI는 두 화면의 해상도와 PPI로 계산해 같은 크기로 맞춥니다. 재부팅해도 다시 적용합니다.</string>
+    <string name="help_fold_outer_body">내부 화면 DPI는 두 화면의 해상도와 PPI로 계산해 같은 크기로 맞춥니다. 재부팅해도 다시 적용합니다. 두 화면의 DPI가 다르면 접고 펼 때 일부 앱이 새로고침되거나 다시 시작될 수 있습니다. 앱을 끊김 없이 이어 쓰려면 「두 화면 같은 DPI」를 쓰세요.</string>
     <string name="help_fold_outer_title">2. 외부 화면 DPI만 정하기</string>
     <string name="help_fold_why_body">두 화면은 PPI(인치당 픽셀 수)가 달라 같은 DPI라도 실제 크기가 다릅니다.</string>
     <string name="help_fold_why_title">1. 같은 DPI인데 크기가 다른 이유</string>

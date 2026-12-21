@@ -168,7 +168,7 @@
     <string name="domain_role_outer">Cover</string>
     <string name="help_fold_after">After: both screens look the same size</string>
     <string name="help_fold_before">Before: main screen looks bigger</string>
-    <string name="help_fold_outer_body">The main screen DPI is calculated from both screens\' resolution and PPI so they look the same size. It\'s reapplied after a reboot.</string>
+    <string name="help_fold_outer_body">The main screen DPI is calculated from both screens\' resolution and PPI so they look the same size. It\'s reapplied after a reboot. When the two screens use different DPI, some apps may reload or restart when you fold or unfold. To keep apps running without interruption, use \'Same DPI on both screens\'.</string>
     <string name="help_fold_outer_title">2. Set only the cover screen DPI</string>
     <string name="help_fold_why_body">The two screens have different PPI (pixels per inch), so the same DPI looks different in actual size.</string>
     <string name="help_fold_why_title">1. Why the same DPI looks different</string>
