@@ -14,7 +14,9 @@
   <a href="../../stargazers"><img src="https://img.shields.io/github/stars/lab-ok/galaxy-goat?color=E3B341&style=flat-square" alt="Stars" /></a>
 </p>
 
-GOAT (Galaxy Optimization Advanced Tool) is an open-source settings utility for Samsung Galaxy devices. It provides an app interface for system settings that One UI does not expose in its Settings app, or that are normally changed only with `adb` commands. GOAT does not require root and does not modify system files; it changes the same system settings that `adb shell settings` and related shell commands change.
+**GOAT** is short for **G**alaxy **O**ptimization **A**dvanced **T**ool. The goat in the app icon comes from the abbreviation, and the repository name `galaxy-goat` means GOAT for Galaxy.
+
+GOAT is an open-source settings utility for Samsung Galaxy devices. It provides an app interface for system settings that One UI does not expose in its Settings app, or that are normally changed only with `adb` commands. GOAT does not require root and does not modify system files; it changes the same system settings that `adb shell settings` and related shell commands change.
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download%20APK-6E4E75?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" height="44" /></a>

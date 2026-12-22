@@ -14,7 +14,9 @@
   <a href="../../stargazers"><img src="https://img.shields.io/github/stars/lab-ok/galaxy-goat?color=E3B341&style=flat-square" alt="스타" /></a>
 </p>
 
-GOAT(Galaxy Optimization Advanced Tool)는 삼성 갤럭시 기기용 오픈소스 설정 도구입니다. One UI 설정 앱에서 제공하지 않거나 `adb` 명령으로만 변경할 수 있는 시스템 설정을 앱 화면에서 변경할 수 있도록 합니다. 루팅이 필요하지 않으며 시스템 파일을 수정하지 않습니다. `adb shell settings` 등 셸 명령으로 바꾸는 것과 같은 시스템 설정을 변경합니다.
+**GOAT**는 **G**alaxy **O**ptimization **A**dvanced **T**ool(갤럭시 최적화 고급 도구)의 머리글자를 딴 이름입니다. 앱 아이콘의 염소(goat)도 이 약자에서 나왔으며, 저장소 이름 `galaxy-goat`는 갤럭시용 GOAT라는 뜻입니다.
+
+GOAT는 삼성 갤럭시 기기용 오픈소스 설정 도구입니다. One UI 설정 앱에서 제공하지 않거나 `adb` 명령으로만 변경할 수 있는 시스템 설정을 앱 화면에서 변경할 수 있도록 합니다. 루팅이 필요하지 않으며 시스템 파일을 수정하지 않습니다. `adb shell settings` 등 셸 명령으로 바꾸는 것과 같은 시스템 설정을 변경합니다.
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/badge/APK%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-6E4E75?style=for-the-badge&logo=android&logoColor=white" alt="APK 다운로드" height="44" /></a>
