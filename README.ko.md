@@ -7,11 +7,11 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/lab-ok/galaxy-optimization-advanced-tool?label=%EC%B5%9C%EC%8B%A0&color=6E4E75&style=flat-square" alt="최신 버전" /></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/lab-ok/galaxy-goat?label=%EC%B5%9C%EC%8B%A0&color=6E4E75&style=flat-square" alt="최신 버전" /></a>
   <img src="https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 12 이상" />
   <img src="https://img.shields.io/badge/One%20UI-Galaxy-1428A0?style=flat-square" alt="Samsung One UI" />
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lab-ok/galaxy-optimization-advanced-tool?color=555&style=flat-square" alt="라이선스" /></a>
-  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/lab-ok/galaxy-optimization-advanced-tool?color=E3B341&style=flat-square" alt="스타" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lab-ok/galaxy-goat?color=555&style=flat-square" alt="라이선스" /></a>
+  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/lab-ok/galaxy-goat?color=E3B341&style=flat-square" alt="스타" /></a>
 </p>
 
 GOAT(Galaxy Optimization Advanced Tool)는 삼성 갤럭시 기기용 오픈소스 설정 도구입니다. One UI 설정 앱에서 제공하지 않거나 `adb` 명령으로만 변경할 수 있는 시스템 설정을 앱 화면에서 변경할 수 있도록 합니다. 루팅이 필요하지 않으며 시스템 파일을 수정하지 않습니다. `adb shell settings` 등 셸 명령으로 바꾸는 것과 같은 시스템 설정을 변경합니다.
@@ -19,7 +19,7 @@ GOAT(Galaxy Optimization Advanced Tool)는 삼성 갤럭시 기기용 오픈소�
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/badge/APK%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-6E4E75?style=for-the-badge&logo=android&logoColor=white" alt="APK 다운로드" height="44" /></a>
   &nbsp;
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-optimization-advanced-tool"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Obtainium으로 설치" height="44" /></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-goat"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Obtainium으로 설치" height="44" /></a>
 </p>
 
 <p align="center">
@@ -126,7 +126,7 @@ GOAT(Galaxy Optimization Advanced Tool)는 삼성 갤럭시 기기용 오픈소�
 
 ## 설치
 
-1. [Releases](../../releases/latest)에서 `GOAT-x.x.x.apk`를 다운로드해 설치하거나, 이 저장소를 [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-optimization-advanced-tool)에 추가해 설치합니다. 처음 설치할 때는 출처를 알 수 없는 앱 설치를 허용해야 합니다.
+1. [Releases](../../releases/latest)에서 `GOAT-x.x.x.apk`를 다운로드해 설치하거나, 이 저장소를 [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-goat)에 추가해 설치합니다. 처음 설치할 때는 출처를 알 수 없는 앱 설치를 허용해야 합니다.
 2. GOAT를 실행합니다. 필요한 권한이 없으면 권한 설정 안내가 자동으로 열립니다. 홈의 **처음 한 번 설정이 필요합니다** 카드에서 **시작하기**를 눌러 열 수도 있습니다.
 3. 다음 중 한 가지 방법으로 권한을 부여합니다.
    - **Shizuku 없이 연결**(1.61.3부터 단계 안내): 권한 설정 안내에서 **Shizuku 없이**를 고르고 **Shizuku 없이 연결**을 누릅니다. Wi-Fi 연결, 개발자 옵션, 무선 디버깅, 페어링 코드 순서로 GOAT가 지금 할 일을 알림으로 알리고 해당 설정 화면을 엽니다. 마지막에 화면에 표시된 6자리 코드를 알림에 입력하면 연결됩니다. 다른 앱이나 PC가 필요 없으며, 연결되면 GOAT가 `WRITE_SECURE_SETTINGS`와 사용 기록 접근 권한을 직접 부여합니다.

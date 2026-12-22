@@ -7,11 +7,11 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/lab-ok/galaxy-optimization-advanced-tool?label=latest&color=6E4E75&style=flat-square" alt="Latest release" /></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/lab-ok/galaxy-goat?label=latest&color=6E4E75&style=flat-square" alt="Latest release" /></a>
   <img src="https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 12+" />
   <img src="https://img.shields.io/badge/One%20UI-Galaxy-1428A0?style=flat-square" alt="Samsung One UI" />
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lab-ok/galaxy-optimization-advanced-tool?color=555&style=flat-square" alt="License" /></a>
-  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/lab-ok/galaxy-optimization-advanced-tool?color=E3B341&style=flat-square" alt="Stars" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lab-ok/galaxy-goat?color=555&style=flat-square" alt="License" /></a>
+  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/lab-ok/galaxy-goat?color=E3B341&style=flat-square" alt="Stars" /></a>
 </p>
 
 GOAT (Galaxy Optimization Advanced Tool) is an open-source settings utility for Samsung Galaxy devices. It provides an app interface for system settings that One UI does not expose in its Settings app, or that are normally changed only with `adb` commands. GOAT does not require root and does not modify system files; it changes the same system settings that `adb shell settings` and related shell commands change.
@@ -19,7 +19,7 @@ GOAT (Galaxy Optimization Advanced Tool) is an open-source settings utility for 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download%20APK-6E4E75?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" height="44" /></a>
   &nbsp;
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-optimization-advanced-tool"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="44" /></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-goat"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="44" /></a>
 </p>
 
 <p align="center">
@@ -126,7 +126,7 @@ The app is available in English and Korean. Change the language in **App Setting
 
 ## Installation
 
-1. Download `GOAT-x.x.x.apk` from [Releases](../../releases/latest), or add this repository to [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-optimization-advanced-tool), and install it. Android asks you to allow installs from unknown sources the first time.
+1. Download `GOAT-x.x.x.apk` from [Releases](../../releases/latest), or add this repository to [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lab-ok/galaxy-goat), and install it. Android asks you to allow installs from unknown sources the first time.
 2. Open GOAT. If the required permission has not been granted, the setup guide opens automatically. You can also open it by tapping **Get Started** on the **One-time setup needed** card on Home.
 3. Grant the permission with one of the following methods:
    - **Connect without Shizuku** (step-by-step guidance from 1.61.3): in Permission setup, choose **No Shizuku** and tap **Connect without Shizuku**. GOAT walks through Wi-Fi, Developer options, Wireless debugging and the pairing code, showing the current step in a notification and opening the matching Settings screen. Enter the 6-digit code shown on screen in the notification to finish. No other app or PC is needed. Once connected, GOAT grants `WRITE_SECURE_SETTINGS` and usage access to itself.

@@ -132,7 +132,7 @@ fun UpdateCard(manual: Boolean) {
                         Spacer(Modifier.height(Gap.Item))
                         LiquidButton(Copy.UPDATE_MANUAL, modifier = Modifier.fillMaxWidth(), primary = false, onClick = {
                             runCatching {
-                                context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(r.page.ifBlank { "https://github.com/lab-ok/galaxy-optimization-advanced-tool/releases/latest" })))
+                                context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(r.page.ifBlank { "https://github.com/lab-ok/galaxy-goat/releases/latest" })))
                             }
                         })
                     }

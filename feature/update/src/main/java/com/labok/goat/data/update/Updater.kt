@@ -33,7 +33,7 @@ import org.json.JSONObject
  * 서명이 다른 APK는 안드로이드가 설치를 거절하므로 같은 키로 서명한 판만 설치된다.
  */
 object Updater {
-    const val REPO = "lab-ok/galaxy-optimization-advanced-tool"
+    const val REPO = "lab-ok/galaxy-goat"
     private const val PREF = "updater"
 
     /** 홈을 열거나 홈으로 돌아올 때 자동으로 확인하는 간격. */
