@@ -39,7 +39,7 @@ object FeatureSupport {
 
     /** 이 기기에서 쓸 수 없는 기능인지. */
     fun unsupported(context: Context, item: NavItem): Boolean = when (item) {
-        NavItem.REFRESH -> !RefreshRate.supported(context)
+        NavItem.REFRESH -> !RefreshRate.supported(context) && !RefreshRate.unknownInPowerSave(context)
         NavItem.RESOLUTION -> !Resolution.supported(context)
         NavItem.AUTO_FLEX -> !AutoFlex.supported()
         NavItem.APP_SIZE -> DensityShell.rejected(context) || noted(context, item)

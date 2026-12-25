@@ -59,6 +59,32 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.61.6",
+        "2026-12-25",
+        "절전 모드에서 주사율 메뉴가 사라지던 문제를 고쳤습니다(시험 버전).",
+        listOf("고침" to listOf(
+            "절전 모드 중에는 화면이 60Hz만 알려 주어, 120Hz 기기인데도 「주사율 고정」 메뉴가 사라지는 일이 있었습니다. 이제 메뉴를 그대로 두고, 최고 주사율을 아직 모르면 절전 모드를 끄고 한 번 열어 달라고 안내합니다.",
+            "「백그라운드 네트워크 허용」을 시스템이 계속 되돌리는 기기에서 GOAT가 끝없이 다시 켜던 것을 고쳤습니다. 10분 안에 3번 되돌려지면 자동 유지를 멈추고 화면에 알립니다.",
+            "절전 모드 다듬기에서 GOAT로 켜지 않은 항목을 끄려 하면 아무 반응이 없던 것을, 끄지 않은 이유를 알려 주도록 고쳤습니다."
+        ), "변경" to listOf(
+            "Android 17에서는 「절전 모드에서도 120Hz」를 숨기고 이유를 안내합니다. 설정이 이미 적용되어 있어도 60Hz로 유지된다는 신고가 여러 기기에서 있었습니다. GOAT로 켜 둔 적이 있으면 끌 수 있도록 계속 보입니다.",
+            "폴드 도움말에, 두 화면의 DPI가 다르면 접고 펼 때 일부 앱이 새로고침되거나 다시 시작될 수 있다는 안내를 더했습니다.",
+            "저장소 이름이 galaxy-goat로 바뀌어 앱 안의 링크와 업데이트 주소를 새 주소로 바꿨습니다."
+        )),
+        en = En(
+            "The refresh rate menu no longer disappears in Power saving (test version).",
+            listOf("Fixed" to listOf(
+            "In Power saving the screen reports only 60 Hz, so the refresh rate menu could disappear on 120 Hz phones. The menu now stays, and if the top rate is not known yet, GOAT asks you to turn Power saving off and open the screen once.",
+            "On phones where the system keeps resetting Allow background network, GOAT kept re-applying it endlessly. After three resets within 10 minutes it now stops and tells you on the screen.",
+            "In Power Saving Tune-up, trying to turn off an option GOAT did not turn on did nothing. GOAT now tells you why it was left on."
+        ), "Changed" to listOf(
+            "On Android 17, Keep 120 Hz in Power saving is hidden and the screen explains why. Several phones were reported to stay at 60 Hz even with the setting applied. If you turned it on with GOAT, it stays visible so you can turn it off.",
+            "Fold help now notes that some apps may reload or restart when you fold or unfold if the two screens use different DPI.",
+            "The repository is now named galaxy-goat, so links and the update address in the app point to the new address."
+        ))
+        )
+    ),
+    Release(
         "GOAT 1.61.5",
         "2026-12-17",
         "절전 모드에서도 120Hz를 끄면 다시 켜지던 문제를 고쳤습니다(시험 버전).",

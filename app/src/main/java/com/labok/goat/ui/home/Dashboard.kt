@@ -240,7 +240,9 @@ internal fun Dashboard(
                 ResolutionState.base(context) == null || Resolution.current(context) == Resolution.base(context) -> Copy.RES_DASH_ORIGINAL
                 else -> Resolution.current(context).first.let { w -> Resolution.base(context).first.let { b -> Copy.resDash(w, w * 100 / b, Resolution.points(w, b)) } }
             }
-            NavItem.REFRESH -> if (!RefreshRate.supported(context)) {
+            NavItem.REFRESH -> if (RefreshRate.unknownInPowerSave(context)) {
+                Copy.REFRESH_POWER_SAVE_SHORT
+            } else if (!RefreshRate.supported(context)) {
                 Copy.REFRESH_UNSUPPORTED_SHORT
             } else if (!RefreshRate.changedByGoat(context)) {
                 Copy.REFRESH_SYSTEM

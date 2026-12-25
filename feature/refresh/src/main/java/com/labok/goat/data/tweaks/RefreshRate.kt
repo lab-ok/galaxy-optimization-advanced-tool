@@ -3,6 +3,7 @@ package com.labok.goat.data.tweaks
 import android.content.Context
 import android.hardware.display.DisplayManager
 import android.os.Build
+import android.os.PowerManager
 import android.provider.Settings
 import android.view.Display
 import com.labok.goat.data.log.LogRepository
@@ -58,6 +59,17 @@ object RefreshRate {
     fun top(seen: Int, kept: Int) = if (seen > 60) seen else maxOf(seen, kept)
 
     fun supported(context: Context) = max(context) > 60
+
+    /**
+     * 최고 주사율을 아직 모르는 상태인지: 삼성 절전 모드는 60Hz만 알려 주므로, 120Hz를 본 적 없이 절전 중에 열면 60Hz 기기로 잘못 본다.
+     * 이때는 메뉴를 숨기지 않고, 절전 모드를 끄고 한 번 열어 달라고 알린다(S25+ 신고: 절전 중 주사율 메뉴가 사라짐).
+     */
+    fun unknownInPowerSave(context: Context) = unknownInPowerSave(
+        max(context), isSamsung(), context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
+    )
+
+    /** [unknownInPowerSave]의 판정(시험할 수 있게 뗐다). */
+    fun unknownInPowerSave(top: Int, samsung: Boolean, powerSave: Boolean) = top <= 60 && samsung && powerSave
 
     /** 지금 화면이 실제로 그리는 주사율(Hz). */
     fun now(context: Context): Int = context.getSystemService(DisplayManager::class.java)?.getDisplay(Display.DEFAULT_DISPLAY)?.refreshRate?.roundToInt() ?: 60

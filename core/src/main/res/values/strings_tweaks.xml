@@ -213,5 +213,8 @@
     <string name="tweaks_psm_unlock_desc">CPU stays limited to 70%. Only the 60 Hz cap is lifted. Some phones and software versions ignore this setting and stay at 60 Hz.</string>
     <string name="tweaks_psm_bg">Allow background network</string>
     <string name="tweaks_psm_bg_desc">Messages and sync keep working in Power saving.</string>
+    <string name="tweaks_psm_body_no_unlock">Let apps use the network in the background in Power saving. On Android 17, GOAT\'s setting does not lift the 60 Hz cap, so Keep 120 Hz in Power saving is not offered.</string>
+    <string name="tweaks_psm_keep_stopped">The system kept resetting this setting, so GOAT stopped re-applying it. It may not stay on with this phone. Turn it on again to retry.</string>
+    <string name="tweaks_psm_toast_external">GOAT did not turn this on, so it was left as is. Check Power saving in Samsung Settings</string>
     <string name="tweaks_psm_note">Turn on Power saving and “Limit CPU speed to 70%” in Samsung Settings first. Turning the 70% option off and on again, or a software update, can bring the 60 Hz cap back.</string>
 </resources>

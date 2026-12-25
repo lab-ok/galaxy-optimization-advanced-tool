@@ -19,12 +19,29 @@ object PowerSaveRefresh {
     const val BG = "low_power_back_data_off"
     const val UNLOCKED = "1,1"
     private const val PREF = "power_save_refresh"
+    private const val RESET_WINDOW_MS = 10 * 60 * 1000L
+    private const val RESET_LIMIT = 3
     private val lock = Any()
 
     enum class Item(val key: String, val onValue: String) { UNLOCK_120(PERF, UNLOCKED), BACKGROUND_DATA(BG, "0") }
 
     /** 삼성이고 절전 성능 키가 있는 기기에서만 보인다(키가 없으면 이 펌웨어는 다른 방식이다). */
     fun supported(context: Context) = isSamsung() && get(context, PERF) != null
+
+    /**
+     * 60Hz 묶음 풀기가 듣지 않는 소프트웨어인지. Android 17(S23·S25+·폴드8 진단)에서는 값이 이미 「1,1」인데도 절전 중 60Hz로 묶였다.
+     * GOAT로 켜 둔 적이 있으면 끌 수 있게 [shown]이 계속 보인다.
+     */
+    fun unlockIneffective(sdk: Int = Build.VERSION.SDK_INT) = sdk >= 37
+
+    /** 화면에 보일 항목인지(시험할 수 있게 뗀 판단). */
+    fun shown(item: Item, sdk: Int, changedByGoat: Boolean) = item != Item.UNLOCK_120 || !unlockIneffective(sdk) || changedByGoat
+
+    /** GOAT로 바꾼 항목인지(처음 값을 기억해 두었음). 아니면 끄기가 되돌릴 값을 모른다. */
+    fun changedByGoat(context: Context, item: Item) = prefs(context).getBoolean("saved_${item.key}", false)
+
+    /** 시스템이 계속 되돌려 자동 유지를 멈춘 항목인지. 사용자가 다시 켜거나 끄면 풀린다. */
+    fun keepStopped(context: Context, item: Item) = prefs(context).getBoolean(stoppedKey(item), false)
 
     fun isOn(context: Context, item: Item) = get(context, item.key) == item.onValue
 
@@ -56,7 +73,7 @@ object PowerSaveRefresh {
         val log = LogRepository.from(context)
         if (cmds.isEmpty()) {
             log.add("PowerSaveRefresh: ${item.name} off — never changed by GOAT, left as is")
-            return true
+            return false
         }
         val r = ShizukuAccess.shell(cmds.joinToString(" && "))
         val now = get(context, item.key)
@@ -97,13 +114,40 @@ object PowerSaveRefresh {
         else -> true
     }
 
-    /** 켜 둔 설정이 삼성 쪽에서 풀렸으면 다시 건다(작업 스레드, Shizuku·GOAT 도우미가 없으면 넘어간다). */
+    private fun stoppedKey(item: Item) = "stopped_${item.key}"
+    private fun resetsKey(item: Item) = "resets_${item.key}"
+
+    /** 최근 [RESET_WINDOW_MS] 안에 되돌려진 시각만 남긴다([now] 포함, 시계가 뒤로 간 기록은 버린다). */
+    fun recentResets(before: List<Long>, now: Long) = before.filter { now - it in 0 until RESET_WINDOW_MS } + now
+
+    /** 자동 유지를 멈출지: 짧은 시간에 [RESET_LIMIT]번 되돌려지면 이 기기는 값을 유지하지 않는 것으로 본다. */
+    fun shouldStop(resets: List<Long>) = resets.size >= RESET_LIMIT
+
+    /** 사용자가 직접 켜거나 끌 때 부른다: 되돌림 기록과 멈춤 표시를 지우고 새로 시작한다. */
+    fun setByUser(context: Context, item: Item, on: Boolean): Boolean {
+        prefs(context).edit().remove(stoppedKey(item)).remove(resetsKey(item)).apply()
+        return set(context, item, on)
+    }
+
+    /**
+     * 켜 둔 설정이 삼성 쪽에서 풀렸으면 다시 건다(작업 스레드, Shizuku·GOAT 도우미가 없으면 넘어간다).
+     * 폴드8(Android 17)은 백그라운드 데이터 값을 몇 초마다 되돌려 끝없이 반복됐으므로, 잦으면 멈추고 화면에서 알린다.
+     */
     fun restoreIfReset(context: Context) {
         if (!ShizukuAccess.available()) return
         Item.entries.forEach { item ->
             if (reapplyTarget(item, prefs(context).getBoolean(wantKey(item), false), get(context, item.key))) {
-                LogRepository.from(context).add("PowerSaveRefresh: ${item.name} was reset by the system, re-applying")
-                set(context, item, true)
+                val p = prefs(context)
+                val before = p.getString(resetsKey(item), null)?.split(',')?.mapNotNull { it.toLongOrNull() }.orEmpty()
+                val resets = recentResets(before, System.currentTimeMillis())
+                if (shouldStop(resets)) {
+                    p.edit().putBoolean(wantKey(item), false).putBoolean(stoppedKey(item), true).remove(resetsKey(item)).apply()
+                    LogRepository.from(context).add("PowerSaveRefresh: ${item.name} was reset ${resets.size} times in a short time, auto keep stopped")
+                } else {
+                    p.edit().putString(resetsKey(item), resets.joinToString(",")).apply()
+                    LogRepository.from(context).add("PowerSaveRefresh: ${item.name} was reset by the system, re-applying")
+                    set(context, item, true)
+                }
             }
         }
     }

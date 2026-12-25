@@ -49,4 +49,36 @@ class PowerSaveRefreshTest {
         assertEquals(60, RefreshRate.top(60, 0))
         assertEquals(90, RefreshRate.top(90, 120))
     }
+
+    @Test fun unlockIsHiddenOnAndroid17UnlessGoatTurnedItOn() {
+        assertEquals(true, PowerSaveRefresh.shown(u, 36, false))
+        assertEquals(false, PowerSaveRefresh.shown(u, 37, false))
+        assertEquals(true, PowerSaveRefresh.shown(u, 37, true))
+        assertEquals(true, PowerSaveRefresh.shown(b, 37, false))
+    }
+
+    @Test fun keepStopsAfterFrequentResets() {
+        // 폴드8 진단: 01:52:33, 01:52:44, 01:52:48에 연달아 되돌려짐
+        var r = PowerSaveRefresh.recentResets(emptyList(), 33_000)
+        assertEquals(false, PowerSaveRefresh.shouldStop(r))
+        r = PowerSaveRefresh.recentResets(r, 44_000)
+        assertEquals(false, PowerSaveRefresh.shouldStop(r))
+        r = PowerSaveRefresh.recentResets(r, 48_000)
+        assertEquals(true, PowerSaveRefresh.shouldStop(r))
+    }
+
+    @Test fun keepContinuesWhenResetsAreFarApart() {
+        val hour = 3_600_000L
+        var r = emptyList<Long>()
+        repeat(5) { i -> r = PowerSaveRefresh.recentResets(r, i * hour); assertEquals(1, r.size) }
+        // 시계가 뒤로 간 기록은 세지 않는다
+        assertEquals(listOf(hour), PowerSaveRefresh.recentResets(listOf(5 * hour), hour))
+    }
+
+    @Test fun refreshMenuStaysInSamsungPowerSavingWhenTopRateIsUnknown() {
+        assertEquals(true, RefreshRate.unknownInPowerSave(60, samsung = true, powerSave = true))
+        assertEquals(false, RefreshRate.unknownInPowerSave(60, samsung = true, powerSave = false))
+        assertEquals(false, RefreshRate.unknownInPowerSave(60, samsung = false, powerSave = true))
+        assertEquals(false, RefreshRate.unknownInPowerSave(120, samsung = true, powerSave = true))
+    }
 }

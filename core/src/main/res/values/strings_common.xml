@@ -327,6 +327,9 @@
     <string name="airplane_dash_none">All off in Airplane mode</string>
     <string name="airplane_dash_default">Default</string>
     <string name="lab_privacy_dot_blocked">Can\'t be changed on this Android version due to system restrictions.</string>
+    <string name="refresh_power_save_short">Power saving is on</string>
+    <string name="refresh_power_save_title">The top refresh rate is unknown in Power saving</string>
+    <string name="refresh_power_save_body">In Power saving the screen reports only 60 Hz. Turn Power saving off and open this screen once, and GOAT remembers the top rate.</string>
     <string name="refresh_unsupported_short">Can\'t change this screen</string>
     <string name="refresh_toast_external">The refresh rate was locked elsewhere, so GOAT can\'t revert it. Change it in the Settings app</string>
     <string name="refresh_caution_body">A high refresh rate uses more battery. The system lowers it in power saving mode, at very low brightness, and in some games.</string>

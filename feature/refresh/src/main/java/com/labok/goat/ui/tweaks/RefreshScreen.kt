@@ -5,6 +5,7 @@ import com.labok.goat.ui.components.FeatureCard
 import com.labok.goat.ui.components.NeedShizukuCard
 import com.labok.goat.AppBuild
 import android.hardware.display.DisplayManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.view.Display
@@ -73,7 +74,8 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
     var version by remember { mutableIntStateOf(0) }
     val choice = remember(version) { RefreshRate.read(context) }
     // lab 빌드는 에뮬레이터(최고 60Hz 이하)에서도 고르기 화면을 볼 수 있게 120Hz로 흉내 낸다(화면만, 실제 쓰기는 실제 최고값을 따른다)
-    val real = remember { RefreshRate.max(context) }
+    val real = remember(version) { RefreshRate.max(context) }
+    val unknown = remember(version) { RefreshRate.unknownInPowerSave(context) }
     val top = if (AppBuild.lab && real <= 60) 120 else real
     val supported = top > 60
     var nowHz by remember { mutableIntStateOf(RefreshRate.now(context)) }
@@ -125,11 +127,12 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
         if (!supported) {
             item(key = "unsupported") {
                 FeatureCard {
-                    CardTitle(Copy.REFRESH_UNSUPPORTED_TITLE)
-                    Text(Copy.refreshUnsupported(real), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    CardTitle(if (unknown) stringResource(R.string.refresh_power_save_title) else Copy.REFRESH_UNSUPPORTED_TITLE)
+                    Text(if (unknown) stringResource(R.string.refresh_power_save_body) else Copy.refreshUnsupported(real), color = c.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
-        } else if (!canWrite) {
+        }
+        if ((supported || unknown) && !canWrite) {
             item(key = "permission") {
                 Box(Modifier.widthIn(max = ContentMaxWidth)) {
                     NeedShizukuCard(onConnect)
@@ -178,18 +181,29 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
             item(key = "powersave") {
                 FeatureCard {
                     CardTitle(stringResource(R.string.tweaks_psm_title))
-                    Text(stringResource(R.string.tweaks_psm_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    val noUnlock = PowerSaveRefresh.unlockIneffective()
+                    Text(stringResource(if (noUnlock) R.string.tweaks_psm_body_no_unlock else R.string.tweaks_psm_body), color = c.muted, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(Gap.Item))
                     listOf(
                         PowerSaveRefresh.Item.UNLOCK_120 to (R.string.tweaks_psm_unlock to R.string.tweaks_psm_unlock_desc),
                         PowerSaveRefresh.Item.BACKGROUND_DATA to (R.string.tweaks_psm_bg to R.string.tweaks_psm_bg_desc)
-                    ).forEachIndexed { i, (item, text) ->
+                    ).filter { (item, _) ->
+                        remember(version) { PowerSaveRefresh.shown(item, Build.VERSION.SDK_INT, PowerSaveRefresh.changedByGoat(context, item)) }
+                    }.forEachIndexed { i, (item, text) ->
                         if (i > 0) Spacer(Modifier.height(Gap.Item))
                         val on = remember(version) { PowerSaveRefresh.isOn(context, item) }
-                        LiquidSwitchRow(stringResource(text.first), stringResource(text.second), on, enabled = psm && canWrite && !busy) { want ->
+                        val stopped = remember(version) { PowerSaveRefresh.keepStopped(context, item) }
+                        val desc = stringResource(if (stopped) R.string.tweaks_psm_keep_stopped else text.second)
+                        LiquidSwitchRow(stringResource(text.first), desc, on, enabled = psm && canWrite && !busy) { want ->
+                            // 처음부터 켜져 있던 값은 GOAT가 되돌릴 값을 모르므로 바꾸지 않고 알린다
+                            if (!want && !PowerSaveRefresh.changedByGoat(context, item)) {
+                                haptics.reject()
+                                Toast.makeText(context, Copy.PSM_TOAST_EXTERNAL, Toast.LENGTH_LONG).show()
+                                return@LiquidSwitchRow
+                            }
                             busy = true
                             scope.launch {
-                                val ok = withContext(Dispatchers.IO) { PowerSaveRefresh.set(context, item, want) }
+                                val ok = withContext(Dispatchers.IO) { PowerSaveRefresh.setByUser(context, item, want) }
                                 busy = false
                                 version++
                                 if (ok) haptics.snap() else {
@@ -199,8 +213,10 @@ fun RefreshScreen(contentPadding: PaddingValues, onConnect: () -> Unit) {
                             }
                         }
                     }
-                    Spacer(Modifier.height(Gap.Item))
-                    Text(stringResource(R.string.tweaks_psm_note), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    if (!noUnlock) {
+                        Spacer(Modifier.height(Gap.Item))
+                        Text(stringResource(R.string.tweaks_psm_note), color = c.muted, style = MaterialTheme.typography.bodySmall)
+                    }
                 }
             }
         }

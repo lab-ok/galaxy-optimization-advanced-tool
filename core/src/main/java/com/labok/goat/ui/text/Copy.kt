@@ -399,6 +399,8 @@ object Copy {
     val AIRPLANE_DASH_DEFAULT: String get() = s(R.string.airplane_dash_default)
     fun airplaneDash(kept: List<String>) = f(R.string.airplane_dash_fmt, kept.joinToString("·"))
     val LAB_PRIVACY_DOT_BLOCKED: String get() = s(R.string.lab_privacy_dot_blocked)
+    val REFRESH_POWER_SAVE_SHORT: String get() = s(R.string.refresh_power_save_short)
+    val PSM_TOAST_EXTERNAL: String get() = s(R.string.tweaks_psm_toast_external)
     val REFRESH_UNSUPPORTED_SHORT: String get() = s(R.string.refresh_unsupported_short)
     val REFRESH_TOAST_EXTERNAL: String get() = s(R.string.refresh_toast_external)
     val REFRESH_CAUTION_BODY: String get() = s(R.string.refresh_caution_body)
