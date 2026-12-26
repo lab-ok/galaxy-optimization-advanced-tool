@@ -2,6 +2,26 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.62.0 · 2026-12-26
+
+<sub>화면 움직임을 매끄럽게 다듬고, 상단바 숨기기 중 키보드와 절전 모드 주사율 문제를 고쳤습니다. / Smoother motion across the app, plus fixes for the keyboard while the status bar is hidden and for refresh rate options in Power saving.</sub>
+
+#### 변경 / Changed
+
+- <sub>화면 전환, 시트, 메뉴가 저사양 폰에서도 덜 끊깁니다. 홈으로 돌아올 때 보던 위치가 그대로 남고, 설명 그림과 염소 로고는 몇 초만 움직이고 멈춰 배터리를 덜 씁니다. / Screen transitions, sheets and menus are smoother, including on low-end phones. Home keeps its scroll position, and illustrations and the goat logo settle after a few seconds to save battery.</sub>
+- <sub>「Shizuku 없이 연결」이 지금 할 일을 한 단계씩 알림으로 안내합니다. 앱 전체의 연결 안내도 Shizuku와 GOAT 연결 모두에 맞게 고쳤습니다. / Connect without Shizuku now guides you one step at a time with notifications, and connection guidance across the app covers both Shizuku and the GOAT connection.</sub>
+- <sub>Android 17에서는 「절전 모드에서도 120Hz」를 숨기고 이유를 안내합니다. 설정이 적용되어 있어도 60Hz로 유지된다는 신고가 여러 기기에서 있었습니다. GOAT로 켜 둔 적이 있으면 끌 수 있도록 계속 보입니다. / On Android 17, Keep 120 Hz in Power saving is hidden and the screen explains why. Several phones were reported to stay at 60 Hz even with the setting applied. If you turned it on with GOAT, it stays visible so you can turn it off.</sub>
+- <sub>폴드 도움말에, 두 화면의 DPI가 다르면 접고 펼 때 일부 앱이 새로고침되거나 다시 시작될 수 있다는 안내를 더했습니다. / Fold help now notes that some apps may reload or restart when you fold or unfold if the two screens use different DPI.</sub>
+- <sub>저장소 이름이 galaxy-goat로 바뀌어 앱 안의 링크와 업데이트 주소를 새 주소로 바꿨습니다. / The repository is now named galaxy-goat, so links and the update address in the app point to the new address.</sub>
+
+#### 고침 / Fixed
+
+- <sub>상단바를 숨긴 동안 입력란을 눌러도 키보드가 뜨지 않는 때가 있던 문제를 고쳤습니다. / Tapping a text field sometimes did not open the keyboard while the status bar was hidden.</sub>
+- <sub>절전 모드에서 「주사율 고정」 메뉴가 사라지거나 고르기가 거절되던 문제를 고쳤습니다. / In Power saving, the refresh rate menu could disappear or refuse to change anything.</sub>
+- <sub>「절전 모드에서도 120Hz」를 끄면 다시 켜지던 문제를 고쳤습니다. GOAT로 켜지 않은 항목을 끄려 하면 이유를 알려 줍니다. / Keep 120 Hz in Power saving turned itself back on after you turned it off. If GOAT did not turn an option on, it now tells you why it was left on.</sub>
+- <sub>절전 중 「백그라운드 네트워크 허용」을 시스템이 계속 되돌리는 기기에서 끝없이 다시 켜던 것을 멈추고 화면에 알립니다. / On phones that keep resetting Allow background network, GOAT now stops re-applying it and tells you on the screen.</sub>
+- <sub>클립보드 공유가 방금 복사한 글 대신 예전 내용을 공유하던 문제와, 타일을 처음 누르면 반응이 없던 문제를 고쳤습니다. / Clipboard Share could share older content instead of the text you just copied, and the first tap on its tile could do nothing.</sub>
+
 ### GOAT 1.61.7 · 2026-12-26 (시험 / test)
 
 <sub>상단바를 숨긴 동안 입력란을 눌러도 키보드가 뜨지 않던 문제를 고쳤습니다(시험 버전). / Tapping a text field now opens the keyboard more reliably while the status bar is hidden (test version).</sub>
