@@ -2,6 +2,15 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.61.7 · 2026-12-26 (시험 / test)
+
+<sub>상단바를 숨긴 동안 입력란을 눌러도 키보드가 뜨지 않던 문제를 고쳤습니다(시험 버전). / Tapping a text field now opens the keyboard more reliably while the status bar is hidden (test version).</sub>
+
+#### 고침 / Fixed
+
+- <sub>상단바 숨기기를 켜 두면 입력란을 눌러도 키보드가 뜨지 않는 때가 있었습니다. GOAT가 누름을 늦게 알아챈 경우에도 입력란을 한 번 더 눌러 키보드를 띄웁니다. / With Hide status bar on, tapping a text field sometimes did not open the keyboard. GOAT now taps the field once more even when it notices the tap late.</sub>
+- <sub>앱이 누른 곳을 알려 주지 않아도, 초점을 가진 입력란이 있으면 찾아서 키보드를 띄웁니다. / If an app does not report where you tapped, GOAT now looks for the focused text field and opens the keyboard for it.</sub>
+
 ### GOAT 1.61.6 · 2026-12-25 (시험 / test)
 
 <sub>절전 모드에서 주사율 메뉴가 사라지던 문제를 고쳤습니다(시험 버전). / The refresh rate menu no longer disappears in Power saving (test version).</sub>

@@ -34,4 +34,11 @@ class StatusBarHiderTest {
         assertEquals(4558, StatusBarFocus.lastFailedShow(out))
         assertEquals(0, StatusBarFocus.lastFailedShow(""))
     }
+
+    @Test fun unreadableTapIsCheckedOnlyWhenItLooksLikeAnInput() {
+        assertEquals(true, StatusBarFocus.mayBeInput(true, null))
+        assertEquals(true, StatusBarFocus.mayBeInput(false, "android.widget.EditText"))
+        assertEquals(false, StatusBarFocus.mayBeInput(false, "android.widget.Button"))
+        assertEquals(false, StatusBarFocus.mayBeInput(false, null))
+    }
 }

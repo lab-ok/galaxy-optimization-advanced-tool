@@ -238,7 +238,7 @@ object StatusBarHider {
     /**
      * 이 창이 포커스를 쥐고 있으면 다른 앱의 입력란을 눌러도 키보드 요청이 실패한다(포커스 창이 아니라서).
      * 시스템은 그 실패를 ImeTracker 기록에 'TYPE_SHOW - STATUS_FAIL'로 남긴다. 누른 뒤 잠시 기다려 새 실패가 생겼으면
-     * 포커스를 앱에 넘긴다. 앱이 포커스를 받으면 키보드가 뜨고, 키보드를 닫으면 [scheduleRegrab]이 다시 숨긴다.
+     * 포커스를 앱에 넘기고 입력란을 다시 누른다. 키보드를 닫으면 [scheduleRegrab]이 다시 숨긴다.
      * 입력란이 아닌 곳을 누를 때는 포커스를 넘기지 않아 상단바가 깜빡이지 않는다.
      */
     private fun onOutsideTouch(context: Context, v: View) {
@@ -256,6 +256,9 @@ object StatusBarHider {
                             if (view !== v || !onFlow.value) return@post
                             lastKeyBack = false
                             inputGraceUntil = SystemClock.uptimeMillis() + INPUT_GRACE_MS
+                            // 앱의 키보드 요청은 이미 실패했으므로, 포커스가 넘어가면 입력란을 다시 눌러 준다
+                            // (S23 Ultra Android 17 기록: 넘기기만 한 7번 중 3번은 키보드가 끝내 뜨지 않았다)
+                            if (v.hasWindowFocus() && afterYield == null) afterYield = { StatusBarInputService.retap() }
                             stepAside(context, v)
                             LogRepository.from(context).add("상단바 숨기기: 입력란을 눌러 키보드를 띄우려고 포커스 해제")
                         }
@@ -405,6 +408,12 @@ internal object StatusBarFocus {
         .filter { "TYPE_SHOW - STATUS_FAIL" in it && "com.labok.goat" !in it }
         .mapNotNull { Regex("""#(\d+) TYPE_SHOW""").find(it)?.groupValues?.get(1)?.toIntOrNull() }
         .maxOrNull() ?: 0
+
+    /**
+     * 누른 곳(source)을 읽지 못한 이벤트를 입력란 누름으로 의심해 볼지. 초점 이동이거나 이름이 입력란인 것만 본다:
+     * 버튼 누름까지 보면 초점만 가진 다른 입력란 때문에 원하지 않는 키보드가 뜬다.
+     */
+    fun mayBeInput(focusEvent: Boolean, className: String?) = focusEvent || className?.contains("EditText") == true
 
     fun parse(out: String): State {
         val lines = out.lines()

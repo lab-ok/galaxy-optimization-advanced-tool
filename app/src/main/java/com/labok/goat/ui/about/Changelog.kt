@@ -59,6 +59,22 @@ internal data class En(val summary: String, val sections: List<Pair<String, List
 /** 판마다 바뀐 점. 새 판은 맨 앞에 더한다. */
 internal val CHANGELOG = listOf(
     Release(
+        "GOAT 1.61.7",
+        "2026-12-26",
+        "상단바를 숨긴 동안 입력란을 눌러도 키보드가 뜨지 않던 문제를 고쳤습니다(시험 버전).",
+        listOf("고침" to listOf(
+            "상단바 숨기기를 켜 두면 입력란을 눌러도 키보드가 뜨지 않는 때가 있었습니다. GOAT가 누름을 늦게 알아챈 경우에도 입력란을 한 번 더 눌러 키보드를 띄웁니다.",
+            "앱이 누른 곳을 알려 주지 않아도, 초점을 가진 입력란이 있으면 찾아서 키보드를 띄웁니다."
+        )),
+        en = En(
+            "Tapping a text field now opens the keyboard more reliably while the status bar is hidden (test version).",
+            listOf("Fixed" to listOf(
+            "With Hide status bar on, tapping a text field sometimes did not open the keyboard. GOAT now taps the field once more even when it notices the tap late.",
+            "If an app does not report where you tapped, GOAT now looks for the focused text field and opens the keyboard for it."
+        ))
+        )
+    ),
+    Release(
         "GOAT 1.61.6",
         "2026-12-25",
         "절전 모드에서 주사율 메뉴가 사라지던 문제를 고쳤습니다(시험 버전).",
