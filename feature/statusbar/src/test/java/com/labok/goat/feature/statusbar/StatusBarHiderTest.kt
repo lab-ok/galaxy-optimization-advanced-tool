@@ -41,4 +41,10 @@ class StatusBarHiderTest {
         assertEquals(false, StatusBarFocus.mayBeInput(false, "android.widget.Button"))
         assertEquals(false, StatusBarFocus.mayBeInput(false, null))
     }
+
+    @Test fun sameWindowIsHandledOnceUntilAnotherOpens() {
+        assertEquals(true, StatusBarFocus.isNewWindow(null, "a/Search"))
+        assertEquals(false, StatusBarFocus.isNewWindow("a/Search", "a/Search"))
+        assertEquals(true, StatusBarFocus.isNewWindow("launcher/Home", "a/Search"))
+    }
 }

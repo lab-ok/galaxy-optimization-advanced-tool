@@ -29,6 +29,14 @@ class StatusBarInputService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         event ?: return
+        if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            val pkg = event.packageName?.toString() ?: return
+            // 키보드와 시스템 창은 앱 화면이 아니다: 세면 같은 앱을 새 화면으로 잘못 보고 거듭 비킨다
+            if (StatusBarHider.on.value && pkg != packageName && pkg != SYSTEM_UI && pkg != keyboardPackage()) {
+                StatusBarHider.onWindowOpened(this, "$pkg/${event.className}") { focusedInput()?.packageName?.toString() == pkg }
+            }
+            return
+        }
         if (event.eventType != AccessibilityEvent.TYPE_VIEW_CLICKED && event.eventType != AccessibilityEvent.TYPE_VIEW_FOCUSED) return
         if (!StatusBarHider.on.value || event.packageName == packageName) return
         val node = event.source
@@ -50,6 +58,9 @@ class StatusBarInputService : AccessibilityService() {
     }
 
     override fun onInterrupt() = Unit
+
+    private fun keyboardPackage() =
+        Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)?.substringBefore('/')
 
     /** 초점을 가진 입력란. 숨기기 창이 활성 창인 동안에도 찾도록 모든 창을 본다. */
     private fun focusedInput(): AccessibilityNodeInfo? = windows.orEmpty()
@@ -80,6 +91,7 @@ class StatusBarInputService : AccessibilityService() {
             instance?.let { s -> runCatching { s.retapFocusedInput() } }
         }
 
+        private const val SYSTEM_UI = "com.android.systemui"
         private const val LEGACY = "com.labok.goat/com.labok.goat.data.lab.StatusBarInputService"
 
         fun component(context: Context) = ComponentName(context, StatusBarInputService::class.java)

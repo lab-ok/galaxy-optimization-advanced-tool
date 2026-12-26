@@ -9,5 +9,5 @@
     <string name="labdata_statusbar_action_rehide">다시 숨기기</string>
     <string name="labdata_statusbar_action_stop">끄기</string>
     <string name="status_bar_input_label">GOAT 상단바 숨기기 입력 도우미</string>
-    <string name="status_bar_input_desc">GOAT: 상단바를 숨긴 동안 입력칸을 누르면 바로 키보드가 뜨게 합니다. 누른 곳이 입력칸인지만 보고 화면 내용은 읽지 않습니다.</string>
+    <string name="status_bar_input_desc">GOAT: 상단바를 숨긴 동안 입력칸을 누르거나 입력칸이 선택된 화면이 열리면 키보드가 뜨게 합니다. 입력칸인지만 보고 화면 내용은 읽지 않습니다.</string>
 </resources>

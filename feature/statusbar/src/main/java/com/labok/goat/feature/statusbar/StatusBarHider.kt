@@ -108,6 +108,59 @@ object StatusBarHider {
         LogRepository.from(context).add("상단바 숨기기: 입력란을 눌러 바로 포커스 해제")
     }
 
+    /** 마지막으로 열린 화면(패키지/클래스). 같은 화면에서 되풀이해 비키지 않게 한다. */
+    private var lastOpened: String? = null
+
+    /** 화면이 열려 마지막으로 비킨 화면과 시각(uptime ms). 짧은 사이에 같은 화면에서 거듭 비키지 않게 한다. */
+    private var openedYieldKey: String? = null
+    private var openedYieldAt = 0L
+
+    /** 화면 열림 확인 세대. 다른 화면이 열리면 올려서 이전 확인을 무효로 만든다. */
+    private var openedGen = 0
+
+    /**
+     * 새 화면이 열렸을 때(접근성 이벤트, 메인 스레드): 입력란이 이미 초점을 갖고 있으면 포커스를 넘겨 앱이 키보드를 띄우게 한다.
+     * 검색 앱처럼 열리면서 스스로 키보드를 띄우는 화면은 누름이 없어 [onOutsideTouch]로 알 수 없다(S23 Ultra 신고).
+     * 화면이 늦게 준비될 수 있어 [OPENED_CHECKS_MS]만큼 나눠 본다. 키보드가 뜨지 않으면 [scheduleRegrab]이 다시 숨긴다.
+     */
+    fun onWindowOpened(context: Context, key: String, hasFocusedInput: () -> Boolean) {
+        val fresh = StatusBarFocus.isNewWindow(lastOpened, key)
+        lastOpened = key
+        if (!fresh || (key == openedYieldKey && SystemClock.uptimeMillis() - openedYieldAt < OPENED_REPEAT_MS)) return
+        val app = context.applicationContext
+        val gen = ++openedGen
+        fun check(i: Int) {
+            if (i >= OPENED_CHECKS_MS.size) return
+            main.postDelayed({
+                val v = view
+                if (gen != openedGen || !onFlow.value || v == null || !v.hasWindowFocus()) return@postDelayed
+                if (runCatching(hasFocusedInput).getOrDefault(false)) yieldForOpened(app, v, gen, key) else check(i + 1)
+            }, OPENED_CHECKS_MS[i])
+        }
+        check(0)
+    }
+
+    /** 앱의 키보드 요청이 이미 실패했으면 포커스를 넘긴 뒤 입력란을 다시 누르고, 요청이 없었으면 넘기기만 한다. */
+    private fun yieldForOpened(context: Context, v: View, gen: Int, key: String) {
+        Thread {
+            val id = lastFailedShowId()
+            main.post {
+                if (gen != openedGen || view !== v || !onFlow.value || !v.hasWindowFocus()) return@post
+                val failed = id != null && lastImeFail >= 0 && id > lastImeFail
+                if (failed) {
+                    lastImeFail = id ?: lastImeFail
+                    if (afterYield == null) afterYield = { StatusBarInputService.retap() }
+                }
+                lastKeyBack = false
+                openedYieldKey = key
+                openedYieldAt = SystemClock.uptimeMillis()
+                inputGraceUntil = SystemClock.uptimeMillis() + if (failed) INPUT_GRACE_MS else OPENED_GRACE_MS
+                stepAside(context, v)
+                LogRepository.from(context).add("StatusBarHider: window opened with a focused text field, focus yielded ($key, request failed=$failed)")
+            }
+        }.start()
+    }
+
     /** Shizuku 연결이 끊기면 포커스를 내려놓는다(상단바가 보이지만 키보드는 뜬다). */
     fun onShizukuLost(context: Context) {
         if (!onFlow.value) return
@@ -373,6 +426,9 @@ object StatusBarHider {
     }
 
     private const val INPUT_GRACE_MS = 6000L
+    private const val OPENED_REPEAT_MS = 3_000L
+    private const val OPENED_GRACE_MS = 1500L
+    private val OPENED_CHECKS_MS = longArrayOf(150L, 350L, 700L, 1000L)
     private const val RETRIGGER_MS = 120L
     private val OUTSIDE_CHECKS_MS = longArrayOf(350L, 500L)
     private const val REGRAB_MS = 600L
@@ -408,6 +464,9 @@ internal object StatusBarFocus {
         .filter { "TYPE_SHOW - STATUS_FAIL" in it && "com.labok.goat" !in it }
         .mapNotNull { Regex("""#(\d+) TYPE_SHOW""").find(it)?.groupValues?.get(1)?.toIntOrNull() }
         .maxOrNull() ?: 0
+
+    /** 새로 열린 화면인지. 포커스가 오갈 때 같은 화면이 다시 알려 와도 되풀이하지 않는다. */
+    fun isNewWindow(last: String?, key: String) = last != key
 
     /**
      * 누른 곳(source)을 읽지 못한 이벤트를 입력란 누름으로 의심해 볼지. 초점 이동이거나 이름이 입력란인 것만 본다:

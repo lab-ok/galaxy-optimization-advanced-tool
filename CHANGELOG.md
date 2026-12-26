@@ -2,6 +2,14 @@
 
 <sub>앱 안의 앱 설정 → 정보 → 변경 기록과 같은 내용입니다(원본: `app/src/main/java/com/labok/goat/ui/about/Changelog.kt`).</sub>
 
+### GOAT 1.62.1 · 2026-12-26 (시험 / test)
+
+<sub>상단바를 숨긴 동안 앱이 열리면서 스스로 띄우는 키보드가 막히지 않게 했습니다(시험 버전). / Apps that open the keyboard by themselves can now do so while the status bar is hidden (test version).</sub>
+
+#### 고침 / Fixed
+
+- <sub>검색 앱처럼 열리자마자 키보드를 띄우는 앱에서, 상단바 숨기기를 켜 두면 키보드가 뜨지 않는 때가 있었습니다. 새 화면이 열릴 때 입력란이 이미 선택되어 있으면 GOAT가 자리를 비켜 키보드가 뜨게 합니다. 키보드가 뜨지 않으면 다시 숨기며, 그동안 상단바가 잠깐 보일 수 있습니다. / With Hide status bar on, apps that show the keyboard as soon as they open, such as search apps, sometimes could not. When a screen opens with a text field already selected, GOAT now steps aside so the keyboard can appear. If it does not, GOAT hides the status bar again, so the bar may show briefly.</sub>
+
 ### GOAT 1.62.0 · 2026-12-26
 
 <sub>화면 움직임을 매끄럽게 다듬고, 상단바 숨기기 중 키보드와 절전 모드 주사율 문제를 고쳤습니다. / Smoother motion across the app, plus fixes for the keyboard while the status bar is hidden and for refresh rate options in Power saving.</sub>
